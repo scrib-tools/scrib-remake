@@ -1,0 +1,31 @@
+name: Tracker
+# Runs main's own code only. Nothing out of a pull request is checked out or run here.
+on:
+  issues: {types: [opened, edited, closed, reopened]}
+  issue_comment: {types: [created]}
+  workflow_run: {workflows: [Check], types: [completed]}
+  push: {branches: [main], paths: ['data/**', 'project/**', 'pipe/fam/**']}
+  schedule: [{cron: '23 5 * * *'}]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+  checks: read
+concurrency: {group: tracker}
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: cd project && python3 test_bot.py && cd .. && python3 project/bot.py
+        env: {GH_TOKEN: '${{ github.token }}'}
+      - run: |
+          git add data README.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Claims and count"
+          git pull -q --rebase && git push -q

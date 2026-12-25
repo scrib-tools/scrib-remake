@@ -1,0 +1,21 @@
+# everything stays on this machine except what is named here: the original game files must never get in
+/*
+!/.gitignore
+!/.gitattributes
+!/.github/
+!/README.md
+!/AGENTS.md
+!/CLAUDE.md
+!/LICENSE
+!/LICENSE-MODELS
+!/index.html
+!/requirements.txt
+!/data/
+!/pics/
+!/pipe/
+!/project/
+!/morrowind/
+/morrowind/*
+!/morrowind/extract.py
+__pycache__/
+*.pyc

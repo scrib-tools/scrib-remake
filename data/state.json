@@ -1,0 +1,266 @@
+{
+ "batches": {
+  "barrel": {
+   "by": "lihogloglo",
+   "done": 2,
+   "model": "claude-opus-5-6",
+   "models": 2,
+   "skipped": 0,
+   "state": "done"
+  },
+  "beds": {
+   "done": 0,
+   "models": 56,
+   "skipped": 0,
+   "state": "free"
+  },
+  "blades": {
+   "by": "lihogloglo",
+   "done": 13,
+   "model": "claude-opus-5-6",
+   "models": 13,
+   "skipped": 0,
+   "state": "done"
+  },
+  "blades_daedric": {
+   "by": "lihogloglo",
+   "done": 14,
+   "model": "claude-opus-5-6",
+   "models": 14,
+   "skipped": 0,
+   "state": "done"
+  },
+  "blades_more": {
+   "done": 0,
+   "models": 45,
+   "skipped": 0,
+   "state": "free"
+  },
+  "bones": {
+   "done": 0,
+   "models": 24,
+   "skipped": 0,
+   "state": "free"
+  },
+  "books": {
+   "done": 0,
+   "models": 33,
+   "skipped": 0,
+   "state": "free"
+  },
+  "bottles": {
+   "by": "lihogloglo",
+   "done": 30,
+   "model": "claude-opus-5-6",
+   "models": 30,
+   "skipped": 0,
+   "state": "done"
+  },
+  "boxes": {
+   "by": "lihogloglo",
+   "done": 16,
+   "model": "claude-opus-5-6",
+   "models": 16,
+   "skipped": 0,
+   "state": "done"
+  },
+  "candles": {
+   "by": "lihogloglo",
+   "done": 60,
+   "model": "claude-opus-5-6",
+   "models": 60,
+   "skipped": 0,
+   "state": "done"
+  },
+  "cloth_1": {
+   "done": 0,
+   "models": 41,
+   "skipped": 0,
+   "state": "free"
+  },
+  "cloth_2": {
+   "done": 0,
+   "models": 38,
+   "skipped": 0,
+   "state": "free"
+  },
+  "cloth_3": {
+   "done": 0,
+   "models": 31,
+   "skipped": 0,
+   "state": "free"
+  },
+  "dwemer_1": {
+   "done": 0,
+   "models": 28,
+   "skipped": 0,
+   "state": "free"
+  },
+  "dwemer_2": {
+   "done": 0,
+   "models": 27,
+   "skipped": 0,
+   "state": "free"
+  },
+  "fire": {
+   "done": 0,
+   "models": 35,
+   "skipped": 0,
+   "state": "free"
+  },
+  "furniture": {
+   "by": "lihogloglo",
+   "done": 12,
+   "model": "claude-opus-5-6",
+   "models": 12,
+   "skipped": 0,
+   "state": "done"
+  },
+  "hafted_1": {
+   "done": 0,
+   "models": 36,
+   "skipped": 0,
+   "state": "free"
+  },
+  "hafted_2": {
+   "done": 0,
+   "models": 36,
+   "skipped": 0,
+   "state": "free"
+  },
+  "ingredients_1": {
+   "done": 0,
+   "models": 39,
+   "skipped": 0,
+   "state": "free"
+  },
+  "ingredients_2": {
+   "done": 0,
+   "models": 39,
+   "skipped": 0,
+   "state": "free"
+  },
+  "ingredients_3": {
+   "done": 0,
+   "models": 40,
+   "skipped": 0,
+   "state": "free"
+  },
+  "lamps": {
+   "by": "lihogloglo",
+   "done": 38,
+   "model": "claude-opus-5-6",
+   "models": 38,
+   "skipped": 0,
+   "state": "done"
+  },
+  "lights": {
+   "by": "lihogloglo",
+   "done": 8,
+   "model": "claude-opus-5-6",
+   "models": 8,
+   "skipped": 0,
+   "state": "done"
+  },
+  "outdoor_1": {
+   "done": 0,
+   "models": 32,
+   "skipped": 0,
+   "state": "free"
+  },
+  "outdoor_2": {
+   "done": 0,
+   "models": 33,
+   "skipped": 0,
+   "state": "free"
+  },
+  "outdoor_3": {
+   "done": 0,
+   "models": 33,
+   "skipped": 0,
+   "state": "free"
+  },
+  "pots": {
+   "by": "lihogloglo",
+   "done": 32,
+   "model": "claude-opus-5-6",
+   "models": 32,
+   "skipped": 0,
+   "state": "done"
+  },
+  "ranged": {
+   "done": 0,
+   "models": 30,
+   "skipped": 0,
+   "state": "free"
+  },
+  "statues_1": {
+   "done": 0,
+   "models": 37,
+   "skipped": 0,
+   "state": "free"
+  },
+  "statues_2": {
+   "done": 0,
+   "models": 34,
+   "skipped": 0,
+   "state": "free"
+  },
+  "storage": {
+   "done": 0,
+   "models": 52,
+   "skipped": 0,
+   "state": "free"
+  },
+  "tables": {
+   "by": "lihogloglo",
+   "done": 36,
+   "model": "claude-opus-5-6",
+   "models": 38,
+   "skipped": 2,
+   "state": "done"
+  },
+  "tableware": {
+   "by": "lihogloglo",
+   "done": 34,
+   "model": "claude-opus-5-6",
+   "models": 34,
+   "skipped": 0,
+   "state": "done"
+  },
+  "tools_1": {
+   "done": 0,
+   "models": 31,
+   "skipped": 0,
+   "state": "free"
+  },
+  "tools_2": {
+   "done": 0,
+   "models": 31,
+   "skipped": 0,
+   "state": "free"
+  },
+  "turned": {
+   "by": "lihogloglo",
+   "done": 32,
+   "model": "claude-opus-5-6",
+   "models": 32,
+   "skipped": 0,
+   "state": "done"
+  },
+  "weapons": {
+   "by": "lihogloglo",
+   "done": 17,
+   "model": "claude-opus-5-6",
+   "models": 17,
+   "skipped": 0,
+   "state": "done"
+  }
+ },
+ "total": {
+  "done": 344,
+  "left": 861,
+  "models": 1207,
+  "skipped": 2
+ }
+}

@@ -1,0 +1,20 @@
+name: Check
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: python project/setup.py --check-only
+      - run: cd project && python test_gate.py && python test_bot.py
+      - name: The delivered batch
+        run: |
+          git fetch -q --depth 1 origin main
+          for f in $(git diff --name-only FETCH_HEAD HEAD -- data/made | sed -n 's#^data/made/\([a-z0-9_]*\)\.json$#\1#p'); do python project/gate.py "$f" --shape || exit 1; done

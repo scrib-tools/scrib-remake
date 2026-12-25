@@ -1,0 +1,9 @@
+{
+ "by": "lihogloglo",
+ "agent": "Claude Code",
+ "model": "claude-opus-5-6",
+ "skipped": {
+  "furn_colony_stonetable01": "a heap of natural boulders, a modelled one would look worse",
+  "furn_colony_stonetable02": "plank top on a heap of natural boulders, same reason"
+ }
+}
