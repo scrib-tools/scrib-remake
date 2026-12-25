@@ -1,5 +1,22 @@
-# Daedric, dragon and ebony blades. Outlines and girths come from the originals (pipe/sil.py), shape and paint are new.
-def W_(size=1024,**fin):return dict(fn='made',size=size,eye=(-.35,-.25,1),fin=fin)
+# Daedric, dragon and ebony weapons, modelled anew: claws, scales, mounts, panels and bevels are geometry, paint is only light, wear and grain.
+_DK=dict(fn='dread');_CL=dict(fn='dread',base=(74,77,84),edge=(204,206,210),bright=.42,rough=.25,hol=1.25);_SI=dict(fn='dread',base=(98,101,108),edge=(220,222,226),bright=.45,rough=.24,hol=1.2)
+_BK=dict(fn='dread',base=(24,25,30),edge=(120,124,136),rough=.24,streak=.10,pit=(4,4,6));_RU=dict(fn='ruby');_GO=dict(fn='gore')
+_SC=dict(fn='hide',tone=(27,31,43),light=(84,96,126));_CO=dict(fn='hide',tone=(34,39,52),light=(92,102,128),rough=.55,metal=.0,line=.4);_IN=dict(fn='dread',base=(30,32,38),edge=(120,126,140),rough=.45)
+def _W(fn,size=2048,p=None,share=(),**fin):return dict(fn=fn,size=size,p=p or {},share=list(share),eye=(-.35,-.25,1),fin=dict(dict(fit=_DK,claw=_CL,silver=_SI,back=_BK,stone=_RU,vein=_GO,scale=_SC,cord=_CO,core=_IN,tooth=dict(fn='dread',base=(150,148,140),edge=(226,224,214),bright=.7,rough=.26)),**fin))
+# single-edged blades: rows of (y, spine x, edge x, half thickness)
+_KA=[(58,-16.5,15.7,4.6),(95,-16.5,15.8,5.),(200,-16.2,16,5.2),(255,-16.4,15.7,5.2),(309,-17,14.9,5.2),(416,-18.2,13.2,5.2),(523,-19.4,11.6,5.),(580,-20,10.5,4.8),(622,-20.3,8.4,4.6),(655,-20.2,5.2,4.3),(683,-19.8,1.,3.8),(706,-19.1,-5.,3.),(724,-18.3,-11.,2.),(734,-17.7,-15.6,1.),(737,-17.5,-17.1,.3)]
+_WA=[(58,-13.8,14.5,4.),(147,-13.6,14.8,4.2),(317,-13,15.3,4.2),(373,-14.2,14,4.2),(430,-15.5,12.6,4.1),(480,-16.7,11.2,3.9),(516,-17.,8.4,3.5),(543,-16.8,4.7,3.1),(566,-16.2,-1.,2.5),(584,-15.4,-7.6,1.6),(595,-14.7,-12.2,.8),(600,-14.4,-13.9,.3)]
+_DA=[(92,-15.9,15.9,5.2),(366,-15.7,16.1,5.4),(634,-15.5,16.4,5.4),(723,-15.9,15.9,5.4),(812,-17.1,14.6,5.4),(901,-18.3,13.3,5.3),(990,-19.4,12,5.2),(1040,-19.9,10.6,5.),(1079,-20,8.5,4.8),(1125,-20,5.,4.5),(1168,-19.6,1.2,4.),(1200,-19,-4,3.2),(1228,-18.4,-9.6,2.2),(1247,-17.8,-14.6,1.2),(1257,-17.5,-17,.3)]
+_TA=[(86,-12.2,15,5.),(174,-12.6,14.6,5.2),(236,-12.9,14.3,5.2),(266,-13,13.7,5.),(297,-13,11.8,4.7),(328,-13.1,8.6,4.2),(346,-13.3,5.2,3.6),(362,-13.4,1.,2.9),(376,-13.3,-4.6,2.),(385,-13.1,-9.4,1.),(389.5,-13,-12.5,.3)]
+def _kn(R,**k):return dict(dict(fn='keen',ex=([r[0] for r in R],[r[2] for r in R])),**k)
+PROPS={
+ 'w_katana_daedric':_W('katana',p=dict(B=_KA),blade=_kn(_KA)),
+ 'w_wakazashi_daedric':_W('wakazashi',p=dict(B=_WA),blade=_kn(_WA,ham=6.),scale=dict(_SC,tone=(36,38,40),light=(120,126,132)),cord=dict(_CO,tone=(40,42,46),light=(120,126,134))),
+ 'w_dai-katana_daedric':_W('daikatana',p=dict(B=_DA),blade=_kn(_DA)),
+ 'w_tanto_daedric':_W('tanto',size=1024,p=dict(B=_TA),blade=_kn(_TA,ham=5.5,wave=1.6),scale=dict(_SC,tone=(32,31,34),light=(112,112,120)),cord=dict(_CO,tone=(38,37,42),light=(118,118,128))),
+}
+# -- not yet modelled anew: shapes of the first round, their measures written out
+def W_(fn,size=1024,**fin):return dict(fn=fn,size=size,eye=(-.35,-.25,1),fin=fin)
 _RED=dict(kind='inv',lo=(15,6,7),hi=(176,20,14),pitch=6.5,metal=.25,rough=.30);_GOLD=dict(lo=(20,18,16),hi=(178,142,70),metal=.7,rough=.34)
 _ST=lambda like,*deco,**k:dict(dict(fn='steel',like=like,tone='grey',rust=.0,bevel=4.,deco=deco),**k)
 _FT=lambda like,*orn,**k:dict(dict(fn='cast',tone='daedric',like=like,orn=orn),**k)
@@ -9,91 +26,302 @@ _KD=lambda y0,y1,**k:_ST('jpblade',dict(kind='line',y=(y0,y1),x=-.42,hw=1.5,hi=(
 _EB=lambda y0,y1,y2,**k:_ST('ebony_blade',dict(kind='scroll',y=(y0,y1),frac=.62,**dict(_GOLD,pitch=8.)),dict(kind='line',y=(y1-20,y2),hw=1.5,hi=(150,122,70)),**k)
 _RUNE=lambda **k:dict(dict(kind='rune',lo=(38,37,40),hi=(190,150,72),metal=.8),**k)
 _GI=dict(fn='cast',tone='gild',rim=(1.,.2));_MD=lambda d,**k:_FT('hilt02',('flow',5.5,.8),gain=1.3,field=[dict(_RED,d=d,**k)]);_FACE=_FT('pommel01',('flow',5.,1.2),gain=1.)
-PROPS={
- 'w_dagger_dragon':W_(blade=_ST('blade00',gain=.9),fit=_FT('hilt00',('flow',4.6,1.3),('scale',7.,.6,dict(d=(6,99))),rust=.0,rim=(1.6,.3),deepc=(52,16,14)),stone=_J,orb=dict(_J,lo=(2,20,10),hi=(20,96,46),rim=(120,220,150))),
- 'w_dagger_daedric':W_(blade=dict(fn='cast',tone='daedric',like='daedric_00',gain=1.7,rim=(3.,.5),field=[dict(kind='cell',d=6.5,pitch=17.,long=1.1,lo=(30,30,33),hi=(104,104,108),seam=5.,metal=.85,rough=.3,h=.5)]),fit=_FT('daedric_01',('flow',6.5,1.1),gain=1.35),vein=_VEIN,stone=_J),
- 'w_tanto_daedric':W_(blade=_KD(140,372),fit=_FT('evil|tanto_daedric_02',('flow',4.2,1.),gain=1.3),grip=dict(fn='bound',like='tanto_daedric_03',pitch=9.,lace=(26.,10.,2.8,(26,18,18)),gain=1.3),pom=_FT('jpmiddle',('rib',5.,.7),gain=1.3),vein=dict(_J,lo=(70,6,5),hi=(200,24,18)),stone=_J),
- 'w_shortsword_daedric':W_(blade=_ST('blade',dict(_RED,y=(98,242),frac=.72),dict(kind='line',y=(225,610),hw=2.,hi=(150,16,14))),fit=_MD(5.),face=_FACE,stone=_J,grip=dict(_GR,like='katana_grip')),
- 'w_longsword_daedric':W_(blade=_ST('lsword01',dict(_RED,y=(300,560),frac=.42),dict(kind='rune',y=(575,900),frac=.7,lo=(30,26,26),hi=(170,24,18),pitch=17.,metal=.5),gain=1.25),fit=_FT('lsword00',('flow',7.5,1.2),gain=1.3),web=_FT('tanto_daedric_02',('scale',9.,1.1),gain=1.3),stone=_J,grip=dict(_GR,like='katana_grip')),
- 'w_claymore_daedric':W_(blade=_ST('blade',dict(_RED,y=(150,310),frac=.72),dict(kind='line',y=(290,1262),hw=2.2,hi=(150,16,14))),fit=_MD(6.5,x0=27.),face=_FACE,stone=_J,grip=dict(_GR,like='katana_grip')),
- 'w_wakazashi_daedric':W_(blade=_KD(74,575),fit=_FT('evil|jpmiddle',('flow',4.4,1.),gain=1.3),face=_FT('dragon',('scale',5.5,.9),('flow',5.,.7),gain=1.3),grip=dict(fn='bound',like='grip00',pitch=9.,lace=(30.,11.,3.,(30,14,15)),gain=1.25),stone=_J),
- 'w_katana_daedric':W_(blade=_KD(70,705,gain=.92),fit=_FT('evil|jpmiddle',('flow',4.4,1.),gain=1.3),grip=dict(fn='bound',like='grip00',pitch=9.,lace=(30.,11.,3.,(26,28,36)),gain=1.3),stone=_J),
- 'w_dai-katana_daedric':W_(blade=_KD(100,1225),fit=_FT('evil|jpmiddle',('flow',4.4,1.),gain=1.3),vein=_VEIN,grip=dict(fn='bound',like='katana_daedric_grip00',pitch=11.,lace=(34.,12.,3.4,(24,26,34)),gain=1.3),stone=_J),
- 'w_shortsword_ebony':W_(blade=_EB(72,214,560),fit=_FT('guard|edging|quillion',('flow',6.5,.7),tone='ebony',gain=1.3),inlay=_GI,grip=dict(_GR,like='grip00',lace=None,pitch=15.)),
- 'w_longsword_ebony':W_(blade=_EB(172,296,860),fit=_FT('guard|edging|quillion',('flow',6.5,.7),tone='ebony',gain=1.3),sleeve=_FT('quillion',tone='ebony',gain=1.2,field=[_RUNE(d=5.,y=(84,140),x=15.,pitch=19.)]),inlay=_GI,grip=dict(_GR,like='grip00',lace=None,pitch=15.)),
- 'w_broadsword_ebony':W_(blade=_ST('ebony_blade',dict(kind='line',y=(200,770),hw=2.2,hi=(160,128,70))),fit=_FT('ebony_00',('scroll',13.,1.1),tone='ebony',gain=1.3),sleeve=_FT('quillion',tone='ebony',gain=1.2,field=[_RUNE(d=6.,y=(108,186),x=24.,pitch=26.)]),pom=_FT('ebony_01',('scroll',12.,1.1,dict(at=4)),tone='gild',gain=1.35),inlay=_GI,grip=dict(fn='cast',tone='ebony',rim=None,field=[dict(_GOLD,kind='scroll',d=5.,pitch=11.)])),
- 'w_ebony_scimitar':W_(blade=dict(fn='cast',tone='ebony',rim=(6.,1.6),rough=.24),gold=_FT('scimitar',('scroll',20.,1.1),tone='gild',gain=1.1),fit=_FT('scimitar',('scroll',12.,1.),tone='gild',gain=1.1),rope=dict(fn='cast',tone='gild',orn=[('weave',7.,1.)],rim=None),grip=dict(fn='cast',tone='ebony',rim=None,rough=.4)),
- 'w_art_mehrunesrazor':W_(blade=_ST('razorblade'),fit=_FT('guard',('flow',10.,.8),tone='silver',stain=.45),pom=_FT('pommel',('flow',9.,.9),tone='silver',stain=.45,field=[_RUNE(d=7.,x=8.,y=(-146,-96),pitch=17.,lo=(120,128,124),hi=(210,172,96))]),grip=dict(fn='bound',like='razorgrip',pitch=15.,gain=1.25)),
+OLD_P={
+ 'w_dagger_dragon':W_('w_dagger_dragon',blade=_ST('blade00',gain=.9),fit=_FT('hilt00',('flow',4.6,1.3),('scale',7.,.6,dict(d=(6,99))),rust=.0,rim=(1.6,.3),deepc=(52,16,14)),stone=_J,orb=dict(_J,lo=(2,20,10),hi=(20,96,46),rim=(120,220,150))),
+ 'w_dagger_daedric':W_('w_dagger_daedric',blade=dict(fn='cast',tone='daedric',like='daedric_00',gain=1.7,rim=(3.,.5),field=[dict(kind='cell',d=6.5,pitch=17.,long=1.1,lo=(30,30,33),hi=(104,104,108),seam=5.,metal=.85,rough=.3,h=.5)]),fit=_FT('daedric_01',('flow',6.5,1.1),gain=1.35),vein=_VEIN,stone=_J),
+ 'w_shortsword_daedric':W_('w_shortsword_daedric',blade=_ST('blade',dict(_RED,y=(98,242),frac=.72),dict(kind='line',y=(225,610),hw=2.,hi=(150,16,14))),fit=_MD(5.),face=_FACE,stone=_J,grip=dict(_GR,like='katana_grip')),
+ 'w_longsword_daedric':W_('w_longsword_daedric',blade=_ST('lsword01',dict(_RED,y=(300,560),frac=.42),dict(kind='rune',y=(575,900),frac=.7,lo=(30,26,26),hi=(170,24,18),pitch=17.,metal=.5),gain=1.25),fit=_FT('lsword00',('flow',7.5,1.2),gain=1.3),web=_FT('tanto_daedric_02',('scale',9.,1.1),gain=1.3),stone=_J,grip=dict(_GR,like='katana_grip')),
+ 'w_claymore_daedric':W_('w_claymore_daedric',blade=_ST('blade',dict(_RED,y=(150,310),frac=.72),dict(kind='line',y=(290,1262),hw=2.2,hi=(150,16,14))),fit=_MD(6.5,x0=27.),face=_FACE,stone=_J,grip=dict(_GR,like='katana_grip')),
+ 'w_shortsword_ebony':W_('w_shortsword_ebony',blade=_EB(72,214,560),fit=_FT('guard|edging|quillion',('flow',6.5,.7),tone='ebony',gain=1.3),inlay=_GI,grip=dict(_GR,like='grip00',lace=None,pitch=15.)),
+ 'w_longsword_ebony':W_('w_longsword_ebony',blade=_EB(172,296,860),fit=_FT('guard|edging|quillion',('flow',6.5,.7),tone='ebony',gain=1.3),sleeve=_FT('quillion',tone='ebony',gain=1.2,field=[_RUNE(d=5.,y=(84,140),x=15.,pitch=19.)]),inlay=_GI,grip=dict(_GR,like='grip00',lace=None,pitch=15.)),
+ 'w_broadsword_ebony':W_('w_broadsword_ebony',blade=_ST('ebony_blade',dict(kind='line',y=(200,770),hw=2.2,hi=(160,128,70))),fit=_FT('ebony_00',('scroll',13.,1.1),tone='ebony',gain=1.3),sleeve=_FT('quillion',tone='ebony',gain=1.2,field=[_RUNE(d=6.,y=(108,186),x=24.,pitch=26.)]),pom=_FT('ebony_01',('scroll',12.,1.1,dict(at=4)),tone='gild',gain=1.35),inlay=_GI,grip=dict(fn='cast',tone='ebony',rim=None,field=[dict(_GOLD,kind='scroll',d=5.,pitch=11.)])),
+ 'w_ebony_scimitar':W_('w_ebony_scimitar',blade=dict(fn='cast',tone='ebony',rim=(6.,1.6),rough=.24),gold=_FT('scimitar',('scroll',20.,1.1),tone='gild',gain=1.1),fit=_FT('scimitar',('scroll',12.,1.),tone='gild',gain=1.1),rope=dict(fn='cast',tone='gild',orn=[('weave',7.,1.)],rim=None),grip=dict(fn='cast',tone='ebony',rim=None,rough=.4)),
+ 'w_art_mehrunesrazor':W_('w_art_mehrunesrazor',blade=_ST('razorblade'),fit=_FT('guard',('flow',10.,.8),tone='silver',stain=.45),pom=_FT('pommel',('flow',9.,.9),tone='silver',stain=.45,field=[_RUNE(d=7.,x=8.,y=(-146,-96),pitch=17.,lo=(120,128,124),hi=(210,172,96))]),grip=dict(fn='bound',like='razorgrip',pitch=15.,gain=1.25)),
 }
+PROPS.update(OLD_P)
 #SHAPES
 PIECE=300
-def made():globals()[P.name.replace('-','_')]();fitbox()
-def grip_(tex,pw=2.3,n=16,**k):turned('grip','grip',tex,None,n,9,1,pw,ends=1,**k)
+# -- helpers: curves that taper, things that lie on an oval grip, blades with their own facets
+def hook(name,kind,Q,r,sides=8,n=4,rib=0.,ribs=5,flat=.85,p=.75,end=.62,tw=0.):
+ "Claw or horn along points: round, tapering to a point; rib = height of rings near its root (part of r), up to end."
+ Q=[(list(q)+[0])[:3] for q in Q];C=curve(Q,n);t=np.linspace(0,1,len(C));R_=np.maximum(r*(1-t)**p,.12)
+ if rib:C=np.array([np.array([np.interp(u,t,C[:,i]) for i in range(3)]) for u in np.concatenate([np.repeat(np.linspace(0,end,ribs+1),2)[1:-1]+np.tile([.0,-.012],ribs)*1.,[end+.12,end+.22,.94,1.]])]);u=np.concatenate([np.repeat(np.linspace(0,end,ribs+1),2)[1:-1],[end+.12,end+.22,.94,1.]]);R_=np.maximum(r*(1-u)**p,.12);R_[1:2*ribs:2]*=1+rib;C=np.array(C)
+ rod(name,kind,C,R_,sides,flat,twist=tw)
+def ridge(name,kind,Q,N_,r,h=1.,close=False,c=((-1,-.3),(-.52,.78),(.52,.78),(1,-.3))):
+ "Half-round bar lying on a surface: points Q, the surface's direction N_ there, half width r, height h times r. What nobody can see is not built."
+ Q=np.asarray(Q,float);N_=np.broadcast_to(np.asarray(N_,float),Q.shape);r=np.broadcast_to(np.asarray(r,float),(len(Q),));m=len(Q);o=[]
+ if close:Q=np.vstack([Q,Q[:1]]);N_=np.vstack([N_,N_[:1]]);r=np.append(r,r[0]);m+=1
+ for i in range(m):
+  a,b=(Q[i-1] if i else (Q[-2] if close else Q[0])),(Q[i+1] if i<m-1 else (Q[1] if close else Q[-1]));x=unit(np.cross(unit(b-a),N_[i]));o.append([Q[i]+x*r[i]*u+N_[i]*r[i]*h*v for u,v in c])
+ with part(name,orient=False):full('w',kind,np.array(o),even=True,grain='v')
+def pair(f):f(-1);f(1)
+def oval(a,b,cx=0.,cz=0.,pw=2.):
+ "Point on an oval body at angle t (degrees, 90 = front), height y, h mm above it."
+ def S_(t,y,h=0.):
+  t=np.radians(np.asarray(t,float));c,s=np.cos(t),np.sin(t);e=2/pw;C=np.sign(c)*np.abs(c)**e;Z=np.sign(s)*np.abs(s)**e;n=np.stack(np.broadcast_arrays(np.sign(C)*np.abs(C)**(pw-1)/a,np.sign(Z)*np.abs(Z)**(pw-1)/b),-1);n=n/np.linalg.norm(n,axis=-1,keepdims=True);y=np.asarray(y,float);x=cx+a*C+n[...,0]*h;z=cz+b*Z+n[...,1]*h;return np.stack(np.broadcast_arrays(x,y,z),-1)
+ return S_
+def scale_(name,kind,S_,t,y,wt,l,h=1.1,up=1,keel=.45,k=2):
+ "One keeled scale on an oval body: hidden root at y, tip l further on (up = 1 or -1), half width wt degrees."
+ v=np.array([0,.3,.62,.86,1.]);w=np.array([.80,1.,.84,.44,.06]);H=np.array([-.15,.55,1.,.92,-.25])*h;u=np.linspace(-1,1,2*k+1);G=np.stack([S_(t+u*wt*b*up,np.full(len(u),y+up*l*a)-up*.10*l*0*np.abs(u),c*(1-np.abs(u)**1.6*(1-keel*0))-(.35*np.abs(u)**4)*h) for a,b,c in zip(v,w,H)])
+ with part(name,orient=False):full('s',kind,G[::-1],flat=None,even=True,grain='v')
+def scales(S_,y0,y1,rowsT,step,wt,l,h=1.1,up=1,kind='scale',skip=None,k=1,tag='sc'):
+ "Rows of scales over a body, the later row lying under the tips of the one before."
+ n=0;y=y0;i=0
+ while (y1-y)*up>.3*step:
+  for t in rowsT[i%len(rowsT)]:
+   if not(skip and skip(S_(t,y+up*l*.55))):scale_(f'{tag}{n}',kind,S_,t,y,wt,l*(1 if abs(y1-y)>l else abs(y1-y)/l),h,up,k=k);n+=1
+  y+=up*step;i+=1
+def laces(S_,y0,y1,t0,half,step,r=1.,kind='cord',lift=.1,m=3,tag='l'):
+ "Crossed lacing along one side of a grip: real cords, one over the other."
+ n=max(1,round((y1-y0)/step));d=(y1-y0)/n;u=np.linspace(-1,1,m+1)
+ for i in range(n):
+  for s in(-1,1):
+   f=lambda q:S_(t0+s*half*u,y0+d*(i+.5)+u*d*.5,q);A=f(0.);h=lift+(r*.95*np.cos(u*pi/2)**2 if s>0 else 0*u)-1.1*np.abs(u)**6*r;N_=f(1.)-A;ridge(f'{tag}{i}{s}',kind,A+N_*h[:,None],N_,r)
+def gem(name,x,y,z,a,b,h,s=1,kind='stone',n=10):
+ "Polished stone standing h above z on one flat side (s = 1 front, -1 back)."
+ t=np.linspace(0,2*pi,n+1)*s;rings(name,kind,[np.stack([x+a*r*np.cos(t),y+b*r*np.sin(t),np.full(n+1,s*(z+h*u))],1) for r,u in((1.,-.35),(.95,.35),(.66,.82),(.2,1.))])
+def eye_(S_,x,y,a,b,s,r=1.,lift=.2,n=5,name='m',kind='fit',a0=13.):
+ "Almond-shaped mount round a stone on a grip."
+ f=np.linspace(0,1,n+1);arc=[(a*np.sin(pi*q)**.85,b*(1-2*q)) for q in f];L=np.array(arc+[(-p,q) for p,q in arc[-2:0:-1]]);t=np.degrees(np.arccos(np.clip((x+L[:,0])/a0,-1,1)))*s;h=lift+.35*np.abs(L[:,1])/b;A=S_(t,y+L[:,1],h);ridge(name,kind,A[::s],(S_(t,y+L[:,1],h+1)-A)[::s],r*(1.3-.35*np.abs(L[:,1])/b)[::s],1.25,True)
+def zones(name,B,Z,cz=0.):
+ "Single-edged blade: B = rows (y, spine, edge, half thickness), Z = facets [(finish, [(part of the way from spine to edge, part of the half thickness)...])]; every facet keeps its crisp lines."
+ with part(name):
+  for i,(k,pts) in enumerate(Z):
+   for s in(1,-1):
+    G=np.array([[(a+(e-a)*f,y,cz+s*t*h) for f,h in pts] for y,a,e,t in B]);full(f'{i}{"ab"[s<0]}',k,G if s>0 else G[:,::-1],even=True,grain='v')
+def flame(name,kind,Q,r,z,s,n=2,h=.8):
+ "A curl of enamel laid on a flat side at height z."
+ C=curve([(x,y,s*z) for x,y in Q],n);t=np.linspace(0,1,len(C));ridge(name,kind,C,(0,0,s),np.maximum(r*np.minimum(1,(t+.12)*4)*(1-t)**.6,.1),h)
+def beaded(name,kind,y0,y1,rx,rz,n=36,prof=((.34,-.02),(.40,.02),(.44,-.30),(.80,-.30),(.84,.0),(.93,.06),(1.,-.18)),lob=0.,m=0,cx=0.,cz=0.):
+ "Oval guard plate: hub, sunk field and raised rim on both faces; prof = (part of the radius, height over the face as a part of its half thickness)."
+ th=np.linspace(0,2*pi,n+1);c=(y0+y1)/2;h=(y1-y0)/2;k=1+lob*np.cos(m*th);P_=[(f,c-h*(1+q)) for f,q in prof]+[(f,c+h*(1+q)) for f,q in prof[::-1]]
+ rings(name,kind,[np.stack([cx+rx*(f*(1+(k-1)*(f>.7)))*np.cos(th),np.full(n+1,y),cz+rz*(f*(1+(k-1)*(f>.7)))*np.sin(th)],1) for f,y in P_],grain='u')
+def studs_(name,kind,rx,rz,y,r,n,h=.8,cx=0.,cz=0.,sides=6):
+ "Studs round the edge of an oval plate, looking outward."
+ for i in range(n):
+  a=2*pi*(i+.5)/n;N=unit((np.cos(a)/rx,0,np.sin(a)/rz));stud(f'{name}{i}',Fr((cx+rx*np.cos(a),y,cz+rz*np.sin(a)),(-N[2],0,N[0]) ,(0,1,0)) if 0 else Fr((cx+rx*np.cos(a),y,cz+rz*np.sin(a)),(N[2],0,-N[0]),(0,1,0)),r,r*h,kind,sides)
+def curls(name,kind,rx,rz,y,up,n,r,cx=0.,cz=0.,f0=.46,f1=.78,a0=0.):
+ "Claw-like curls lying on the face of a guard plate."
+ for i in range(n):
+  a=a0+2*pi*i/n;q=lambda f,d:(cx+rx*f*np.cos(a+d),y,cz+rz*f*np.sin(a+d));C=curve([q(f0,-.10),q((f0+f1)/2,-.16),q(f1,.06),q(f1*.97,.34),q((f0+f1)/2+.02,.46)],2);t=np.linspace(0,1,len(C));ridge(f'{name}{i}',kind,C,(0,up,0),np.maximum(r*(1-t)**.6,.12))
+def ringset(name,kind,rows,q,n=12,pw=2.2,close=True):
+ "Body through ovals given in a creature's own directions: rows (s, half height, half width, middle height), q(s, v, w) puts them in place."
+ L=curve([(*r[:3],) for r in rows],2);m=curve([(r[3],0,0) for r in rows],2)[:,0];t=np.linspace(0,2*pi,n+1);e=2/pw;C=np.sign(np.cos(t))*np.abs(np.cos(t))**e;S=np.sign(np.sin(t))*np.abs(np.sin(t))**e
+ rings(name,kind,[[q(a,c+max(b,.2)*u,max(d,.2)*v) for u,v in zip(C,S)] for (a,b,d),c in zip(L,m)],close)
+def dragon(q,k=1.,tag='d',jaw=1.,low=1,mane=3,tongue=1,w=1.):
+ "Dragon's head: q(s, v, w) places it; s runs from the neck (0) to the snout (60), v up, w sideways; k = size, jaw = how wide it gapes."
+ Q=lambda *P_:[q(s*k,v*k,z*k*w) for s,v,z in P_];qq=lambda s,v,z:q(s*k,v*k,z*k*w)
+ ringset(tag+'sk','fit',[(-2,10,8,0),(10,12,9.4,1.5),(22,11,9.6,4),(33,7.6,7.4,5.6),(44,5.8,5.8,6),(53,6,5.8,6.6),(59,4.4,4.6,6.4),(62,1.6,2.4,5.6)],qq)
+ if low:hook(tag+'jw','fit',Q((8,-6,0),(20,-10-3*jaw,0),(34,-12-7*jaw,0),(46,-11-9*jaw,0),(54,-8-9*jaw,0)),6.6*k,9,3,p=.42,flat=1.)
+ if tongue:hook(tag+'to','vein',Q((14,-4,0),(26,-6-2*jaw,0),(37,-5-4*jaw,0),(47,-3-2*jaw,0),(53,-6,0)),3.4*k,6,2)
+ for g in(-1,1):
+  hook(f'{tag}br{g}','silver',Q((58,10.5,g*2),(46,11,g*4.6),(34,13.5,g*7),(20,16,g*9),(4,20,g*10),(-12,29,g*8)),3.4*k,7,2,p=.55);hook(f'{tag}hn{g}','claw',Q((16,6,g*8),(4,8,g*13),(-8,6,g*15),(-19,9,g*13)),3.4*k,7,2,rib=0.)
+  hook(f'{tag}ch{g}','silver',Q((30,0,g*7),(18,-4,g*10),(6,-3,g*11),(-6,-7,g*10)),2.9*k,6,2);hook(f'{tag}lp{g}','silver',Q((20,-3,g*8),(33,-.5,g*7.4),(46,.8,g*5.8),(58,2.4,g*3.4)),1.9*k,5,2,p=.4);hook(f'{tag}no{g}','claw',Q((52,10,g*3.4),(57,13.5,g*4),(54,17.5,g*4.4)),2.*k,5,2)
+  E_=np.array(Q((29,8.6,g*7.6),(32.4,8.6,g*7.2),(29,10.8,g*7.4),(29,8.6,g*9.4)));c,a,b,h=E_[0],E_[1]-E_[0],E_[2]-E_[0],E_[3]-E_[0];t=np.linspace(0,2*pi,10);rings(f'{tag}ey{g}','stone',[[c+a*r*np.cos(x)+b*r*np.sin(x)+h*z for x in t] for r,z in((1.05,-.4),(.95,.3),(.6,.8),(.15,1.))])
+  for i,(s,l) in enumerate(((56,8),(49,5),(43,4.4),(37,4),(31,3.4))):hook(f'{tag}t{g}{i}','tooth',Q((s,2.5,g*(3.4+.09*(56-s))),(s-.4,-l*.45,g*(3.5+.09*(56-s))),(s-2,-l,g*(2.9+.09*(56-s)))),1.3*k,4,1)
+  if low:
+   for i,(s,l) in enumerate(((51,7),(44,4.5),(37,4),(30,3.4))):b_=-8-8*jaw;hook(f'{tag}u{g}{i}','tooth',Q((s,b_-1,g*2.6),(s+.6,b_+l*.55,g*3.4),(s-.6,b_+l,g*3.2)),1.25*k,4,1)
+ for i in range(mane):hook(f'{tag}mn{i}','claw',Q((14-9*i,13-1.5*i,0),(7-9*i,19-1.5*i,0),(-3-9*i,22-1.5*i,0)),3.*k,6,2)
+def mask(q,tag='m',k=1.,horns=1,mouth=1,brow='silver',s_=1,small=0):
+ "Horned demon's face on one side of a fitting: q(u, v, w) = across, up, out; about 34 wide and 60 high at k = 1."
+ Q=lambda *P_:[q(u*k,v*k,w*k) for u,v,w in P_]
+ hook(tag+'ns','silver',Q((0,-3.4,1.6),(0,0,2.6),(0,5,2.),(0,11,.8),(0,17,-.6)),3.*k,6,2,p=.5)
+ for g in(-1,1):
+  K=lambda nm,kind,r,*P_,**a:hook(f'{tag}{nm}{g}',kind,Q(*[(g*u,v,w) for u,v,w in P_]),r*k,**(dict(a,n=1,sides=max(4,a['sides']-1)) if small else a))
+  K('bw',brow,3.1,(1.5,4.6,1.6),(6,7.6,2.4),(11.5,11,1.8),(16,17,.4),(18,24,-1.),sides=6,n=2,p=.5)
+  K('ck',brow,2.6,(3.4,-1.6,1.4),(9,-.6,1.8),(13.4,-5,1.2),(13.6,-12,.8),(10.6,-18,.6),sides=6,n=2,p=.4)
+  K('cb','fit',2.2,(11.5,5,.6),(16,2,.2),(18,-5,-.6),(16.6,-14,-1.),sides=5,n=2,p=.4)
+  c=np.array(Q((g*7.4,3.6,.4),(g*11.6,5.2,.4),(g*6.8,5.8,.4),(g*7.4,3.6,2.2)));a,b,h=c[1]-c[0],c[2]-c[0],c[3]-c[0];t=np.linspace(0,2*pi,10);rings(f'{tag}ey{g}','stone',[[c[0]+a*r*np.cos(x)+b*r*np.sin(x)+h*z for x in t] for r,z in((1.05,-.5),(.95,.3),(.6,.8),(.15,1.))])
+  K('nz','fit',1.5,(1.4,-1.2,2.),(3.2,-2.8,2.2),(2.8,-4.2,1.4),sides=5,n=1,p=.4)
+  if mouth:
+   K('lu',brow,1.8,(.2,-6,1.4),(5,-5.2,1.8),(9,-8.4,1.2),(9.4,-14,.6),sides=5,n=2,p=.35);K('ll',brow,2.2,(-.2,-23.6,1.),(5,-23.2,1.2),(9,-20.6,.8),(10.4,-16,.4),sides=5,n=2,p=.35)
+   K('fu','tooth',1.7,(5,-6.6,1.6),(5.4,-11.6,2.2),(4.4,-17.6,1.8),sides=6,n=2);K('fl','tooth',1.5,(7.6,-21.4,1.4),(7.9,-15,2.2),(6.9,-9.6,2.),sides=5,n=2)
+   if not small:
+    for i,(u,l) in enumerate(((1.1,3.4),(2.9,4.2))):K(f'tu{i}','tooth',.95,(u,-6.4,.9),(u,-6.4-l*.6,1.3),(u*.96,-6.4-l,1.),sides=4,n=1);K(f'tl{i}','tooth',.95,(u,-23,.9),(u,-23+l*.6,1.2),(u*.96,-23+l,1.),sides=4,n=1)
+  if horns:K('ho','claw',4.2*horns,(9,12,-1.),(15.5,18,-.6),(20.5,26,-1.),(22,37,-2.),sides=7,n=3,rib=.14,ribs=4)
+ if mouth:
+  c=np.array(Q((0,-14.4,-.6),(7.,-14.4,-.6),(0,-6.6,-.6),(0,-14.4,.7)));a,b,h=c[1]-c[0],c[2]-c[0],c[3]-c[0];t=np.linspace(0,2*pi,13);rings(tag+'mo','vein',[[c[0]+a*r*np.cos(x)+b*r*np.sin(x)+h*z for x in t] for r,z in((1.05,-.8),(.9,.2),(.5,.8),(.1,1.))])
+def prongs(tag,Q,r=3.,kind='claw',**a):
+ "The same horn on both sides."
+ for g in(-1,1):hook(f'{tag}{g}',kind,[(g*x,y,z) for x,y,z in Q],r,**a)
+# -- the weapons
+def gripset(S_,a,y0,y1,gems,x0=0.,b=9.,big=(5.4,8.6),up=-1,step=6.9,st=(4.1,4.7),wt=14.):
+ "Daedric grip: stones in almond mounts down the middle, scales between them, crossed cord on the narrow sides."
+ tube('core','core',[(y0,a,b,x0,0),(y1,a,b,x0,0)],20,k=1);hid=lambda q:any(((q[0]-x0)/(big[0]+1.6))**2+((q[1]-g)/(big[1]+.6))**2<1 for g in gems)
+ A=[[t+c for c in(90,270) for t in(-42,-14,14,42)],[t+c for c in(90,270) for t in(-28,0,28)]];lo,hi=(y1-1,y0) if up<0 else (y0+1,y1)
+ scales(S_,lo,hi,A,step,wt,step*1.75,1.25,up,skip=hid)
+ for i,g in enumerate(gems):
+  for s in(1,-1):eye_(S_,0,g,*big,s,1.05,.35,name=f'mt{i}{s}',a0=a);gem(f'gm{i}{s}',x0,g,b-.5,*st,3.,s)
+ for j,t in enumerate((0,180)):laces(S_,y0+1,y1-1,t,30,10.,1.15,tag=f'l{j}_')
+def flames_(B,y0,y1,z,step=15.,x=.165,w=4.6,r=1.55,cz=0.):
+ "Red curls on the black back of a blade, one after another, smaller toward the point."
+ y=y0;i=0
+ while y<y1:
+  f=1-.5*(y-y0)/(y1-y0);a=np.interp(y,[q[0] for q in B],[q[1]+x*(q[2]-q[1]) for q in B]);g=1 if i%2 else -1;v,u=w*f,step*f
+  for s in(1,-1):C=curve([(a+g*v*.35,y+u*.02,cz+s*z),(a-g*v*.62,y+u*.20,cz+s*z),(a-g*v*.30,y+u*.52,cz+s*z),(a+g*v*.55,y+u*.72,cz+s*z),(a+g*v*.42,y+u*1.12,cz+s*z)],2);ridge(f'fl{i}{s}','vein',C,(0,0,s),r*f*np.array([.55,1.35,1.75,1.7,1.45,1.15,.9,.5,.06]),.42)
+  y+=u*1.20;i+=1
+KZ=[('back',[(0,0),(.035,.80)]),('back',[(.035,.80),(.30,.97)]),('vein',[(.30,.97),(.325,.70),(.375,.70),(.40,1.)]),('blade',[(.40,1.),(.80,.50)]),('blade',[(.80,.50),(1.,0)])]
+def katana():
+ B=P.B;zones('bl',B,KZ);flames_(B,72,225,4.7,17);a,b=13.,9.;S_=oval(a,b,-1.);gripset(S_,a,-131,36,[21,-11,-43,-75,-107],-1.)
+ beaded('ts','fit',35,42,37.2,24.8,40,lob=.018,m=8);studs_('st','silver',37.4,25,38.5,1.9,20,sides=5)
+ for u,y in((1,41.),(-1,36.)):curls('cu'+'ab'[u<0],'silver',37,24.8,y,u,6,2.1)
+ tube('hab','fit',[(41.5,19.4,9.2,0,0),(44,19.6,9.4,0,0),(45,18.6,8.4,0,0),(57,18.2,7.6,0,0),(58,19.,8.4,0,0),(61,19.,8.2,0,0),(62.5,18.,6.8,0,0),(66,17.4,5.6,0,0)],20,pw=3.4,k=1)
+ for s in(1,-1):
+  cut_(f'tg{s}','silver',[(-7,59),(-3.4,63),(-2.6,70),(0,84),(2.6,70),(3.4,63),(7,59),(3.6,50),(0,45.5),(-3.6,50)],3.4,1.5,s*7.4);gem(f'hg{s}',0,57,8.6,2.3,3.4,2.2,s,n=10)
+  for i,g in enumerate((-1,1)):hook(f'hc{s}{i}','claw',[(g*4,46.5,s*8.2),(g*10,48,s*8.6),(g*13.5,53.5,s*8.),(g*10.5,59,s*7.8),(g*8,56,s*7.8)],1.5,6,2)
+ for g in(-1,1):
+  hook(f'fa{g}','claw',[(g*13,63,0),(g*20,68.5,0),(g*30,70.2,0),(g*38.5,74.5,0),(g*44,82,0)],4.5,9,3,rib=.16);hook(f'fb{g}','claw',[(g*12,69,0),(g*18,75.4,0),(g*26,77.6,0),(g*33.5,83.6,0)],2.9,7,3,rib=.14,ribs=4)
+  for s in(1,-1):hook(f'fc{g}{s}','claw',[(g*15,60,s*4),(g*21,64,s*5),(g*26.5,64.5,s*4.2),(g*31,68,s*2.6)],2.2,6,2)
+ tube('pc','fit',[(-129,13.6,9.6,-1,0),(-131,15,11,-1,0),(-133,15,11,-1,0),(-134.5,13.8,10,-1,0),(-141,14.6,10.8,-1,0),(-146,13.4,10.2,-1,0),(-150,11.5,9.2,-1,0)][::-1],16,k=1)
+ rings('ps','stone',[np.stack([-1+11.6*r*np.cos(t),np.full(17,y),9.3*r*np.sin(t)],1) for t in[np.linspace(0,2*pi,17)] for r,y in((.12,-163),(.45,-162),(.78,-158.6),(.96,-153.5),(1.,-148))])
+ for g in(-1,1):
+  hook(f'pa{g}','claw',[(g*12-1,-134,0),(g*20-1,-135.6,0),(g*26.5,-140,0),(g*30.4,-149.5,0)],3.8,8,3,rib=.15);hook(f'pb{g}','claw',[(g*13-1,-141,0),(g*18.5-1,-144,0),(g*22-1,-150,0),(g*21-1,-157,0)],2.6,7,3)
+ for i,t in enumerate((35,90,145,215,270,325)):c,s=cos(radians(t)),sin(radians(t));hook(f'pd{i}','claw',[(-1+12.6*c,-139,9.8*s),(-1+14.4*c,-145,11.8*s),(-1+12.4*c,-152,10.4*s),(-1+8.6*c,-157.4,7.4*s)],2.1,5,2)
+ fitbox()
+def wakazashi():
+ B=P.B;zones('bl',B,KZ);flames_(B,84,215,3.9,15.5,w=3.9,r=1.3);a,b=11.,7.2;S_=oval(a,b,-.4)
+ tube('core','core',[(-88,a,b,-.4,0),(29,a,b,-.4,0)],20,k=1);A=[[t+c for c in(90,270) for t in(-42,-14,14,42)],[t+c for c in(90,270) for t in(-28,0,28)]];hid=lambda q:((q[0]+.4)/8.2)**2+((q[1]+29)/23.5)**2<1 or any(((q[0]+.4)/6.8)**2+((q[1]-g)/8.6)**2<1 for g in(14,))
+ scales(S_,28,-87,A,5.6,14,9.8,1.1,-1,skip=hid)
+ for s in(1,-1):
+  eye_(S_,0,-29,6.6,22,s,1.25,.3,n=7,name=f'mt{s}',a0=a);t=np.linspace(0,2*pi,13);L=[(4.7*np.sin(x)*(1-.12*np.cos(x)**2),18.6*np.cos(x)) for x in t[::-1]];rings(f'big{s}','stone',[[(-.4+x*r,-29+y*(1-(1-r)*.45),s*z) for x,y in L[::s]] for r,z in((1.,6.),(.98,8.),(.62,9.6),(.12,9.9))])
+  for g,u in((14,1),):mask(lambda x,y,w,g=g,u=u,s=s:(-.4+x,g+u*y,s*(6.6+w)),f'f{s}{u}',.40,horns=0,mouth=0,small=1)
+ for j,t in enumerate((0,180)):laces(S_,-86,28,t,30,9.5,1.05,tag=f'l{j}_')
+ beaded('ts','fit',28,34,36.2,21.,40,lob=.018,m=8);studs_('st','silver',36.4,21.2,31,1.8,18,sides=5)
+ for u,y in((1,33.2),(-1,28.8)):curls('cu'+'ab'[u<0],'silver',36,21,y,u,6,1.9)
+ tube('hab','fit',[(33.5,16,8.2,0,0),(37,16.4,8.4,0,0),(38,15,7,0,0),(47,14.8,6.6,0,0),(48,15.6,7.4,0,0),(50.5,15.6,7,0,0),(56,14.6,4.6,0,0)],18,pw=3.2,k=1)
+ for s in(1,-1):
+  cut_(f'tg{s}','silver',[(-8,55),(-6,64),(-3.4,66),(0,71),(3.4,66),(6,64),(8,55),(6.4,46),(0,41.5),(-6.4,46)],3.2,1.5,s*6.4);gem(f'hg{s}',0,60.4,7.4,2.,3.,2.,s,n=10)
+ prongs('fa',[(12,41,0),(19,40,0),(27,42.6,0),(33,48,0)],4.2,sides=8,n=3,rib=.15);prongs('fb',[(12,46,0),(17,48.4,0),(23,48.6,0),(28,53,0)],2.7,sides=7,n=3,rib=.14,ribs=4)
+ tube('pc','fit',[(-104,9,7,0,0),(-100,11.6,8.6,0,0),(-97,12.6,9.4,0,0),(-93,12.6,9.4,0,0),(-91.5,11.4,8.2,0,0),(-87,12.4,9,0,0),(-85,11.8,8,0,0)],18,k=1)
+ prongs('pa',[(10,-92,0),(18,-92.6,0),(26,-96,0),(32,-104,0)],3.8,sides=8,n=3,rib=.15);prongs('pb',[(9,-97,0),(15,-99.6,0),(20,-103,0),(22.5,-109,0)],2.4,sides=6,n=2)
+ dragon(lambda s,v,w:(1.6-v+.10*s,-101-s,w),.60,jaw=1.1,mane=2,w=1.05);fitbox()
+def daikatana():
+ B=P.B;c=2.1;zones('bl',B,KZ,c);flames_(B,112,290,4.8,23,cz=c);a,b=13.,7.3;S_=oval(a,b,-.8,1.8)
+ tube('core','core',[(-296,a,b,-.8,1.8),(39,a,b,-.8,1.8)],20,k=1);gems=[16,-31,-78,-125,-172,-219,-266];A=[[t+d for d in(90,270) for t in(-37,0,37)],[t+d for d in(90,270) for t in(-19,19)]]
+ scales(S_,38,-295,A,11.2,18.5,19.6,1.25,-1,skip=lambda q:any(((q[0]+.8)/6.9)**2+((q[1]-g)/9.)**2<1 for g in gems))
+ for i,g in enumerate(gems):
+  for s in(1,-1):
+   eye_(S_,0,g,5.4,8.6,s,1.05,.35,n=4,name=f'mt{i}{s}',a0=a);k=len(V);gem(f'gm{i}{s}',-.8,g,b-.5,4.1,4.7,3.,s,n=8)
+   for j in range(k,len(V)):V[j]=(V[j][0],V[j][1],V[j][2]+1.8)
+ for j,t in enumerate((0,180)):laces(S_,-294,38,t,30,26.,1.15,tag=f'l{j}_',m=3)
+ beaded("ts","fit",38,45,39.4,14.6,28,cz=1.6);studs_('st','silver',39.6,14.8,41.5,1.9,12,sides=5,cz=1.6)
+ for u,y in((1,44.),):curls('cu'+'ab'[u<0],'silver',39,14.6,y,u,5,1.9,cz=1.6)
+ tube('hab','fit',[(44,19,8.6,0,c),(47,19.4,9,0,c),(48,18.4,8,0,c),(72,18.,7.6,0,c),(73.5,19,8.6,0,c),(77,19,8.4,0,c),(78.5,18,7.4,0,c),(94,17.8,6.8,0,c),(95.5,18.6,7.4,0,c),(98,18.4,7,0,c),(101,17.4,5.8,0,c)],16,pw=3.4,k=1)
+ for s in(1,-1):
+  t=np.linspace(0,2*pi,13);L=[(6.8*np.sin(x)*(1-.35*np.cos(x)),9.8*np.cos(x)) for x in t[::-1]];rings(f'big{s}','stone',[[(x*r,58.5+y*r,c+s*z) for x,y in L[::s]] for r,z in((1.,6.4),(.96,9.),(.6,10.6),(.12,11.))]);ridge(f'bm{s}','silver',[(x*1.2,58.5+y*1.16,c+s*7.8) for x,y in L[:-1][::s]],(0,0,s),1.3,1.,True)
+  mask(lambda x,y,w,s=s:(x,86+y,c+s*(7.2+w)),f'h{s}',.62,horns=0,mouth=0,small=1);cut_(f'tg{s}','silver',[(-6,98),(-2.8,103),(0,124),(2.8,103),(6,98),(0,93)],3.,1.4,c+s*6.)
+ prongs('fa',[(16,47,1.4),(23,51.5,1.4),(29,59,1.4),(33.5,75,1.4)],4.4,sides=7,n=2,rib=.15);prongs('fb',[(15,75,1.4),(21,78,1.4),(26,84.5,1.4),(30,96,1.4)],3.6,sides=6,n=2,rib=.14,ribs=4)
+ tube('pc','fit',[(-346,3,3,-3,1),(-343,8,6.5,-3,1),(-336,12,9,-3,1.4),(-326,13.4,9.6,-2.6,1.5),(-314,12.6,9.2,-2,1.6),(-308,13,9.6,-1.6,1.6),(-306.5,14.4,10.4,-1.4,1.6),(-300,14.4,10.4,-1.2,1.6),(-298.5,13.4,9.2,-1,1.8),(-294,13.6,8.8,-.8,1.8)],14,k=1)
+ for s in(1,-1):mask(lambda x,y,w,s=s:(-2.6+x,-326-y,1.5+s*(8.4-.012*(y+3)**2+w)),f'p{s}',.62,horns=0,mouth=1,small=1)
+ for g in(-1,1):hook(f'pa{g}','claw',[(g*12-1.6,-303,1.6),(g*21-1.6,-303,1.6),(g*30-2,-307,1.6),(g*39-3,-314,1.6)],4.2,7,2,rib=.15);hook(f'pb{g}','claw',[(g*11-2,-310,1.6),(g*17-2,-313.5,1.6),(g*21-2,-319,1.6),(g*22-2,-326,1.6)],2.8,6,2)
+ fitbox()
+def tanto():
+ B=P.B;zones('bl',B,KZ)
+ a,b=13.4,7.6;S_=oval(a,b,.7);gripset(S_,a,-126,26,[0,-40,-80,-114],.7,b,big=(5.2,8.2),step=6.,st=(4.,4.6))
+ for s in(1,-1):
+  for i,(x,y,l,r,g) in enumerate(((-4,120,64,2.8,1),(1.5,112,92,3.2,-1),(6,118,56,2.6,1),(-8.5,124,44,2.,-1),(9.5,122,34,1.8,1))):ridge(f'fl{i}{s}','vein',curve([(x,y,s*4.6),(x+g*2.4,y+l*.25,s*4.9),(x-g*1.8,y+l*.5,s*4.7),(x+g*1.6,y+l*.76,s*4.4),(x-g*.4,y+l,s*4.)],2),(0,0,s),r*np.linspace(1,.03,9)**.6,.4)
+ tube('col','fit',[(24,14.6,8.6,.4,0),(27,15.6,9.4,.4,0),(31,15.6,9.4,.4,0),(32.5,14,8.4,.4,0),(39,14.6,9.,.2,0),(44,14.6,9,0,0),(45.5,13.4,8,0,0),(52,14,8.4,-1,0)],18,k=1)
+ prongs('fa',[(12,34,0),(22,33,0),(34,34.6,0),(47,42,0)],4.6,sides=8,n=3,rib=.15);prongs('fb',[(12,40,0),(19,42.6,0),(27,42.8,0),(35,48,0)],3.,sides=7,n=3,rib=.14,ribs=4);prongs('fc',[(12,29,0),(19,26.4,0),(25,27,0),(30,31,0)],2.2,sides=6,n=2)
+ tube('nk','fit',[(48,13.6,8.2,-1,0),(58,15.8,9.2,-1,0),(72,17,9.6,-1,0),(86,15,8.8,-2,0),(96,11,7.6,-3,0)],16,k=2);N_=oval(16.6,9.3,-1);scales(N_,50,84,[[t+d for d in(90,270) for t in(-50,-17,17,50)],[t+d for d in(90,270) for t in(-33,0,33)]],8.2,15,14.5,1.3,1,tag='nc')
+ q=lambda s,v,w:(-7-v*.62-.10*s,71+s,w);dragon(q,.98,jaw=0.,low=0,mane=2,tongue=0,w=.66)
+ hook('jaw','fit',[(6,76,0),(13,88,0),(18.4,101,0),(20.8,111,0),(21.6,118.6,0)],8.6,9,2,p=.45,flat=.9)
+ for g in(-1,1):
+  hook(f'jl{g}','silver',[(8,78,g*7.4),(13.6,90,g*7.),(18,102,g*5.),(20,113,g*2.8)],1.9,5,2,p=.4);hook(f'jc{g}','claw',[(12,72,g*7),(20,74,g*7),(25,81,g*5),(26,90,g*3)],2.6,6,2)
+  for i,(y,l) in enumerate(((114,7),(107,5),(100,4.6),(93,4))):x=20.4-(114-y)*.22;hook(f'jt{g}{i}','tooth',[(x-3,y,g*(2.6+(114-y)*.12)),(x-3-l*.5,y+.6,g*(3.2+(114-y)*.12)),(x-3-l,y+1.8,g*(3.+(114-y)*.12))],1.25,4,1)
+ hook('spi','claw',[(-14,60,0),(-20,68,0),(-22,80,0),(-20,92,0)],3.4,7,2)
+ tube('pc','fit',[(-154,.6,.6,.6,0),(-150,3,2.6,.6,0),(-142,7.6,5.8,.6,0),(-134,11.6,8,.7,0),(-131,12.4,8.6,.7,0),(-130,14.4,9.6,.7,0),(-125,14.6,9.8,.7,0),(-123.5,13.4,8.4,.7,0)],18,k=1);[hook(f'pq{n}','silver',[(.6+13.2*cos(t),-131,8.8*sin(t)),(.6+10.6*cos(t+.25),-138,7.6*sin(t+.25)),(.6+6.6*cos(t+.5),-146,5*sin(t+.5)),(.6+1.6*cos(t+.7),-152.4,1.4*sin(t+.7))],2.3,5,2) for n,t in enumerate(np.arange(8)*pi/4+.2)]
+ for s in(1,-1):mask(lambda x,y,w,s=s:(x-.2,38+y,s*(8.6+w)),f'h{s}',.40,horns=0,mouth=0,small=1)
+ for g in(-1,1):hook(f'pa{g}','claw',[(g*11+.6,-127,0),(g*20+.6,-125,0),(g*28,-129,0),(g*34,-141,0)],4.4,8,3,rib=.15);hook(f'pb{g}','claw',[(g*10+.6,-131,0),(g*16+.6,-133,0),(g*20,-138,0),(g*20.6,-146,0)],2.6,6,2)
+ fitbox()
+# -- first round
+# measured once from the originals: outlines (x, y) and girths (y, half x, half z, middle x, middle z), in the order each shape asks for them
+OLD_N={
+ 'w_dagger_dragon':[[[17.5,54.9],[13.5,63.4],[13.8,74.1],[20,80.1],[28,82.9],[17,102.6],[15.8,107.1],[11.5,169.6],[1,393.4],[0,377.9],[-1,393.4],[-11.5,169.6],[-15.8,107.1],[-17,102.6],[-28,82.9],[-20,80.1],[-13.8,74.1],[-13.5,63.4],[-17.5,54.9]],[[22,-77.7],[20.6,-66.7],[19.2,-61.7],[17,-58],[11.2,-51.2],[16,-35.3],[17.8,-26.2],[18.2,-10.5],[16.2,25.3],[51.3,31.2],[65,35.5],[70.2,38.8],[74.2,42.6],[77.8,47.3],[83,55.6],[87.7,65.3],[89.8,73.8],[88.9,77.9],[86.9,81.6],[83,86.8],[79.2,90.3],[78.5,74.5],[69.5,68.9],[65.6,67.1],[64.5,67.3],[58,71.6],[38.5,87.8],[45.9,72.8],[48,66],[47.9,61.9],[46,54.5],[35.6,54],[30.2,54.5],[23.6,56.4],[16.8,59.4],[11,63.8],[6.5,70.8],[0,88],[-6,71.4],[-10.2,64.5],[-16.2,59.9],[-23.3,56.6],[-30.2,54.5],[-35.6,53.9],[-46,54.5],[-47.9,61.9],[-48,66],[-45.9,72.8],[-38.5,87.8],[-58,71.6],[-65.2,67.1],[-69.5,68.9],[-78.5,74.5],[-79.2,90.3],[-83,86.8],[-86.9,81.6],[-88.9,77.9],[-89.8,73.8],[-87.7,65.3],[-83.1,55.6],[-77.8,47.3],[-74,42.5],[-69.8,38.6],[-64.2,35.3],[-50.6,31],[-16.2,25.3],[-18.2,-10.5],[-17.8,-26.2],[-16,-35.3],[-11.2,-51.2],[-17,-58],[-19.2,-61.7],[-20.6,-66.7],[-22,-77.7]]],
+ 'w_dagger_daedric':[[[11.7,41.5],[12.5,57.2],[13.7,63],[17.2,66.7],[19.5,62.5],[22.7,41.5],[36.2,33.7],[31.2,64.9],[29.7,79.2],[31.5,106.7],[40.7,111],[58.2,94.2],[56.4,130.8],[56.1,161.3],[58.2,196.2],[62,224.9],[66,244.2],[72.7,265],[90.5,313],[73.5,303.4],[65.5,297.7],[57.6,290.3],[50.3,281.9],[35.4,261.4],[21.2,237.7],[13.4,221.7],[4.5,199.5],[-6,169.7],[5.2,177.2],[9.2,173.7],[-14.8,86.7],[-2.5,91.7],[-1,91.5],[-0.5,90.1],[-0.1,76.6],[-1.3,37.2]],[[22.9,48],[22.3,61.5],[19.8,74.9],[19.3,88.4],[24.9,101.8],[29.7,115.3],[31.5,128.7],[32.4,142.2],[33.5,155.6],[32.6,169.1],[29.8,182.5],[28.6,196],[26.9,196],[23.3,182.5],[22.7,169.1],[20.9,155.6],[17.5,142.2],[14.5,128.7],[12.7,115.3],[7.9,101.8],[2.3,88.4],[2.8,74.9],[5.3,61.5],[5.9,48]],[[17.5,-104.1],[20.7,-103.1],[25.5,-109.1],[28,-96.6],[32.2,-95.1],[35.2,-98.4],[39.2,-96.9],[28.9,-73.1],[24,-58.8],[23.2,-51.6],[25.7,-42.6],[18.7,-36.9],[18.2,-31.5],[18.7,-28.6],[22.9,-23],[29.1,-16.9],[33,-11.6],[33.1,-9.6],[32.2,-6.1],[26.3,-7.4],[23.7,-7.4],[18.7,-3.6],[19,16.9],[22.9,20.4],[25.2,21.6],[28.9,22],[33.1,21.5],[37.2,20.1],[41.6,17.1],[45.8,12.9],[49.5,8.4],[54.5,-0.6],[58.2,-12],[61,-25.9],[64.6,-17.8],[65.9,-13.1],[66.8,-3.7],[66.6,7.3],[65.4,18.4],[62.8,29.6],[55.2,52.1],[50.7,53.1],[47,68.9],[42.7,69.4],[38.7,88.9],[34.2,79.9],[33.1,71.8],[34.4,59.1],[38.7,40.9],[24.1,45.5],[17,46.9],[10.5,46.9],[-2.3,45.4],[-6.3,53.4],[-7,60.3],[-6.6,77.1],[-12.1,71.1],[-15.6,63.1],[-19.6,48],[-21.9,36.3],[-22,26.9],[-16.8,18.6],[-15.9,8.1],[-16.8,-19.6],[-15.5,-46.4],[-12.7,-71.8],[-8.8,-95.9],[-14.1,-99.4],[-8.8,-109.6],[-2,-116.6],[-0.6,-109.6],[3.2,-107.6],[15.7,-124.4]]],
+ 'w_shortsword_daedric':[[[36.1,2.4,2.8,-17.7,3],[100.7,23.1,5.7,-0.7,1],[111.5,22.7,5.7,-0.7,0.8],[122.3,22.4,5.7,-0.7,0.7],[133,22,5.7,-0.7,0.5],[143.8,21.6,5.7,-0.8,0.4],[154.6,21.2,5.7,-0.8,0.3],[165.4,20.9,5.7,-0.8,0.1],[176.1,20.5,5.7,-0.9,-0],[186.9,20.1,5.7,-0.9,-0.2],[197.7,19.7,5.7,-0.9,-0.3],[208.5,19.4,5.7,-0.9,-0.4],[219.2,19,5.7,-1,-0.6],[230,18.6,5.7,-1,-0.7],[240.8,18.2,5.7,-1,-0.9],[251.6,18.3,5.6,-1.1,-0.8],[262.3,18.4,5.5,-1.1,-0.8],[273.1,18.5,5.4,-1.1,-0.7],[283.9,18.5,5.3,-1.2,-0.7],[294.7,18.6,5.2,-1.2,-0.6],[305.4,18.7,5.1,-1.3,-0.6],[316.2,18.8,5,-1.3,-0.5],[327,18.9,4.9,-1.3,-0.5],[337.8,19,4.8,-1.4,-0.4],[348.5,19.1,4.7,-1.4,-0.4],[359.3,19.2,4.6,-1.4,-0.3],[370.1,19.3,4.5,-1.5,-0.3],[380.9,19.4,4.4,-1.5,-0.2],[391.6,19.5,4.3,-1.6,-0.2],[402.4,19.5,4.1,-1.6,-0.1],[413.2,19.6,4,-1.6,-0.1],[423.9,19.7,3.9,-1.7,-0],[434.7,19.8,3.8,-1.7,0],[445.5,19.9,3.7,-1.7,0.1],[456.3,20,3.6,-1.8,0.1],[467,20.1,3.5,-1.8,0.2],[477.8,20.2,3.4,-1.8,0.2],[488.6,20.3,3.3,-1.9,0.3],[499.4,20.4,3.2,-1.9,0.3],[510.1,20.5,3.1,-2,0.4],[520.9,20.6,3,-2,0.4],[531.7,20.6,2.9,-2,0.5],[542.5,20.7,2.8,-2.1,0.5],[553.2,20.8,2.7,-2.1,0.6],[564,20.9,2.6,-2.1,0.6],[574.8,21,2.5,-2.2,0.7],[585.6,21.1,2.4,-2.2,0.7],[596.3,21.2,2.3,-2.3,0.8],[607.1,19.2,2,-2.3,0.8],[617.9,16,1.6,-2.3,0.8],[628.7,12.8,1.3,-2.3,0.8],[639.4,9.6,1,-2.4,0.9],[650.2,6.4,0.7,-2.4,0.9],[661,3.2,0.3,-2.5,0.9],[671.8,0,0,-2.5,0.9]],[[36.1,2.4,2.8,-17.7,3],[109.8,22.8,5.7,-0.7,0.8],[146.7,21.5,5.7,-0.8,0.4],[183.6,20.2,5.7,-0.9,-0.1],[220.4,19,5.7,-1,-0.6],[257.3,18.3,5.6,-1.1,-0.8],[294.2,18.6,5.2,-1.2,-0.6],[331,18.9,4.8,-1.3,-0.5],[367.9,19.3,4.5,-1.5,-0.3],[404.8,19.6,4.1,-1.6,-0.1],[441.6,19.9,3.8,-1.7,0],[478.5,20.2,3.4,-1.8,0.2],[515.4,20.5,3,-2,0.4],[552.3,20.8,2.7,-2.1,0.5],[589.1,21.1,2.3,-2.2,0.7],[605.6,19.6,2,-2.3,0.8],[622.2,14.7,1.5,-2.3,0.8],[637.1,10.3,1,-2.4,0.9],[650.3,6.4,0.6,-2.4,0.9],[661,3.2,0.3,-2.5,0.9],[667.6,1.2,0.1,-2.5,0.9]],[[-119.8,1,1.3,7.9,-9.5],[-97.8,10.5,8.7,1.8,-2.6],[-75.8,14,11.5,-0.2,-0.3],[-53.8,14.5,11.9,-0.2,-0.2],[-31.8,14.8,12.1,-0.3,-0.2],[-9.8,14.6,12,-0.3,-0.1],[12.2,14.1,11.5,-0.3,0],[34.2,10.5,8.7,-2.4,2.5],[56.1,1,1.3,-8.5,9.5]],[[-8.3,53],[-9.1,55],[-8.3,61.2],[-9.9,65.1],[-14.3,73.5],[-15.3,82.2],[-27.8,83.5],[-29.1,96.8],[-39.8,88.3],[-45.3,84.8],[-50.7,82.5],[-56.2,80.9],[-69.9,78.1],[-90.9,76.2],[-100.6,76.5],[-108.4,77.9],[-125.3,82.2],[-113.9,70.6],[-107.8,65.5],[-101.6,61.7],[-95,58.5],[-80.3,53.2],[-56.7,47.6],[-49.5,46.2],[-41.6,45.5],[-30.3,46],[-5.8,49]],[[30.6,46.2],[41.9,45.8],[49.7,46.5],[56.9,47.9],[80.4,53.6],[95,59.1],[101.5,62.2],[107.7,66],[113.8,71.3],[125.4,83.3],[108.5,78.8],[100.7,77.3],[95.5,76.8],[85.7,77],[69.7,78.6],[56.1,81.4],[50.7,83.1],[45.4,85.3],[39.8,88.7],[28.9,96.8],[27.7,83.8],[15.4,83],[14.4,73.8],[10.2,65.2],[8.7,61.3],[9.4,55],[8.6,53],[6.2,49]],[[19.2,36.3],[20,60.7],[22,73.3],[27.9,89.6],[44.5,123.3],[-0.2,102.3],[-44.5,123.3],[-27.9,89.6],[-22,73.3],[-20,60.7],[-19.2,36.3]],[[-8.2,-165.1],[-1,-162.1],[0.3,-162],[8.2,-165.1],[30.2,-175.9],[19.5,-160],[15.5,-151.4],[13.7,-140.9],[13.2,-118.4],[-13.2,-118.4],[-13.7,-140.9],[-15.5,-151.4],[-19.5,-160],[-30.2,-175.9]]],
+ 'w_longsword_daedric':[[[212.8,5.9,0.5,13.6,-6.5],[224.9,30.6,5.6,0.7,-1.2],[237.1,30.3,5.6,0.7,-1.1],[249.3,30.1,5.6,0.7,-1],[261.5,29.8,5.6,0.7,-0.9],[273.7,29.6,5.6,0.7,-0.7],[285.8,29.3,5.6,0.7,-0.6],[298,29.1,5.6,0.7,-0.5],[310.2,28.9,5.6,0.7,-0.4],[322.4,28.6,5.6,0.8,-0.3],[334.6,28.4,5.6,0.8,-0.1],[346.8,28.1,5.6,0.8,-0],[358.9,27.9,5.6,0.8,0.1],[371.1,27.6,5.6,0.8,0.2],[383.3,27.4,5.6,0.8,0.4],[395.5,27.2,5.6,0.8,0.5],[407.7,26.9,5.6,0.8,0.6],[419.9,26.7,5.6,0.9,0.7],[432,26.6,5.6,0.9,0.8],[444.2,26.8,5.5,0.9,0.8],[456.4,26.9,5.4,0.9,0.8],[468.6,27.1,5.3,1,0.7],[480.8,27.2,5.2,1,0.7],[493,27.4,5.1,1,0.7],[505.1,27.5,5,1.1,0.7],[517.3,27.7,4.9,1.1,0.7],[529.5,27.8,4.8,1.1,0.7],[541.7,28,4.7,1.2,0.7],[553.9,28.2,4.6,1.2,0.7],[566.1,28.3,4.5,1.2,0.6],[578.2,28.5,4.4,1.3,0.6],[590.4,28.6,4.3,1.3,0.6],[602.6,28.8,4.2,1.3,0.6],[614.8,28.9,4.1,1.4,0.6],[627,29.1,4,1.4,0.6],[639.2,29.2,3.9,1.4,0.6],[651.3,29.4,3.8,1.5,0.6],[663.5,29.5,3.7,1.5,0.6],[675.7,29.7,3.6,1.5,0.5],[687.9,29.9,3.5,1.6,0.5],[700.1,30,3.5,1.6,0.5],[712.3,30.2,3.4,1.6,0.5],[724.4,30.3,3.3,1.7,0.5],[736.6,30.5,3.2,1.7,0.5],[748.8,30.6,3.1,1.7,0.5],[761,30.8,3,1.7,0.5],[773.2,30.9,2.9,1.8,0.4],[785.4,31.1,2.8,1.8,0.4],[797.5,31.3,2.7,1.8,0.4],[809.7,31.4,2.6,1.9,0.4],[821.9,31.6,2.5,1.9,0.4],[834.1,31.7,2.4,1.9,0.4],[846.3,31.9,2.3,2,0.4],[858.5,32,2.1,2,0.4],[870.6,27.3,1.7,2,0.3],[882.8,21.8,1.3,2,0.3],[895,16.4,1,2.1,0.3],[907.2,10.9,0.7,2.1,0.3],[919.4,5.5,0.3,2.1,0.3],[931.6,0,0,2.2,0.3]],[[212.8,5.9,0.5,13.6,-6.5],[250.4,30.1,5.6,0.7,-1],[288,29.3,5.6,0.7,-0.6],[325.6,28.6,5.6,0.8,-0.2],[363.3,27.8,5.6,0.8,0.2],[400.9,27,5.6,0.8,0.5],[438.5,26.7,5.5,0.9,0.8],[476.2,27.2,5.2,1,0.7],[513.8,27.6,4.9,1.1,0.7],[551.4,28.1,4.6,1.2,0.7],[589.1,28.6,4.3,1.3,0.6],[626.7,29.1,4,1.4,0.6],[664.3,29.6,3.7,1.5,0.6],[702,30,3.4,1.6,0.5],[739.6,30.5,3.1,1.7,0.5],[777.2,31,2.8,1.8,0.4],[814.9,31.5,2.5,1.9,0.4],[852.5,32,2.2,2,0.4],[868.3,28.3,1.8,2,0.4],[884.1,21.3,1.3,2,0.3],[898.4,14.9,0.9,2.1,0.3],[911,9.2,0.6,2.1,0.3],[921.3,4.6,0.3,2.1,0.3],[927.6,1.8,0.1,2.2,0.3]],[[-132.9,0.8,1.1,-7.7,9],[-108.1,10.4,8.6,-1.8,1.8],[-83.2,13.9,11.4,0.1,-0.6],[-58.3,14.4,11.8,0.1,-0.6],[-33.5,14.7,12,0.1,-0.5],[-8.6,14.7,11.6,0.1,-0.6],[16.2,14.2,10.5,0.1,-0.6],[41.1,10.6,7.3,2.1,-2],[66,0.8,0.6,8,-5.9]],[[-27.1,98.1],[-13.2,103.6],[1.9,108.3],[16,103.5],[28.9,98.1],[36.2,97.8],[42.4,99.6],[47.9,105.1],[51.7,112.1],[52.5,118.2],[52.4,124.3],[61.4,126.8],[70.5,131.4],[79.4,138.1],[86.8,148.7],[91.4,160.6],[91.7,170.5],[90.7,180.4],[72.9,164.4],[44.9,174.9],[48.8,179],[51.9,183.9],[53.3,193.2],[51.2,203.4],[37,214.8],[22.2,227.9],[20.6,250.8],[20.7,271.9],[17.1,277.7],[12.4,281.6],[7,284],[1.2,284.9],[-4.9,284],[-10.6,281.6],[-15.5,276.9],[-18.8,271.9],[-19.3,267.9],[-32.8,269.4],[-57.6,265.9],[-69.4,267.2],[-81.1,269.4],[-71.5,262.7],[-61.3,257.4],[-35.6,255.6],[-27.3,252.1],[-19.6,247.9],[-20.1,239.4],[-36.1,241.6],[-61.1,237.4],[-73,238.8],[-84.8,241.4],[-75.3,233.6],[-65.1,227.4],[-39.3,225.1],[-30.3,220.1],[-39.9,212],[-47.3,203.4],[-49.3,193.2],[-48.3,183.9],[-43.1,176.6],[-43.3,174.6],[-73.3,164.9],[-89.6,179.4],[-90.9,172.2],[-91.3,164.6],[-88.1,151.3],[-81.6,138.9],[-71.7,131.2],[-61.1,126.3],[-50.8,124.6],[-50.8,118.3],[-49.8,112.1],[-46.1,105.1],[-40.6,99.6],[-34.4,97.8]],[[44.9,150.1],[47.7,191.8],[44.9,208.6],[38,215.8],[29,221],[22.2,227.9],[20.2,242.1],[21.5,258.8],[20.7,271.9],[18.3,276.2],[15.3,279.4],[11.9,281.9],[8.4,283.5],[0.7,284.9],[-6.7,283.5],[-10.1,281.9],[-13.6,278.9],[-16.8,275.2],[-18.8,271.9],[-19.3,267.9],[-32.8,269.4],[-44.8,267.6],[-44.8,256.1],[-35.6,255.6],[-30.7,253.7],[-20.1,248.4],[-19.6,246.4],[-20.1,239.4],[-34.8,241.6],[-44.8,240.1],[-44.8,225.6],[-39.3,225.1],[-36.5,223.9],[-30.6,220.4],[-30.3,218.9],[-41,210.7],[-44.8,205.6],[-46.5,196.7],[-46,186.4],[-44.8,178.9],[-42.8,175.1],[-44.8,174.4],[-44.8,150.1]],[[-34.5,215.8],[-30,219.2],[-28.5,219.2],[-26,218.1],[-19.2,214.2],[-18.8,239],[-20,239.5],[-19,271.7],[-20.2,239.5],[-30.5,241.4],[-36,241.7],[-43.9,240.5],[-52.3,238.4],[-60.8,237.2],[-68.8,238],[-84.8,241.5],[-72,231.1],[-65,227.2],[-56.4,225.8],[-47.2,225.8],[-39.5,225],[-36,223.5],[-30.2,220],[-30.2,219],[-33.9,215.1],[-47.5,203.2]],[[-19.7,247.4],[-18.2,247.6],[-15.7,246.4],[-15.2,267.4],[-18.9,268.1],[-18.9,271.9],[-19.2,268.1],[-27.9,269.2],[-32.7,269.4],[-39.9,268.4],[-47.9,266.7],[-55.9,265.9],[-64.2,266.5],[-81.2,269.4],[-68.3,260.6],[-61.4,257.4],[-52.9,256.2],[-43.9,256.4],[-35.7,255.6],[-30.1,253.6],[-19.9,248.4],[-20.4,227.9]],[[-13.4,26.9],[-9.8,27.5],[-6.3,30.1],[0.2,37.8],[-1.7,48.7],[-1.6,53.5],[-0.1,56.6],[4.4,62],[5.7,61.8],[5.3,49.8],[6.2,45],[8,42.8],[12.7,39.5],[17.3,42.3],[19.2,44.5],[20.5,53.8],[20.1,66.6],[20.7,77.5],[22.3,82.5],[26.4,90.8],[20,96.6],[17.9,99.8],[17.6,102.8],[18.4,109],[-15.1,108.8],[-15.1,104.5],[-20.9,101.1],[-23.3,98.8],[-25.4,94.4],[-28.3,83.8],[-24.7,79],[-23.4,76.4],[-24.7,70.4],[-28.8,56.3],[-22.6,54],[-21.1,27.5]]],
+ 'w_claymore_daedric':[[[168.3,12.1,0.5,-7.1,3.5],[188,29.1,5.6,-0.4,-1.9],[207.6,27.4,5.6,-0.4,-2.3],[227.3,25.6,5.6,-0.4,-2.6],[247,23.9,5.6,-0.4,-2.9],[266.6,22.2,5.6,-0.4,-3.3],[286.3,20.4,5.6,-0.4,-3.6],[305.9,18.7,5.6,-0.4,-4],[325.6,18.3,5.6,-0.4,-4.1],[345.2,18.5,5.5,-0.4,-4.2],[364.9,18.7,5.4,-0.4,-4.3],[384.6,18.9,5.4,-0.5,-4.3],[404.2,19.1,5.3,-0.5,-4.4],[423.9,19.3,5.2,-0.5,-4.5],[443.5,19.5,5.1,-0.5,-4.5],[463.2,19.7,5.1,-0.5,-4.6],[482.9,19.9,5,-0.5,-4.6],[502.5,20,4.9,-0.6,-4.7],[522.2,20.2,4.9,-0.6,-4.8],[541.8,20.4,4.8,-0.6,-4.8],[561.5,20.6,4.7,-0.6,-4.9],[581.1,20.8,4.6,-0.6,-5],[600.8,21,4.6,-0.6,-5],[620.5,21.2,4.5,-0.7,-5.1],[640.1,21.4,4.4,-0.7,-5.2],[659.8,21.6,4.4,-0.7,-5.2],[679.4,21.8,4.3,-0.7,-5.3],[699.1,22,4.2,-0.7,-5.4],[718.8,22.2,4.1,-0.7,-5.4],[738.4,22.3,4.1,-0.7,-5.5],[758.1,22.5,4,-0.8,-5.6],[777.7,22.7,3.9,-0.8,-5.6],[797.4,22.9,3.8,-0.8,-5.7],[817,23.1,3.8,-0.8,-5.7],[836.7,23.3,3.7,-0.8,-5.8],[856.4,23.5,3.6,-0.8,-5.9],[876,23.7,3.6,-0.9,-5.9],[895.7,23.9,3.5,-0.9,-6],[915.3,24.1,3.4,-0.9,-6.1],[935,24.3,3.3,-0.9,-6.1],[954.7,24.4,3.3,-0.9,-6.2],[974.3,24.6,3.2,-0.9,-6.3],[994,24.8,3.1,-1,-6.3],[1013.6,25,3.1,-1,-6.4],[1033.3,25.2,3,-1,-6.5],[1052.9,25.4,2.9,-1,-6.5],[1072.6,25.6,2.8,-1,-6.6],[1092.3,25.8,2.8,-1,-6.6],[1111.9,26,2.7,-1.1,-6.7],[1131.6,26.2,2.6,-1.1,-6.8],[1151.2,26.4,2.6,-1.1,-6.8],[1170.9,26.6,2.5,-1.1,-6.9],[1190.6,26.7,2.4,-1.1,-7],[1210.2,26.9,2.3,-1.1,-7],[1229.9,27.1,2.3,-1.1,-7.1],[1249.5,27.3,2.2,-1.2,-7.2],[1269.2,22.6,1.7,-1.2,-7.2],[1288.8,15.1,1.1,-1.2,-7.3],[1308.5,7.5,0.6,-1.2,-7.3],[1328.2,0,0,-1.2,-7.3]],[[168.3,12.1,0.5,-7.1,3.5],[230.4,25.4,5.6,-0.4,-2.7],[292.5,19.9,5.6,-0.4,-3.7],[354.6,18.6,5.5,-0.4,-4.2],[416.7,19.2,5.2,-0.5,-4.4],[478.7,19.8,5,-0.5,-4.6],[540.8,20.4,4.8,-0.6,-4.8],[602.9,21,4.6,-0.6,-5],[665,21.6,4.3,-0.7,-5.2],[727.1,22.2,4.1,-0.7,-5.5],[789.2,22.8,3.9,-0.8,-5.7],[851.3,23.4,3.7,-0.8,-5.9],[913.3,24,3.4,-0.9,-6.1],[975.4,24.7,3.2,-0.9,-6.3],[1037.5,25.3,3,-1,-6.5],[1099.6,25.9,2.7,-1,-6.7],[1161.7,26.5,2.5,-1.1,-6.9],[1223.8,27.1,2.3,-1.1,-7.1],[1244.7,27.3,2.2,-1.2,-7.2],[1265.5,24,1.8,-1.2,-7.2],[1284.3,16.8,1.3,-1.2,-7.2],[1301,10.4,0.8,-1.2,-7.3],[1314.6,5.2,0.4,-1.2,-7.3],[1322.9,2,0.2,-1.2,-7.3]],[[-264.4,0.8,1,7.6,-10.4],[-221.9,10.4,8.6,1.7,-3.3],[-179.4,14,11.4,-0.2,-1.1],[-136.8,14.5,11.9,-0.2,-1.3],[-94.3,14.8,12.1,-0.2,-1.4],[-51.8,14.6,11.9,-0.2,-1.5],[-9.3,14.1,11.4,-0.2,-1.5],[33.2,10.3,8.4,-3.4,-1.5],[75.8,0.1,0.3,-13.1,-1.7]],[[-46.5,67],[-50,77],[-31.2,102.5],[-29,101.5],[-25.7,98.3],[-18.5,88.3],[-15,73.8],[2.5,74.5],[15,73.8],[18.5,88.3],[25.7,98.3],[29,101.5],[31.2,102.5],[50,77],[46.5,67],[43.5,30.8],[61.8,58.2],[67,70.3],[66.4,76.7],[64.4,82.5],[63.8,87.5],[65.1,91.2],[67.5,94.4],[70.5,96.8],[75.3,98.1],[86.8,98.3],[91.8,90.8],[109.2,114.1],[116.5,125.5],[124.1,142.8],[131.3,170.3],[134.9,190.5],[136.5,209.8],[135.5,224.7],[130.5,253.3],[124.5,223.2],[119.8,208.8],[111.7,194.3],[101.8,180.4],[92.5,169],[83,159.4],[70.5,151.6],[54.5,144.8],[67.5,135.5],[63.6,125.5],[61,121.5],[57.4,119.4],[49.2,117.2],[33,119.2],[24.8,122.5],[16,131.8],[0,157.3],[-15.9,131.8],[-24.8,122.5],[-33.2,118.9],[-42.2,117.3],[-54.2,118],[-61,121.5],[-64.1,125.6],[-66.5,130.5],[-67.5,135.1],[-63.8,138.8],[-54.5,144.8],[-70.6,151.7],[-82.5,159],[-91,167.5],[-100.6,179],[-111,193.3],[-119.5,208.3],[-124.4,222.9],[-130.5,253.3],[-135.5,224.7],[-136.5,209.8],[-134.8,190.4],[-131.2,170.1],[-127,152.5],[-121.3,135.3],[-117.2,127],[-109.8,115.2],[-91.5,90.5],[-86.8,98.3],[-75.3,98.1],[-70.5,96.8],[-67.5,94.4],[-65.1,91.2],[-63.8,87.5],[-64.4,82.5],[-66.4,76.7],[-67,70.3],[-61.8,58.2],[-43.5,30.8]],[[-11.7,204.6],[-25,205.4],[-31.2,206.3],[-40.7,209.5],[-55.2,216.7],[-65.6,222.7],[-74.7,229.1],[-80.3,234.4],[-89.7,245.3],[-88.6,233.4],[-87,227.1],[-81.2,216.5],[-73.1,205.3],[-65.2,195.6],[-55.8,185.9],[-50.5,181.6],[-42.2,176.2],[-23.5,165.8]],[[41,176.1],[49.3,181.5],[54.7,185.8],[64.1,195.7],[72,205.4],[80.1,216.7],[85.8,227.2],[87.4,233.5],[88.3,245.5],[78.9,234.5],[73.3,229.2],[64.2,222.8],[53.9,216.8],[39.5,209.6],[30,206.5],[23.8,205.5],[10.6,204.7],[22.3,166]],[[0,-303.6],[29.8,-320.1],[18.7,-293.8],[14.8,-281.1],[13.4,-271.2],[12.8,-252.1],[-12.8,-252.1],[-13.4,-271.2],[-14.8,-281.1],[-18.7,-293.8],[-29.8,-320.1]]],
+ 'w_shortsword_ebony':[[[68.6,6,0.6,10.6,6.5],[77.9,23.2,5.9,-0.9,1.4],[87.3,23.2,5.9,-0.9,1.3],[96.6,23.2,5.9,-0.9,1.1],[105.9,23.2,5.9,-0.9,1],[115.2,23.2,5.9,-0.9,0.8],[124.6,23.2,5.9,-0.8,0.7],[133.9,23.2,5.9,-0.8,0.5],[143.2,23.2,5.9,-0.8,0.4],[152.6,23.2,5.9,-0.8,0.2],[161.9,23.2,5.9,-0.8,0.1],[171.2,23.2,5.9,-0.7,-0.1],[180.6,23.2,5.9,-0.7,-0.2],[189.9,23.2,5.9,-0.7,-0.4],[199.2,23.2,5.9,-0.7,-0.5],[208.6,23.2,5.9,-0.7,-0.7],[217.9,23.2,5.8,-0.6,-0.7],[227.2,23.1,5.8,-0.6,-0.7],[236.5,23.1,5.7,-0.6,-0.7],[245.9,23.1,5.6,-0.6,-0.7],[255.2,23.1,5.5,-0.6,-0.7],[264.5,23.1,5.4,-0.6,-0.7],[273.9,23.1,5.3,-0.5,-0.7],[283.2,23.1,5.2,-0.5,-0.7],[292.5,23.1,5.1,-0.5,-0.7],[301.9,23,5,-0.5,-0.7],[311.2,23,4.9,-0.5,-0.7],[320.5,23,4.8,-0.4,-0.7],[329.9,23,4.7,-0.4,-0.7],[339.2,23,4.6,-0.4,-0.7],[348.5,23,4.5,-0.4,-0.7],[357.9,23,4.4,-0.4,-0.7],[367.2,23,4.3,-0.4,-0.7],[376.5,22.9,4.2,-0.3,-0.7],[385.8,22.9,4.1,-0.3,-0.7],[395.2,22.9,4,-0.3,-0.7],[404.5,22.9,3.9,-0.3,-0.7],[413.8,22.9,3.8,-0.3,-0.7],[423.2,22.9,3.7,-0.3,-0.7],[432.5,22.9,3.6,-0.2,-0.7],[441.8,22.9,3.5,-0.2,-0.7],[451.2,22.9,3.4,-0.2,-0.7],[460.5,22.8,3.3,-0.2,-0.8],[469.8,22.8,3.2,-0.2,-0.8],[479.2,22.8,3.1,-0.1,-0.8],[488.5,22.8,3,-0.1,-0.8],[497.8,22.8,2.9,-0.1,-0.8],[507.1,22.8,2.8,-0.1,-0.8],[516.5,22.8,2.7,-0.1,-0.8],[525.8,22.8,2.6,-0.1,-0.8],[535.1,22.7,2.5,-0,-0.8],[544.5,22.7,2.4,-0,-0.8],[553.8,20.8,2.3,-0,-0.8],[563.1,17.8,2.1,0,-0.8],[572.5,14.8,2,0,-0.8],[581.8,11.9,1.8,0,-0.8],[591.1,8.9,1.7,0.1,-0.8],[600.5,5.9,1.5,0.1,-0.8],[609.8,3,1.3,0.1,-0.7],[619.1,0,0,0.1,-0.8]],[[68.6,6,0.6,10.6,6.5],[100.2,23.2,5.9,-0.9,1.1],[131.7,23.2,5.9,-0.8,0.6],[163.3,23.2,5.9,-0.8,0.1],[194.8,23.2,5.9,-0.7,-0.4],[226.4,23.1,5.8,-0.6,-0.7],[258,23.1,5.4,-0.6,-0.7],[289.5,23.1,5.1,-0.5,-0.7],[321.1,23,4.8,-0.4,-0.7],[352.7,23,4.4,-0.4,-0.7],[384.2,22.9,4.1,-0.3,-0.7],[415.8,22.9,3.8,-0.3,-0.7],[447.4,22.9,3.5,-0.2,-0.7],[478.9,22.8,3.1,-0.1,-0.8],[510.5,22.8,2.8,-0.1,-0.8],[542,22.7,2.5,-0,-0.8],[557.5,19.6,2.2,-0,-0.8],[572.9,14.7,2,0,-0.8],[586.7,10.3,1.8,0.1,-0.8],[599.1,6.4,1.6,0.1,-0.8],[609.1,3.2,1.4,0.1,-0.7],[615.3,1.2,0.5,0.1,-0.8]],[[-115,2.2,3.5,7.3,-8.2],[-94.4,10.8,9.4,0.7,-2.7],[-73.9,14,11.6,-1.4,-0.9],[-53.3,14.6,12.1,-1.3,-0.8],[-32.7,14.8,12.3,-1.2,-0.7],[-12.2,14.6,12.1,-1.2,-0.6],[8.4,14,11.7,-1.1,-0.5],[29,10.8,9.4,-3.2,1.5],[49.5,2.2,3.5,-9.8,7]],[[-24.6,-126.3],[-22.4,-130.3],[-17,-134.1],[-2.9,-140.1],[11.5,-134.8],[17.1,-131.3],[19.8,-127.5],[23.1,-118.8],[13.9,-115.7],[8.9,-114.6],[1,-113.9],[-7.5,-113.8],[-15.1,-114.3],[-19.4,-115.1],[-26.9,-117.3]],[[-62.5,72.8],[-52.5,67.8],[-31.5,51.4],[-19.2,44.8],[-6.8,42.3],[6.3,42.2],[18.8,44.5],[31.1,51.2],[52.5,67.8],[62.5,72.8],[67.2,94],[55.8,83.8],[49.2,79.8],[40.4,77.2],[30.6,76],[7,74.7],[-7.1,74.7],[-20.2,75.3],[-39.7,77.1],[-48.2,79.5],[-55,83.5],[-67.2,93.5]]],
+ 'w_longsword_ebony':[[[148.2,5.3,0.5,11.5,6.4],[161.4,23.2,5.7,-0.7,1],[174.5,23.2,5.7,-0.7,0.8],[187.6,23.2,5.7,-0.6,0.6],[200.7,23.2,5.7,-0.6,0.3],[213.8,23.2,5.7,-0.6,0.1],[226.9,23.2,5.7,-0.5,-0.1],[240,23.2,5.7,-0.5,-0.3],[253.1,23.2,5.7,-0.4,-0.5],[266.3,23.2,5.7,-0.4,-0.7],[279.4,23.2,5.7,-0.4,-1],[292.5,23.2,5.7,-0.3,-1.2],[305.6,23.2,5.7,-0.3,-1.2],[318.7,23.1,5.6,-0.3,-1.2],[331.8,23.1,5.5,-0.2,-1.2],[344.9,23.1,5.4,-0.2,-1.2],[358,23.1,5.3,-0.2,-1.2],[371.2,23.1,5.2,-0.1,-1.2],[384.3,23.1,5.2,-0.1,-1.2],[397.4,23.1,5.1,-0.1,-1.3],[410.5,23.1,5,-0,-1.3],[423.6,23.1,4.9,-0,-1.3],[436.7,23.1,4.8,0,-1.3],[449.8,23,4.8,0.1,-1.3],[462.9,23,4.7,0.1,-1.3],[476.1,23,4.6,0.1,-1.3],[489.2,23,4.5,0.2,-1.3],[502.3,23,4.4,0.2,-1.3],[515.4,23,4.3,0.2,-1.4],[528.5,23,4.3,0.2,-1.4],[541.6,23,4.2,0.3,-1.4],[554.7,23,4.1,0.3,-1.4],[567.8,23,4,0.3,-1.4],[581,22.9,3.9,0.4,-1.4],[594.1,22.9,3.9,0.4,-1.4],[607.2,22.9,3.8,0.4,-1.4],[620.3,22.9,3.7,0.5,-1.4],[633.4,22.9,3.6,0.5,-1.5],[646.5,22.9,3.5,0.5,-1.5],[659.6,22.9,3.5,0.6,-1.5],[672.7,22.9,3.4,0.6,-1.5],[685.9,22.9,3.3,0.6,-1.5],[699,22.8,3.2,0.7,-1.5],[712.1,22.8,3.1,0.7,-1.5],[725.2,22.8,3,0.7,-1.5],[738.3,22.8,3,0.7,-1.5],[751.4,22.8,2.9,0.8,-1.5],[764.5,22.8,2.8,0.8,-1.6],[777.7,22.8,2.7,0.8,-1.6],[790.8,22.8,2.6,0.9,-1.6],[803.9,22.8,2.6,0.9,-1.6],[817,22.8,2.5,0.9,-1.6],[830.1,22.7,2.4,1,-1.6],[843.2,22.7,2.3,1,-1.6],[856.3,20.8,2,1,-1.6],[869.4,16.7,1.6,1,-1.7],[882.6,12.5,1.2,1.1,-1.7],[895.7,8.3,0.8,1.1,-1.7],[908.8,4.2,0.4,1.1,-1.7],[921.9,0,0,1.2,-1.7]],[[148.2,5.3,0.5,11.5,6.4],[194.7,23.2,5.7,-0.6,0.4],[241.1,23.2,5.7,-0.5,-0.3],[287.5,23.2,5.7,-0.3,-1.1],[333.9,23.1,5.5,-0.2,-1.2],[380.3,23.1,5.2,-0.1,-1.2],[426.8,23.1,4.9,0,-1.3],[473.2,23,4.6,0.1,-1.3],[519.6,23,4.3,0.2,-1.4],[566,23,4,0.3,-1.4],[612.4,22.9,3.7,0.4,-1.4],[658.8,22.9,3.5,0.6,-1.5],[705.3,22.8,3.2,0.7,-1.5],[751.7,22.8,2.9,0.8,-1.5],[798.1,22.8,2.6,0.9,-1.6],[844.5,22.7,2.3,1,-1.6],[860,19.7,1.9,1,-1.6],[875.5,14.8,1.4,1.1,-1.7],[889.4,10.3,1,1.1,-1.7],[901.8,6.4,0.6,1.1,-1.7],[911.8,3.2,0.3,1.2,-1.7],[918,1.2,0.1,1.2,-1.7]],[[-112.9,1.7,2.6,7.1,-9],[-93.4,10.7,9.1,0.7,-3],[-73.9,14,11.5,-1.4,-1],[-54.5,14.6,11.9,-1.3,-1],[-35,14.8,12.2,-1.2,-0.9],[-15.5,14.6,12,-1.1,-0.9],[4,14,11.5,-1.1,-0.7],[23.5,10.7,9.1,-3.2,1.4],[43,1.7,2.6,-9.6,7.4]],[[-24.6,-124.3],[-22.4,-128.3],[-17.1,-132.1],[-2.9,-138],[11.5,-132.7],[17.1,-129.3],[19.7,-125.5],[23.1,-117],[13.5,-113.7],[8.3,-112.5],[0.7,-111.8],[-7.5,-111.8],[-14.9,-112.3],[-19.2,-113.1],[-26.9,-115.3]],[[-77.8,75.7],[-75.7,71.3],[-69.5,63.7],[-64.5,65.7],[-62,66],[-59.1,65.2],[-52.5,61.2],[-31.2,44.6],[-18.8,38],[-6.4,35.6],[6.4,35.6],[18.8,38],[31.2,44.6],[52.5,61.2],[59.1,65.2],[62,66],[64.5,65.7],[69.5,63.7],[75.8,71.9],[77.8,76.5],[77.7,83.1],[74.2,98],[69.5,90.6],[66.5,87],[61.6,82],[55.8,77.1],[49.2,73.2],[40.6,70.7],[30.8,69.5],[7.1,68.1],[-7.1,68.1],[-30.8,69.5],[-40.6,70.7],[-49.2,73.2],[-55.8,77.1],[-61.6,82],[-66.5,87],[-69.5,90.6],[-74.2,98],[-77.7,82.5]],[[24,68.7],[20.5,82.2],[19.2,89.4],[18.5,98.9],[18.4,109],[19.5,118.9],[22.4,128.6],[30.8,147.7],[19,150.9],[13.8,153.7],[8.8,159.4],[0.2,173.9],[-8.6,159.4],[-13.8,153.7],[-19.1,150.9],[-30.8,147.7],[-22.4,128.6],[-19.5,118.9],[-18.4,109],[-18.5,98.9],[-19.2,89.4],[-20.5,82.2],[-24,68.7]]],
+ 'w_broadsword_ebony':[[[180.3,7,0.7,24,4.2],[191.3,40.1,5.5,-0,-0.4],[202.3,40.1,5.5,0,-0.6],[213.2,40.2,5.5,0,-0.8],[224.2,40.3,5.5,0.1,-1],[235.1,40.3,5.5,0.1,-1.2],[246.1,40.4,5.5,0.1,-1.4],[257,40.5,5.5,0.2,-1.6],[268,40.5,5.5,0.2,-1.9],[278.9,40.6,5.5,0.2,-2.1],[289.9,40.7,5.5,0.3,-2.3],[300.9,40.7,5.5,0.3,-2.5],[311.8,40.7,5.4,0.3,-2.5],[322.8,40.7,5.4,0.3,-2.5],[333.7,40.6,5.3,0.3,-2.5],[344.7,40.6,5.2,0.4,-2.6],[355.6,40.6,5.1,0.4,-2.6],[366.6,40.5,5.1,0.4,-2.6],[377.6,40.5,5,0.4,-2.6],[388.5,40.5,4.9,0.4,-2.6],[399.5,40.4,4.8,0.5,-2.7],[410.4,40.4,4.7,0.5,-2.7],[421.4,40.4,4.7,0.5,-2.7],[432.3,40.3,4.6,0.5,-2.7],[443.3,40.3,4.5,0.5,-2.7],[454.3,40.3,4.4,0.6,-2.8],[465.2,40.3,4.4,0.6,-2.8],[476.2,40.2,4.3,0.6,-2.8],[487.1,40.2,4.2,0.6,-2.8],[498.1,40.2,4.1,0.6,-2.8],[509,40.1,4.1,0.7,-2.9],[520,40.1,4,0.7,-2.9],[531,40.1,3.9,0.7,-2.9],[541.9,40,3.8,0.7,-2.9],[552.9,40,3.8,0.7,-2.9],[563.8,40,3.7,0.7,-3],[574.8,39.9,3.6,0.8,-3],[585.7,39.9,3.5,0.8,-3],[596.7,39.9,3.5,0.8,-3],[607.6,39.9,3.4,0.8,-3.1],[618.6,39.8,3.3,0.8,-3.1],[629.6,39.8,3.2,0.9,-3.1],[640.5,39.8,3.1,0.9,-3.1],[651.5,39.7,3.1,0.9,-3.1],[662.4,39.7,3,0.9,-3.2],[673.4,39.7,2.9,0.9,-3.2],[684.3,39.6,2.8,1,-3.2],[695.3,39.6,2.8,1,-3.2],[706.3,39.6,2.7,1,-3.2],[717.2,39.5,2.6,1,-3.3],[728.2,39.5,2.5,1,-3.3],[739.1,39.5,2.5,1.1,-3.3],[750.1,39.4,2.4,1.1,-3.3],[761,39.4,2.3,1.1,-3.3],[772,36.1,2,1.1,-3.4],[783,28.9,1.5,1.1,-3.4],[793.9,21.7,1,1.1,-3.4],[804.9,14.5,0.6,1.1,-3.4],[815.8,7.2,0.3,1.2,-3.5],[826.8,0,0,1.2,-3.5]],[[180.3,7,0.7,24,4.2],[218.3,40.2,5.5,0.1,-0.9],[256.2,40.5,5.5,0.2,-1.6],[294.1,40.7,5.5,0.3,-2.4],[332,40.6,5.3,0.3,-2.5],[370,40.5,5,0.4,-2.6],[407.9,40.4,4.8,0.5,-2.7],[445.8,40.3,4.5,0.5,-2.7],[483.7,40.2,4.2,0.6,-2.8],[521.7,40.1,4,0.7,-2.9],[559.6,40,3.7,0.7,-3],[597.5,39.9,3.4,0.8,-3],[635.4,39.8,3.2,0.9,-3.1],[673.4,39.7,2.9,0.9,-3.2],[711.3,39.6,2.7,1,-3.2],[749.2,39.5,2.4,1.1,-3.3],[764.7,39.4,2.3,1.1,-3.3],[780.2,30.7,1.6,1.1,-3.4],[794.2,21.5,1,1.1,-3.4],[806.6,13.3,0.5,1.2,-3.4],[816.7,6.7,0.3,1.2,-3.5],[822.9,2.6,0.1,1.2,-3.5]],[[-91.7,9.9,6.5,6.1,-1.1],[-74.2,15.1,7.5,0.9,-0.1],[-56.6,16.9,7.9,-0.8,0.2],[-39.1,16.9,7.9,-0.8,0.2],[-21.5,16.9,7.9,-0.8,0.1],[-4,16.9,7.9,-0.7,0.1],[13.6,15.1,7.5,-2.5,0.4],[31.1,9.9,6.5,-7.7,1.5]],[[42.2,85.5],[36.4,105.4],[34.2,115.8],[33,128.5],[32.7,141.8],[34.2,154],[37.6,163],[46.8,179.3],[31.8,182.8],[24.5,185.8],[15.4,193.4],[6.5,202.7],[0.8,208],[-0.8,208],[-6.5,202.7],[-15.4,193.4],[-24.5,185.8],[-31.8,182.8],[-46.8,179.3],[-37.6,163],[-34.2,154],[-32.7,141.8],[-33,128.5],[-34.2,115.8],[-36.4,105.4],[-42.2,85.5]],[[-60.3,62.1],[-55,58.8],[-50.3,57.7],[-40.8,56.8],[-28.5,50.5],[-25.7,50.3],[-20.5,50.8],[-20.5,34.5],[-15.8,41.8],[-14.2,41.5],[-12.9,39.9],[-9.8,34.5],[0,42.3],[9.8,34.5],[12.9,39.9],[14.2,41.5],[15.8,41.8],[20.5,34.5],[20.5,50.8],[25.7,50.3],[28.5,50.5],[40.8,56.8],[50.3,57.7],[55,58.8],[60.3,62.2],[70.5,71.5],[67,87.8],[62.9,86.2],[55.5,84.5],[49.6,83.9],[43.5,84.8],[34.3,90.3],[15,107.8],[8.2,96.5],[-8.2,96.5],[-15,107.8],[-34.3,90.3],[-43.5,84.8],[-49.6,83.9],[-55.5,84.5],[-62.9,86.2],[-67,87.8],[-70.5,71]],[[31.1,9.9,6.5,6.3,-1.4],[36.2,21.2,9.9,-0.7,0],[41.3,21.2,9.9,-0.7,0],[46.4,21.1,9.9,-0.7,0],[51.4,11.1,8.8,-10.6,4.1]],[[-21.6,-121.5],[-17.8,-124.8],[-15.9,-127.9],[-13.5,-134.5],[13.5,-134.5],[15.9,-127.9],[17.8,-124.8],[21.6,-121.5],[31.2,-115.8],[31.5,-100],[20.8,-92.5],[14.8,-89.8],[5.3,-88.2],[-5.3,-88.2],[-14.8,-89.8],[-20.8,-92.5],[-31.5,-100],[-31.2,-115.8]]],
+ 'w_ebony_scimitar':[[[6.1,156.9],[19.1,156.4],[23.4,214.6],[31.9,267.4],[36.6,226.1],[35.9,200.6],[89.4,301.9],[110.1,349.4],[125.4,399.6],[133.9,447.3],[138.4,499.4],[135.7,551.4],[129.1,599.9],[116.4,657.7],[134.4,622.9],[126,665.8],[115.4,705.2],[103.6,728.9],[88.6,749.4],[66.7,770.2],[44.4,786.9],[23.1,798.7],[42.6,764.9],[50.9,746.5],[67.4,698.7],[74.9,670.4],[80.9,630.4],[83.8,562.6],[80.5,525.8],[73.4,484.1],[61.5,438.8],[53.1,414.4],[46.1,399.5],[26.9,370.5],[13.6,355.9],[-23.6,329.4],[-27.5,241.1],[-27.4,164.6],[-15.1,113.9]],[[-4.4,142],[3.9,157.5],[5,158.6],[6.3,159.1],[11.2,159.2],[17.1,158.7],[18.9,187.1],[21.3,215.1],[25.1,246],[29.7,267.3],[31.9,268.7],[34.1,267.3],[35.3,257.3],[61.1,306.5],[71.7,329.1],[81.1,352.1],[89.4,377.1],[96.3,402.5],[101.2,426.5],[104.9,450.5],[107.8,475.3],[109.3,500.3],[108.7,525.8],[106.7,551.3],[104,576.1],[100.1,601.1],[87.5,658.5],[87.7,659.7],[88.9,660.9],[89.9,661.1],[91.5,660.5],[96.7,651.1],[102.5,639.3],[97.3,666.1],[92.4,686.5],[86.3,706.5],[80.8,719.1],[74.5,730.3],[67.4,740.7],[59.7,750.1],[45.7,763.5],[52.9,747.7],[61,725.7],[68.9,701.7],[73.6,685.7],[77.3,669.7],[80.7,649.8],[83.3,628.1],[85.5,596.3],[86.1,564.7],[84.9,544.4],[82.7,525.3],[79.8,505.2],[75.9,484.7],[70.1,460.8],[63.7,438.3],[59.4,424.9],[51.8,405.7],[47.9,398.1],[39.1,383.8],[29.1,369.7],[21.8,361.1],[13.5,353.1],[-3,340.8],[-21.5,328.1],[-23.7,285.5],[-26.4,202.1],[-25.1,164.3],[-20.4,141.4],[-14.5,120.3]],[[-198.8,0.1,0,61.7,0],[-173.3,16,11.8,36.2,0.2],[-147.7,21.9,22,22,0.6],[-122.2,22.3,29.4,19,1],[-96.7,26.8,30.2,20.9,1.1],[-71.2,34.8,26.1,24,1.1],[-45.7,41.7,22.1,26.5,1.2],[-20.1,46,21.4,26.7,0.9],[5.4,48.4,25.2,25,0.3],[30.9,49.4,28.6,20.9,0.3],[56.4,37,21.8,13.9,-4.8],[81.9,0,0,6.5,-21.6]],[[-198.8,0.1,0,61.7,0],[-196.2,15.6,2.2,45.2,0],[-192.3,20.6,5.4,38.8,0],[-188.5,20.5,8.6,37.5,0],[-184.6,20.3,11.8,36.2,0],[-180.8,20.1,12.8,34.9,0],[-176.9,20,12.9,33.6,0],[-173.1,19.8,13,32.3,0],[-169.2,19.6,13.1,31.1,0],[-165.4,19.5,13.2,29.8,0],[-161.5,19.3,13.3,28.5,0],[-157.7,19.1,13.4,27.2,0],[-153.8,22.8,15.5,22,2],[-150,24,18.7,19.4,1.5]],[[-4,48.2,23.6,26.4,0],[1.7,48.1,25,25.4,0],[7.4,48.3,26.3,24.8,0],[13.1,48.7,27.7,24.4,0],[18.8,49.2,29,23.9,0],[24.5,49.7,29.9,23.4,0],[30.2,50.3,30,22.6,0],[35.8,50.5,29.4,21.3,0],[41.5,50,28.7,19.4,0],[47.2,49.4,28.2,17.2,0.1],[52.9,49,28.4,14.7,0.6],[58.6,49.3,29.8,10.7,1.1],[64.3,41.1,32.3,10.2,1.2],[70,15.5,35,20,1.2]],[[72.9,-28.1],[75.1,-28.6],[79.8,-16],[83.1,-4.6],[83,0.7],[82.4,5.4],[105.6,24.4],[87.9,19.2],[91.9,26.9],[97.9,31.4],[90.4,34.7],[80.1,28.9],[79.9,33.2],[78.9,37.9],[70.6,51.3],[58.6,63.4],[47.3,66.5],[36.9,68.7],[32.5,72.3],[28.9,76.4],[31.9,62.9],[25.4,55.9],[37.8,43],[48.6,29.9],[54.7,18.8],[58.6,7.7],[60.6,-2.5],[60.9,-13.3],[57.7,-30.2],[52.9,-48.1],[58.1,-41.6],[54.1,-66.3],[64.6,-38.8],[62.6,-65.1]]],
+ 'w_art_mehrunesrazor':[[[36.1,3.2,0,15.6,2.2],[41,18.9,5.6,-0.3,2.3],[45.9,18.6,5.5,-0.3,2.4],[50.9,18.3,5.4,-0.3,2.5],[55.8,18.1,5.3,-0.3,2.6],[60.7,17.8,5.2,-0.3,2.6],[65.7,17.5,5.1,-0.3,2.7],[70.6,17.3,5.1,-0.2,2.8],[75.6,17,5,-0.2,2.9],[80.5,16.7,4.9,-0.2,3],[85.4,16.5,4.8,-0.2,3.1],[90.4,16.2,4.7,-0.2,3.1],[95.3,15.9,4.6,-0.2,3.2],[100.3,15.6,4.5,-0.2,3.3],[105.2,15.4,4.4,-0.1,3.4],[110.1,15.1,4.4,-0.1,3.5],[115.1,14.8,4.3,-0.1,3.5],[120,14.6,4.2,-0.1,3.6],[124.9,14.3,4.1,-0.1,3.7],[129.9,14,4,-0.1,3.8],[134.8,13.8,3.9,-0,3.9],[139.8,13.5,3.8,-0,3.9],[144.7,13.2,3.8,-0,4],[149.6,13,3.7,0,4.1],[154.6,12.7,3.6,0,4.2],[159.5,12.4,3.5,0,4.3],[164.4,12.1,3.4,0.1,4.3],[169.4,11.9,3.3,0.1,4.4],[174.3,11.6,3.2,0.1,4.5],[179.3,11.3,3.1,0.1,4.6],[184.2,11.1,3.1,0.1,4.7],[189.1,10.8,3,0.1,4.8],[194.1,10.5,2.9,0.2,4.8],[199,10.3,2.8,0.2,4.9],[204,10,2.7,0.2,5],[208.9,9.7,2.6,0.2,5.1],[213.8,9.4,2.5,0.2,5.2],[218.8,9.2,2.4,0.2,5.2],[223.7,8.9,2.4,0.2,5.3],[228.6,8.6,2.3,0.3,5.4],[233.6,8.4,2.2,0.3,5.5],[238.5,8.1,2.1,0.3,5.6],[243.5,7.6,2.1,0.3,5.6],[248.4,7.2,2,0.3,5.7],[253.3,6.7,2,0.3,5.8],[258.3,6.3,1.9,0.4,5.9],[263.2,5.8,1.9,0.4,6],[268.1,5.4,1.9,0.4,6.1],[273.1,4.9,1.8,0.4,6.1],[278,4.5,1.8,0.4,6.2],[283,4,1.7,0.4,6.3],[287.9,3.6,1.7,0.5,6.4],[292.8,3.1,1.7,0.5,6.5],[297.8,2.7,1.6,0.5,6.5],[302.7,2.2,1.6,0.5,6.6],[307.6,1.8,1.5,0.5,6.7],[312.6,1.3,1.5,0.5,6.8],[317.5,0.9,1.4,0.5,6.9],[322.5,0.5,1.3,0.6,7],[327.4,0,0,0.6,7]],[[36.1,3.2,0,15.6,2.2],[56.2,18,5.3,-0.3,2.6],[76.4,16.9,5,-0.2,2.9],[96.6,15.8,4.6,-0.2,3.2],[116.7,14.7,4.2,-0.1,3.6],[136.9,13.6,3.9,-0,3.9],[157.1,12.5,3.5,0,4.2],[177.2,11.4,3.2,0.1,4.6],[197.4,10.3,2.8,0.2,4.9],[217.6,9.2,2.5,0.2,5.2],[237.8,8.1,2.1,0.3,5.6],[257.9,6.3,2,0.4,5.9],[278.1,4.5,1.8,0.4,6.2],[298.3,2.6,1.6,0.5,6.6],[304.1,2.1,1.6,0.5,6.7],[309.9,1.6,1.5,0.5,6.7],[315.2,1.1,1.5,0.5,6.8],[319.8,0.7,1.4,0.6,6.9],[323.6,0.3,1,0.6,7],[325.9,0.1,0.4,0.6,7]],[[-104,0.5,1.3,10.8,-2.7],[-87.3,10.3,6.8,1.6,-2.1],[-70.7,14,8.9,-1.4,-1.7],[-54,14.5,9.2,-1.3,-1.4],[-37.4,14.8,9.4,-1.3,-1.1],[-20.7,14.6,9.3,-1.2,-0.7],[-4.1,14.1,9,-1.1,-0.3],[12.6,10.4,6.8,-4.1,0.1],[29.2,0.5,1.2,-13.3,0.8]],[[-71,48.3],[-62.5,33],[-57.2,39.5],[-54.8,41],[-49,36.5],[-40.5,31.4],[-29,25.6],[-17.2,21.5],[-5.9,19.8],[5.9,19.8],[17.2,21.5],[29,25.6],[40.5,31.4],[49,36.5],[54.8,41],[57.2,39.5],[62.5,33],[71,48.7],[73.2,56.7],[72.1,65.3],[65.8,83],[60.6,66.1],[57,59.5],[53,56.3],[48.4,54.2],[35.4,50.3],[26.7,48.6],[18.5,47.7],[12.7,47.9],[1.5,49.2],[-13.6,48.3],[-21.2,48.2],[-28.9,49.1],[-36.4,50.6],[-48.1,54],[-52.4,55.8],[-56.2,58.7],[-60.1,65.5],[-65.8,83],[-72.2,65],[-73.2,56.2]],[[10.6,-151.7],[15.2,-146.4],[21.2,-135.4],[26.1,-122.2],[28,-110.1],[26.8,-102.1],[23.8,-94.7],[19.5,-88.9],[13.8,-85.6],[0,-82.1],[-13.8,-85.6],[-19.5,-88.9],[-23.9,-94.8],[-26.8,-102.4],[-28,-110.6],[-26.1,-122.6],[-21.2,-135.6],[-15.2,-146.4],[-10.5,-151.7],[0.2,-160.1]]],
+}
+def got_(*a,**k):
+ "The next measured outline or girth of this weapon."
+ P.at=getattr(P,'at',-1)+1;return np.array(OLD_N[P.name][P.at],float)
+def turned2(name,kind,tex='',box=None,n=14,m=14,sm=1,pw=2.2,grow=0.,ys=None,k=1,clip=None,flat=1.,ends=0):
+ "Round or oval body whose girth follows the original's along y."
+ ys=np.linspace(*clip,m) if clip else ys;R_=got_(P.name,tex,box,m,ys,sm)
+ if ends:R_[0]=(R_[0][0],*R_[1][1:]);R_[-1]=(R_[-1][0],*R_[-2][1:])
+ R_=spare_(np.array([r for r in R_ if not clip or clip[0]<=r[0]<=clip[1]]),.25);tube(name,kind,[(y,a+grow,b*flat+grow,x,z) for y,a,b,x,z in R_],n,pw=pw,k=k)
+def straight2(name,kind,tex='',box=None,m=16,tip=.12,full=0,one=0,w=(.60,.30),sm=1,thick=1.,cut=None,sharp=False):
+ "Blade with the original's width and sweep; its angular point becomes a smooth one. tip = part of the length that is the point; cut = where it starts."
+ A=got_(P.name,tex,box,60);y0,y1=A[0][0],A[-1][0];y0=cut if cut is not None else y0;L=y1-y0;ys=np.concatenate([np.linspace(y0,y1-tip*L,m),y1-tip*L*(1-np.array([.2,.4,.58,.74,.87,.95]))]);R_=np.array(got_(P.name,tex,box,ys=ys));R_[0,1:]=R_[1,1:];ys=R_[:,0];zz=np.interp(ys,ys,np.maximum.accumulate(R_[::-1,2])[::-1]);R_[:,2]=np.maximum(zz*thick,.8)
+ if not sharp:
+  a=R_[:,1].copy()
+  for i in range(1,len(R_)-1):R_[i,1]=(a[i-1]+2*a[i]+a[i+1])/4 if ys[i]>y1-tip*1.6*L else a[i]
+ R_[1:-1,3:]=(R_[:-2,3:]+2*R_[1:-1,3:]+R_[2:,3:])/4;q=R_[-1];R_=spare_(R_);edged(name,kind,[tuple(r) for r in R_]+[(y1,.35,.3,q[3],q[4])],full,one,w)
+PIECE=300
+def grip_(tex,pw=2.3,n=16,**k):turned2('grip','grip',tex,None,n,9,1,pw,ends=1,**k)
 def w_dagger_dragon():
- cut_('blade','blade',out_('blade00',sym=True,corner=35),9.5,13,1.8,.10)
- G=out_('hilt00',sym=True,eps=.6);puff('guard','fit',G,13,8)
+ cut_('blade','blade',got_('blade00',sym=True,corner=35),9.5,13,1.8,.10)
+ G=got_('hilt00',sym=True,eps=.6);puff('guard','fit',G,13,8)
  cab('eye',0,2,6.4,5.5,6.5,2.4);twin(lambda s:cab(f'e{s}',s*67,53,6.2,3.2,3.6,2.4))
  body('orb','orb',[(0,-14.5),(8,-12),(14.5,0),(8,12),(0,14.5)],n=16,k=3,fr=Fr((-1,-89,-1),(1,0,0),(0,0,-1)));ringed('neck',-75,9,14,9.6)
+ fitbox(.7)
 def w_dagger_daedric():
- L=out_('daedric_00');puff('blade','blade',L,7,14,10,.10,prof=((.45,.7),(1.,1.)));both_at('vein','vein',ribbon('daedric_00',None,48,196,8.5,-.12),10,3.4,1.6);puff('hilt','fit',out_('daedric_01'),17,9,10)
+ L=got_('daedric_00');puff('blade','blade',L,7,14,10,.10,prof=((.45,.7),(1.,1.)));both_at('vein','vein',got_('daedric_00',None,48,196,8.5,-.12),10,3.4,1.6);puff('hilt','fit',got_('daedric_01'),17,9,10)
  for i,(x,y,a,b) in enumerate(((31,-104,7,11),(25,-78,5,9),(22,-60,4,7),(23,-42,3,6))):cab_at(f'j{i}',x,y,10,8.2,a,b,3.)
-def jp(tex='jpblade',y=None):straight('blade','blade',tex,None,16,.16,one=1,sm=1,cut=y)
-def w_tanto_daedric():
- jp('jpblade|tanto_daedric_01');grip_('tanto_daedric_03',3.);puff('fang','fit',out_('evil',(-60,60,0,60),eps=.6),15,6)
- for s in(-1,1):puff(f'hook{s}','fit',out_('evil',(-60,0,-140,-100) if s<0 else (0,60,-140,-100),eps=.5),7,5,.5)
- puff('dragon','fit',out_('tanto_daedric_02',eps=.6),15,9);cab('eye',-8,88,6.6,3.2,3.6,2.2);cut_('blood','vein',[(-12,84),(-4,90),(4,90),(13,84),(14,118),(11,138),(9.5,153),(6,134),(3.4,120),(1,146),(-1.6,166),(-4,140),(-6,124),(-9,136),(-11.6,150),(-12.6,120)],10.8,2.5,0,.6);turned('pom','pom','jpmiddle',None,16,8,0,2.2)
+ fitbox()
+def jp(tex='jpblade',y=None):straight2('blade','blade',tex,None,16,.16,one=1,sm=1,cut=y)
 def mask_(name,box,tex,t,up,cz=0.):
  "The horned mask: its own outline, eyes, brows and fangs standing out."
- L=out_(tex,box,sym=True,eps=.6);y0,y1=L[:,1].min(),L[:,1].max();puff(name,'face',L,t*.72,8,cz);h=y1-y0;A=shrink(L,6.);puff(name+'k','face',A,t*.98,5,cz);w=np.ptp(A[:,0])/2;m=y0+h*(.40 if up>0 else .60)
+ L=got_(tex,box,sym=True,eps=.6);y0,y1=L[:,1].min(),L[:,1].max();puff(name,'face',L,t*.72,8,cz);h=y1-y0;A=shrink(L,6.);puff(name+'k','face',A,t*.98,5,cz);w=np.ptp(A[:,0])/2;m=y0+h*(.40 if up>0 else .60)
  for s in(-1,1):
   cab_at(f'{name}e{s}',s*w*.42,m,cz,t*.45,w*.17,h*.055,2.6)
   for z in(-1,1):horn(f'{name}f{s}{z}','face',[(s*w*.2,m-up*h*.10,cz+z*t*.44),(s*w*.24,m-up*h*.19,cz+z*t*.50),(s*w*.18,m-up*h*.27,cz+z*t*.42)],2.4,1.);horn(f'{name}b{s}{z}','face',[(0,m+up*h*.03,cz+z*t*.46),(s*w*.4,m+up*h*.12,cz+z*t*.50),(s*w*.85,m+up*h*.28,cz+z*t*.40)],[3,3.2,.8],1.)
 def w_shortsword_daedric():
- straight('blade','blade','blade',None,16,.13,full=560);grip_('katana_grip',2.4)
- for s in(-1,1):L=out_('hilt02',(0,140,0,120) if s>0 else (-140,0,0,120),eps=.6);puff(f'wing{s}','fit',L,10.5,8,1.)
+ straight2('blade','blade','blade',None,16,.13,full=560);grip_('katana_grip',2.4)
+ for s in(-1,1):L=got_('hilt02',(0,140,0,120) if s>0 else (-140,0,0,120),eps=.6);puff(f'wing{s}','fit',L,10.5,8,1.)
  mask_('m',(-50,50,30,130),'pommel01',24,1);mask_('p',(-50,50,-180,-110),'pommel01',23,-1)
+ fitbox()
 def w_longsword_daedric():
- straight('blade','blade','lsword01',None,18,.11,full=880);grip_('katana_grip',2.4);B=(-95,95,95,290)
- puff('guard','fit',out_('lsword00',B,eps=1.1,n=2),24,13);both('crest','fit',shrink(out_('lsword00',B,clip=(-45,45,150,285)),8.,.9),12.,3.2,5.);cab('eye',2,240,14.5,8,8,4.)
- for i,b in enumerate(((-90,-15,210,243),(-90,-15,244,272))):puff(f'hook{i}','fit',out_('lsword00',b,eps=.5),9,4,-1)
- puff('web','web',out_('tanto_daedric_02',eps=.6),19,9,-1);cab('pe',0,-158,12.6,7,7,3.4)
+ straight2('blade','blade','lsword01',None,18,.11,full=880);grip_('katana_grip',2.4);B=(-95,95,95,290)
+ puff('guard','fit',got_('lsword00',B,eps=1.1,n=2),24,13);both('crest','fit',shrink(got_('lsword00',B,clip=(-45,45,150,285)),8.,.9),12.,3.2,5.);cab('eye',2,240,14.5,8,8,4.)
+ for i,b in enumerate(((-90,-15,210,243),(-90,-15,244,272))):puff(f'hook{i}','fit',got_('lsword00',b,eps=.5),9,4,-1)
+ puff('web','web',got_('tanto_daedric_02',eps=.6),19,9,-1);cab('pe',0,-158,12.6,7,7,3.4)
  tube('pom','fit',[(-178,4,4),(-176,11,8),(-170,18,11),(-162,23,13.6),(-152,23.4,14),(-143,19,12.4),(-139,15,11.4),(-139,15,11.4),(-133,17,13)],20,k=2)
+ fitbox()
 def w_claymore_daedric():
- straight('blade','blade','blade',(-40,40,170,1400),18,.09,full=1210);grip_('katana_grip',2.4)
- L=out_('hilt02',(-140,140,20,260),sym=True,eps=.6);puff('guard','fit',L,17,9,-1)
- for s in(-1,1):K=out_('hilt02',(0,95,160,250) if s>0 else (-95,0,160,250),eps=.6);puff(f'wing{s}','fit',K,10,7,-1.5)
+ straight2('blade','blade','blade',(-40,40,170,1400),18,.09,full=1210);grip_('katana_grip',2.4)
+ L=got_('hilt02',(-140,140,20,260),sym=True,eps=.6);puff('guard','fit',L,17,9,-1)
+ for s in(-1,1):K=got_('hilt02',(0,95,160,250) if s>0 else (-95,0,160,250),eps=.6);puff(f'wing{s}','fit',K,10,7,-1.5)
  tube('root','fit',[(110,16,9,0,-1.5),(130,24,9,0,-2),(168,30,8,0,-3),(178,27,7,0,-3)],16,pw=3,k=2);mask_('p',(-50,50,-325,-245),'pommel01',25,-1,1.)
-def w_wakazashi_daedric():
- jp();grip_('grip00',2.8);flange_('tsuba','fit',28,34,37,21.5,8)
- for i,b in enumerate(((-40,40,30,75),(-40,40,-106,-84))):puff(f'fang{i}','fit',out_('evil',b,eps=.5),16,5)
- puff('head','face',out_('dragon',eps=.5),13,7);cab('eye',6,-122,5.8,3.4,3.,2.4)
-def w_katana_daedric():
- jp('jpblade|bladebase');grip_('grip00',2.8);flange_('tsuba','fit',35,42,38,25.5,8);puff('cap','fit',out_('evil',(-40,40,-152,-128),eps=.5),19,6,.5);twin(lambda s:puff(f'fang{s}','fit',out_('evil',(0,50,60,90) if s>0 else (-50,0,60,90),eps=.5),4.5,3.5,1))
- turned('stone','stone','jewell',None,14,7,0,2.);tube('habaki','fit',[(42,20,9.5,-1,1),(62,19,8.4,-1,1),(66,17.6,7,-1,1)],16,pw=3,k=1)
-def w_dai_katana_daedric():
- jp();grip_('katana_daedric_grip00',2.8);flange_('tsuba','fit',38,45,40,15.5,10,0,1.5);puff('cap','fit',out_('evil',(-50,50,-350,-290),eps=.5),17,6,1.5);puff('wing','fit',out_('evil',(-50,50,-316,-298),eps=.5),6,4,1);cab('eye',-3,-328,8.6,4,4.5,2.2)
- twin(lambda s:[puff(f'f{s}{i}','fit',out_('evil',((0,50) if s>0 else (-50,0))+y,eps=.5),6,4,1) for i,y in enumerate(((40,71),(73,100)))])
- turned('root','fit','wakazashi_grip00',None,18,8,1,2.6);both_at('rv','vein',shrink(out_('wakazashi_grip00'),5.),2.,8.6,1.4)
+ fitbox()
 def eguard(tex='guard',t=22):
- L=out_(tex,sym=True,eps=.7);puff('guard','fit',L,t,8);m=L[np.abs(L[:,0])<8][:,1];y=(m.min()+m.max())/2
+ L=got_(tex,sym=True,eps=.7);puff('guard','fit',L,t,8);m=L[np.abs(L[:,0])<8][:,1];y=(m.min()+m.max())/2
  for s in(-1,1):
   body(f'boss{s}','fit',[(0,-2),(15,-2)],[(15,-2),(15.4,2),(13,3.4)],[(13,3.4),(11.4,1.6),(0,1.6)],n=22,k=2,fr=ZF(0,y,s*t/2) if s>0 else Fr((0,y,s*t/2),(1,0,0),(0,-1,0)))
   for i,a in enumerate((90,210,330)):cut_(f'tri{s}{i}','inlay',[(9.4*r*cos(radians(a+d_)),y+9.4*r*sin(radians(a+d_))) for d_,r in((-46,1),(0,1.06),(46,1),(0,.35))],3.,1.,s*(t/2+2.))
 def epom():
- L=out_('quillion',(-40,40,-145,-105));y0,y1=L[:,1].min(),L[:,1].max();h=y1-y0;tube('pom','fit',[(y0,6,5,-2,-1),(y0+h*.12,16,11,-2,-1),(y0+h*.35,23.5,16,-2,-1),(y0+h*.62,25,17,-2,-1),(y0+h*.62,25,17,-2,-1),(y0+h*.72,20,14.4,-1.6,-1),(y0+h*.86,20,14.4,-1.4,-1),(y0+h*.86,20,14.4,-1.4,-1),(y1+3,15,12,-1,0)],24,k=2);cab_at('pg',-2,y0+h*.5,-1,13.6,8,6,3.6,'inlay')
-def sleeve(tex,box,t,d=8.):L=out_(tex,box,sym=True,eps=.6);puff('sleeve','sleeve',L,t,d)
-def w_shortsword_ebony():straight('blade','blade','ebony_blade',None,16,.14,full=520);grip_('grip00');epom();eguard()
-def w_longsword_ebony():straight('blade','blade','ebony_blade',None,16,.10,full=820);grip_('grip00');epom();eguard();sleeve('quillion',(-40,40,69,180),23)
+ L=got_('quillion',(-40,40,-145,-105));y0,y1=L[:,1].min(),L[:,1].max();h=y1-y0;tube('pom','fit',[(y0,6,5,-2,-1),(y0+h*.12,16,11,-2,-1),(y0+h*.35,23.5,16,-2,-1),(y0+h*.62,25,17,-2,-1),(y0+h*.62,25,17,-2,-1),(y0+h*.72,20,14.4,-1.6,-1),(y0+h*.86,20,14.4,-1.4,-1),(y0+h*.86,20,14.4,-1.4,-1),(y1+3,15,12,-1,0)],24,k=2);cab_at('pg',-2,y0+h*.5,-1,13.6,8,6,3.6,'inlay')
+def sleeve(tex,box,t,d=8.):L=got_(tex,box,sym=True,eps=.6);puff('sleeve','sleeve',L,t,d)
+def w_shortsword_ebony():straight2('blade','blade','ebony_blade',None,16,.14,full=520);grip_('grip00');epom();eguard();fitbox()
+def w_longsword_ebony():straight2('blade','blade','ebony_blade',None,16,.10,full=820);grip_('grip00');epom();eguard();sleeve('quillion',(-40,40,69,180),23);fitbox()
 def w_broadsword_ebony():
- straight('blade','blade','ebony_bladep|ebony_blade.',None,16,.12,full=700);turned('grip','grip','ebony_bladebase',None,16,8,1,2.6,ends=1);sleeve('quillion',None,21,9.)
- L=out_('ebony_00',(-80,80,45,115),sym=True,eps=.6);puff('guard','fit',L,28,11);puff('gk','fit',shrink(L,9.),37,6);turned('neck','fit','ebony_00',(-30,30,28,52),18,5,0,2.4)
- puff('pom','pom',out_('ebony_01',sym=True,eps=.6),17,10);cab('pi',0,-112,8.,8,9,3.4,'inlay')
+ straight2('blade','blade','ebony_bladep|ebony_blade.',None,16,.12,full=700);turned2('grip','grip','ebony_bladebase',None,16,8,1,2.6,ends=1);sleeve('quillion',None,21,9.)
+ L=got_('ebony_00',(-80,80,45,115),sym=True,eps=.6);puff('guard','fit',L,28,11);puff('gk','fit',shrink(L,9.),37,6);turned2('neck','fit','ebony_00',(-30,30,28,52),18,5,0,2.4)
+ puff('pom','pom',got_('ebony_01',sym=True,eps=.6),17,10);cab('pi',0,-112,8.,8,9,3.4,'inlay')
+ fitbox()
 def w_art_mehrunesrazor():
- straight('blade','blade','razorblade',None,14,.10);grip_('razorgrip');puff('guard','fit',out_('guard',sym=True,eps=.7),22,9,1);puff('pom','pom',out_('pommel',sym=True,eps=.7),26,15,-2,prof=((.22,.5),(.55,.86),(1.,1.)))
+ straight2('blade','blade','razorblade',None,14,.10);grip_('razorgrip');puff('guard','fit',got_('guard',sym=True,eps=.7),22,9,1);puff('pom','pom',got_('pommel',sym=True,eps=.7),26,15,-2,prof=((.22,.5),(.55,.86),(1.,1.)))
+ fitbox(.7)
 def w_ebony_scimitar():
- L=out_('scimitar',(-60,140,140,900),eps=1.6,n=2);puff('blade','blade',L,6.5,9,-.5,.10,prof=((1.,1.),));G=meet_(L,-27,2,2.2,keep=(-60,60,100,238));both_at('gold','gold',G,-.5,2.7,1.3,1.6)
- B=(-60,70,-205,70);turned('grip','grip','scimitar',B,16,12,1,ends=0);turned('butt','fit','scimitar',B,18,14,0,grow=1.4,clip=(-200,-150));turned('neck','fit','scimitar',B,18,14,1,grow=1.6,clip=(-4,70))
+ L=got_('scimitar',(-60,140,140,900),eps=1.6,n=2);puff('blade','blade',L,6.5,9,-.5,.10,prof=((1.,1.),));G=got_(L,-27,2,2.2,keep=(-60,60,100,238));both_at('gold','gold',G,-.5,2.7,1.3,1.6)
+ B=(-60,70,-205,70);turned2('grip','grip','scimitar',B,16,12,1,ends=0);turned2('butt','fit','scimitar',B,18,14,0,grow=1.4,clip=(-200,-150));turned2('neck','fit','scimitar',B,18,14,1,grow=1.6,clip=(-4,70))
  flange_('fan','fit',40,46,34,27,10,-24,0,.16);tube('stem','fit',[(60,30,16,-14,0),(90,29,13,-8,0),(118,28,12,-6,0),(150,27,7,-6,0),(168,25,4.4,-4,0)],12,pw=3,k=1);tube('bar','fit',[(-54,5,10,120,0),(-50,9,17,120,0),(-30,7,20,120,0),(-6,11,24,120,0),(18,7,20,120,0),(36,9,17,120,0),(40,5,10,120,0)],10,"x",3.,k=1)
- puff('beak','fit',out_('scimitar',(30,90,-40,75),eps=1.8,n=2),30,12)
+ puff('beak','fit',got_('scimitar',(30,90,-40,75),eps=1.8,n=2),30,12)
  for s in(-1,1):
   rod(f'rope{s}','rope',curve([(-8,-151,s*15),(8,-128,s*31),(38,-90,s*28),(56,-48,s*17),(64,-8,s*12),(52,30,s*25),(28,60,s*39),(0,82,s*39),(-28,100,s*27),(-46,113,s*9)],2),6.,6);horn(f'curl{s}','fit',[(68,14,s*10),(98,36,s*27),(118,66,s*45),(120,92,s*51),(108,112,s*51),(96,126,s*46)],7.,.9,6,2)
+ fitbox()

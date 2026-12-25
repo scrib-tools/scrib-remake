@@ -809,7 +809,9 @@ def drawn_(L,W,H,s,seed=1):
       S_,x2=word_(g,x,y,h_,st,2)
       if x2>e+h_:break
      v=int(g.uniform(190,255))
-     for P in S_:line(soft(mm(P[0]),4) if len(P)>2 else mm(P[0]),P[1],v)
+     for P in S_:
+      if o.get('rot'):b=np.asarray(P[0],'f')-[J[0][0],J[0][2]];P=(np.stack([J[0][0]-b[:,1],J[0][2]+b[:,0]],1),*P[1:])
+      line(soft(mm(P[0]),4) if len(P)>2 else mm(P[0]),P[1],v)
      if m:break
      x=x2+h_*(.55 if st!='hand' else .4)
   elif q=='shape':
@@ -870,10 +872,53 @@ def leaf(p,w,tone=(206,184,138),art=(),turn=0,c=(0,0),half=(200,300),seed=1,rim=
   else:on=1.;a=U/(2*half[0])+.5;W=2*half[0]
   K,A,G,Z=laid_(p,L,a,v,W,H,seed+i);f=on*(p.N[...,2]>.05)*ink*sat(.95+.10*B2-.10*A1);co=co*(1-A*f)[...,None]+K*f[...,None];m=m+.7*G*f;r=r*(1-G*f)+.36*G*f;R_=R_+Z*f
  co=co*(1-.30*sat(.85-p.ao))[...,None];return dirt(p,q,co,r,m,h,rel(p,R_),grime=(74,54,30))
-def sheets(p,w,tone=(168,146,104),turn=0,c=(0,0),prof=None,n_=26,half=None,dark=.5,cut=(1,1)):
+def sheets(p,w,tone=(168,146,104),turn=0,c=(0,0),prof=None,n_=15,half=None,dark=.5,cut=(1,1)):
  "Cut edges of many leaves. prof = rows (u, z under, z over) of an open book: the lines then follow its bend; without it they lie level."
  q=soil(p);U,V=turned_(p,turn,c)
- if prof is None:t=p.z*1.0
+ if prof is None:t=p.z*.40
  else:P=np.array(prof,'f');lo=np.interp(U,P[:,0],P[:,1]);hi=np.interp(U,P[:,0],P[:,2]);t=sat((p.z-lo)/np.maximum(hi-lo,1))*n_
  al=np.where(np.abs(p.N[...,0])>np.abs(p.N[...,1]),p.y,p.x);t=t+.35*look_up(table(331,64,256,14.,1.),al*.35,t*.3);i=np.floor(t).astype(int);f=t-i;g=np.random.default_rng(3).standard_normal(400);L=g[(i+200)%400];L2=look_up(table(332,256,256,12.,.7),al*.8,t*9.)
- ln=np.exp(-(np.minimum(f,1-f)/.16)**2)*(.55+.45*(g[(i*7+90)%400]>.1));co=lin(tone)*(1+.10*L+.07*L2+.05*q.cloud)[...,None]*(1-dark*ln)[...,None];r=.88+.02*L;return dirt(p,q,co,r,0*r,.5-.06*ln,rel(p,-.5*ln),grime=(80,58,32))
+ ln=np.exp(-(np.minimum(f,1-f)/.16)**2)*(.55+.45*(g[(i*7+90)%400]>.1));co=lin(tone)*(1+.10*L+.07*L2+.05*q.cloud)[...,None]*(1-dark*ln)[...,None];co=co*(1-.8*step(np.abs(p.N[...,2]),.9,.99)*(prof is None))[...,None];r=.88+.02*L;return dirt(p,q,co,r,0*r,.5-.06*ln,rel(p,-.5*ln),grime=(80,58,32))
+# -- weapons held before the eye (blades_daedric, 2026-12-25): shapes carry the ornament, paint gives light to edges and night to hollows
+_CAV={}
+_TAB={}
+def tab_(*a):
+ "table(), remembered: many small parts ask for the same one."
+ if a not in _TAB:_TAB[a]=table(*a)
+ return _TAB[a]
+def cav_(p,near=0):
+ "How open every texel lies to the sky (0 shut in, 1 free), worked out from the painted shape itself: no Blender."
+ import os
+ f='art/mesh.npz';key=(os.getcwd(),os.path.getmtime(f))
+ if _CAV.get('key')!=key:
+  on=np.load('art/Body_on.npy');C=np.load('art/Body_place.npy')[on];C=C[::max(1,len(C)//700000)].astype('f');M=[];n_=44
+  for i in range(n_):
+   z=1-2*(i+.5)/n_;a=i*2.39996;h=np.sqrt(1-z*z);d=np.array([h*np.cos(a),z,h*np.sin(a)],'f');u=np.cross(d,[0,0,1.] if abs(d[2])<.9 else [1.,0,0]);u=(u/np.linalg.norm(u)).astype('f');v=np.cross(d,u).astype('f');X,Y,Z=C@u,C@v,C@d;x0,y0=X.min()-2,Y.min()-2;s=min(2.4,2200/max(np.ptp(X)+4,np.ptp(Y)+4));W=int((np.ptp(X)+4)*s)+2;H=int((np.ptp(Y)+4)*s)+2;j=np.argsort(Z);b=np.full((H,W),-1e9,'f');b[((Y-y0)*s).astype(int)[j],((X-x0)*s).astype(int)[j]]=Z[j];M.append((d,u,v,x0,y0,s,cv.dilate(b,np.ones((3,3)))))
+  _CAV.update(key=key,M=M)
+ P=np.stack([p.x,p.y,p.z],-1)[::2,::2].astype('f');N=np.asarray(p.N,'f')[::2,::2];ok=(np.linalg.norm(N,axis=2)>.5)&np.isfinite(P).all(2);Q=P[ok];n_=N[ok];n_=n_/np.linalg.norm(n_,axis=1,keepdims=True);A=np.zeros(len(Q),'f');T=np.zeros(len(Q),'f');Q=Q+.45*n_
+ for d,u,v,x0,y0,s,b in _CAV['M']:
+  c=n_@d;k=np.nonzero(c>.08)[0]
+  if not len(k):continue
+  q=Q[k];i=((q@v-y0)*s).astype(int).clip(0,b.shape[0]-1);j=((q@u-x0)*s).astype(int).clip(0,b.shape[1]-1);g=b[i,j]-q@d;A[k]+=c[k]*np.where(g<.5,1.,sat(g/60.-.15));T[k]+=c[k]
+ a=np.zeros(ok.shape,'f');a[ok]=A/np.maximum(T,1e-4);w=ok.astype('f');a=cv.GaussianBlur(a,(0,0),.9)/np.maximum(cv.GaussianBlur(w,(0,0),.9),1e-3);return np.clip(cv.resize(a,(p.x.shape[1],p.x.shape[0]),interpolation=cv.INTER_LINEAR),0,1)
+def dread(p,w,base=(46,49,57),edge=(176,180,190),rough=.33,wear=1.,pit=(6,6,8),blood=0.,fleck=.0,metal=.95,hol=1.,streak=0.,bright=0.):
+ "Daedric metal on real relief: dark body, bright worn ridges, black hollows. blood = red that has settled in the hollows; streak = polish lines along y; bright = how much of the open faces is rubbed bare."
+ q=soil(p);A=cav_(p);f=n(p.S('Metal041A','Roughness',4,13));hz=n(p.S('Metal055A','Color',2.2,12));low=sat((.66-A)/.46)*hol;up=sat(1.25*p.crest*(.7+.45*q.cloud))*sat(1.15-low);up=np.maximum(up,bright*sat(.35+.9*(A-.62)/.38+.35*q.cloud)*(1-low));c=lin(base)*np.clip(1+.13*hz+.07*f+.12*q.cloud,.45,1.6)[...,None];c=mix(c,sat(up*wear),lin(edge)*np.clip(1+.06*hz+.05*f,.7,1.3)[...,None])
+ if streak:t=look_up(tab_(77,512,64,1.,60.),p.x*6,p.y*.35);c=c*np.clip(1+streak*t,.6,1.5)[...,None]
+ c=c*(1-.80*low)[...,None]+lin(pit)*low[...,None];r=rough+.05*f+.05*hz+.05*q.cloud-.09*up+.34*low;m=metal-.45*low
+ if blood:g=sat(blood*(low*1.5-.25+.25*q.cloud));c=mix(c,g,lin((112,10,8)));r=mix(r[...,None],g,lin((.36,)))[...,0];m=m*(1-.7*g)
+ return clean(p,q,c,np.clip(r,.1,.95),m,.5+.01*f+.006*hz,p.slope('Metal041A',3.,2.2,12),grime=(22,20,20))
+def keen(p,w,ex=None,two=None,ham=7.,wave=2.2,tone=(212,214,218),body=(120,124,134),nick=.6,grain=1.,rough=.2):
+ "Polished blade: bright ground edge, a misty waving temper line, darker folded steel behind it. ex = cutting edge as (ys, xs); two = (ys, half widths, middles) for two edges; mm."
+ q=soil(p);d=np.abs(p.x-np.interp(p.y,*ex)) if ex else np.interp(p.y,two[0],two[1])-np.abs(p.x-np.interp(p.y,two[0],two[2]));y=p.y;W=wave*(.55*np.sin(y/5.1+1.3*np.sin(y/23.))+.45*look_up(tab_(5,64,1024,26.,1.),y*3.2,0*y));e=d-ham-W;in_=step(-e,-.5,.9);mist=np.exp(-(e/1.5)**2)+.45*np.exp(-((e-2.4)/2.6)**2)*(e>0)
+ g=look_up(tab_(91,512,512,34.,1.1),p.y*3.+10*look_up(tab_(92,256,256,9,9),p.y*.6,p.x*2.),p.x*9.+4*look_up(tab_(93,256,256,12,8),p.y*.8,p.x*3.));l=look_up(tab_(77,512,64,1.,60.),p.x*14,p.y*.5);c=lin(body)*(1+.13*grain*g+.05*l)[...,None];c=mix(c,in_,lin(tone)*(1+.045*l+.02*g)[...,None]);c=mix(c,.75*sat(mist),(232,234,238));r=rough+.05*in_+.10*sat(mist)+.03*l+.03*g+.05*q.film
+ k=sat(look_up(tab_(17,64,2048,1.,1.6),y*5,0*y)-1.9)*np.exp(-(d/.55)**2)*nick;c=c*(1-.5*k)[...,None];hair=step(np.abs(d-.7),.45,.15);c=mix(c,.7*hair,(240,241,243));return clean(p,q,c,np.clip(r,.08,.9),.97+0*r,.5+0*r,p.slope('Metal041A',5.,.5,12),grime=(40,37,34))
+def gore(p,w,lo=(58,4,6),hi=(206,20,16),hot=(255,92,60),rough=.16,metal=.12):
+ "Red that runs in a blade or a vein: glassy, deep at its sides, molten in the middle."
+ q=soil(p);A=cav_(p);v=look_up(tab_(41,256,256,2.2,12.),p.y*2.2,p.x*4.)*.5+look_up(tab_(42,256,256,2.,5.),p.y*5,p.x*6+p.z*4)*.35;t=sat(.40+.42*A+.24*v);c=lin(lo)+(lin(hi)-lin(lo))*t[...,None];c=mix(c,.55*sat(v-.55)*step(A,.4,.8)+.22*sat(p.crest),lin(hot));return clean(p,q,c,rough+.05*q.film+.1*(1-A),metal+0*t,.5+0*t,np.zeros(p.shape+(2,),'f'),grime=(24,6,6))
+def ruby(p,w,lo=(26,0,2),hi=(214,16,14),glint=(255,170,150),rough=.07):
+ "Set stone, polished: near black round its foot, burning where light gathers opposite the lamp, flaws inside."
+ q=soil(p);A=cav_(p);N=np.asarray(p.N,'f');f=look_up(tab_(32,256,256,2.2,7.),p.x*7+p.y*2,p.y*5+p.z*3);t=sat(.10+.62*A-.34*N[...,1]-.22*N[...,0]+.13*f);c=lin(lo)+(lin(hi)-lin(lo))*(t**1.25)[...,None];c=mix(c,.5*sat(-N[...,1]*1.2-.25)*sat(A*1.4-.3),(255,64,40));c=mix(c,sat((.45*N[...,1]-.35*N[...,0]+.82*np.abs(N[...,2])-.955)*26),lin(glint));return clean(p,q,c,rough+.03*q.film,0*t,.5+0*t,np.zeros(p.shape+(2,),'f'),grime=(14,4,4))
+def hide(p,w,tone=(38,43,56),light=(104,116,142),rough=.42,metal=.25,line=1.):
+ "Scales, cord or hard leather in one tone: rubbed ridges, black between, fine ribs along each piece."
+ q=soil(p);A=cav_(p);a=n(p.S('Leather037','Height',6,91));g=look_up(tab_(61,256,256,1.2,20.),p.x*7+p.z*7,p.y*2.);low=sat((.70-A)/.5);up=sat(p.crest*(.75+.5*q.cloud)+.30*step(A,.8,1.));c=lin(tone)*np.clip(1+.12*a+.16*line*g+.18*q.cloud,.5,1.6)[...,None];c=mix(c,.8*up,lin(light)*(1+.10*g)[...,None]);c=c*(1-.82*low)[...,None]+4*low[...,None];return clean(p,q,c,np.clip(rough+.06*a+.05*q.cloud-.08*up+.3*low,.1,.95),metal*(1-low),.5+.05*a,p.slope('Leather037',6.,.7,91),grime=(16,14,14))

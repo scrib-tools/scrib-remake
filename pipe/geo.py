@@ -291,3 +291,45 @@ def fitround(lim=.07):
   if abs(k[i]-1)>lim and abs((h-l)[i]-e[i])>4:print('fitround: far off on',i,round(k[i],2));k[i]=1.
  A=(A-(lo+hi)/2)*k+(l+h)/2
  for i in range(len(V)):V[i]=tuple(A[i])
+# -- paper: bodies that are thin and bent ----------------------------------------------------------------
+def skin(name,kt,kb,ke,T,B,mid=()):
+ "Thin or thick body between two grids of points (rows, columns, 3): kt above, kb below, ke all round. mid = (part of the way up, mm the last column stands out there): uneven cut edge of a page block."
+ T,B=np.asarray(T,float),np.asarray(B,float);n,m=T.shape[:2];I=[(0,j) for j in range(m)]+[(i,m-1) for i in range(1,n)]+[(n-1,j) for j in range(m-2,-1,-1)]+[(i,0) for i in range(n-2,-1,-1)];i,j=np.array(I).T;a,b=T[i,j],B[i,j]
+ d=T[:,-1]-T[:,-2];d[:,2]=0;d/=np.maximum(1e-6,np.linalg.norm(d,axis=1,keepdims=True));out=d[i]*(j==m-1)[:,None]
+ with part(name):full('t',kt,T);full('b',kb,B);full('e',ke,[b]+[b+(a-b)*f+out*o for f,o in mid]+[a],even=True)
+def bent(name,kt,kb,ke,L,h,t=2.,nx=6,ny=7):
+ "Sheet cut to any outline L (x, y, not closed) and bent: h(x, y) = height of its upper face; cut into nx x ny fields so that it can bend."
+ L=np.asarray(L,float).round(2);lo,hi=L.min(0),L.max(0);X=[np.linspace(lo[a],hi[a],n+1).round(2) for a,n in((0,nx),(1,ny))];R_=[]
+ for p,q in zip(L,np.roll(L,-1,0)):
+  k={0.}
+  for a in(0,1):
+   if abs(q[a]-p[a])>1e-6:k|={float(f) for f in (X[a]-p[a])/(q[a]-p[a]) if 1e-4<f<1-1e-4}
+  for f in sorted(k):
+   c=(p+(q-p)*f)
+   for a in(0,1):
+    e=X[a][np.abs(X[a]-c[a]).argmin()];c[a]=e if abs(e-c[a])<.006 else c[a]
+   R_.append(c.round(3))
+ R_=np.array(R_)
+ def clip(P_,a,v,s):
+  o=[]
+  for p,q in zip(P_,P_[1:]+P_[:1]):
+   A,B=s*(p[a]-v)>=-1e-9,s*(q[a]-v)>=-1e-9
+   if A:o.append(p)
+   if A!=B and abs(q[a]-p[a])>1e-9:
+    f=(v-p[a])/(q[a]-p[a])
+    if 1e-9<f<1-1e-9:c=[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f];c[a]=v;o.append(tuple(c))
+  return o
+ from mathutils import Vector
+ with part(name):
+  kk=[(island('t',*(hi-lo),kt,'u',1.,M0),0.),(island('b',*(hi-lo),kb,'u',1.,M0),-t)]
+  for i in range(nx):
+   for j in range(ny):
+    q=[tuple(p) for p in R_]
+    for a,v,s in((0,X[0][i],1),(0,X[0][i+1],-1),(1,X[1][j],1),(1,X[1][j+1],-1)):q=clip(q,a,v,s)
+    q=[p for e,p in enumerate(q) if np.hypot(p[0]-q[e-1][0],p[1]-q[e-1][1])>1e-3]
+    if len(q)<3:continue
+    q=np.array(q);A=abs((q[:,0]*np.roll(q[:,1],-1)-np.roll(q[:,0],-1)*q[:,1]).sum())/2
+    if A<.5:continue
+    f=[(0,1,2,3)] if len(q)==4 and A>.99*np.prod((hi-lo)/[nx,ny]) else [tuple(e) for e in tessellate_polygon([[Vector((*e,0)) for e in q]])]
+    for k,d in kk:add(np.column_stack([q,h(q[:,0],q[:,1])+d]),f if d==0 else [e[::-1] for e in f],q-lo,k)
+  r=np.vstack([R_,R_[:1]]);z=h(r[:,0],r[:,1]);full('e',ke,[np.column_stack([r,z-t]),np.column_stack([r,z])],even=True)
