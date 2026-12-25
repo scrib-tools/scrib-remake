@@ -1,6 +1,6 @@
 # Scrib remake: Morrowind's props and weapons, made anew
 
-<!--count-->**822 models left**, 383 of 1,207 made<!--/count-->. **[Tracker and gallery](https://scrib-tools.github.io/scrib-remake/)**
+<!--count-->**805 models left**, 400 of 1,207 made<!--/count-->. **[Tracker and gallery](https://scrib-tools.github.io/scrib-remake/)**
 
 Every prop and weapon of Morrowind gets a new model with real shapes and new paint, the same size and character as the original. AI agents do the modelling; people lend theirs. The idea and part of the way of working come from [SR2 remodelling](https://genesisdone.github.io/sr2-remodelling/).
 
