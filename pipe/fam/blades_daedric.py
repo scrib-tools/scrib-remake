@@ -36,23 +36,9 @@ PROPS={
  'w_shortsword_ebony':_W('shortswordebony',p=dict(B=_ES),blade=_TW(_ES,wave=0.,ham=5.),**_EB),
  'w_longsword_ebony':_W('longswordebony',p=dict(B=_EL),blade=_TW(_EL,wave=0.,ham=5.),**_EB),
  'w_broadsword_ebony':_W('broadswordebony',p=dict(B=_EW),blade=_TW(_EW,wave=0.,ham=8.),**_EB),
+ 'w_ebony_scimitar':_W('ebonyscimitar',blade=dict(fn='dread',base=(196,199,205),edge=(246,247,249),bright=.5,rough=.15,streak=.02,pit=(20,20,24)),**dict(_EB,fit=dict(_EB['fit'],rough=.09,streak=0.,wear=.5),back=dict(_EB['back'],base=(26,27,32),rough=.10,streak=0.,wear=.6),stone=dict(_RU,lo=(70,30,2),hi=(236,150,26),glint=(255,240,190)),gold=dict(_GD,base=(172,108,30),edge=(255,212,112),bright=.68,hol=1.3),vein=dict(_GD,base=(206,142,48),edge=(255,226,138),bright=.8,rough=.2,hol=.55),band=dict(_GD,base=(190,124,38),edge=(255,216,122),bright=.75,rough=.17,streak=.02,hol=1.3))),
  'w_art_mehrunesrazor':_W('razor',size=1024,p=dict(B=_RZ),blade=_TW(_RZ,wave=.0,ham=4.,tone=(206,220,220),body=(150,168,168)),fit=dict(fn='dread',base=(164,177,174),edge=(236,243,241),pit=(52,60,57),bright=.45,rough=.28),silver=dict(_SI,base=(166,178,176),edge=(240,246,244)),back=dict(_BK,base=(66,78,78)),pom=dict(fn='dread',base=(150,162,158),edge=(236,242,240),pit=(40,46,44),bright=.3,rough=.2),gold=_GD,cord=dict(_CO,tone=(104,88,64),light=(190,174,142)),core=dict(_IN,base=(52,46,34))),
 }
-# -- not yet modelled anew: shapes of the first round, their measures written out
-def W_(fn,size=1024,**fin):return dict(fn=fn,size=size,eye=(-.35,-.25,1),fin=fin)
-_RED=dict(kind='inv',lo=(15,6,7),hi=(176,20,14),pitch=6.5,metal=.25,rough=.30);_GOLD=dict(lo=(20,18,16),hi=(178,142,70),metal=.7,rough=.34)
-_ST=lambda like,*deco,**k:dict(dict(fn='steel',like=like,tone='grey',rust=.0,bevel=4.,deco=deco),**k)
-_FT=lambda like,*orn,**k:dict(dict(fn='cast',tone='daedric',like=like,orn=orn),**k)
-_J=dict(fn='jewel');_GR=dict(fn='bound',tone=(38,38,42),pitch=12.,lace=(26.,10.,2.6,(20,20,24)),rough=.5)
-_VEIN=dict(fn='cast',tone='red',orn=(),rim=(1.2,.2),field=[dict(_RED,d=.8)])
-_KD=lambda y0,y1,**k:_ST('jpblade',dict(kind='line',y=(y0,y1),x=-.42,hw=1.5,hi=(150,14,12)),one=1,wave=1.5,bevel=6.,nick=.4,**k)
-_EB=lambda y0,y1,y2,**k:_ST('ebony_blade',dict(kind='scroll',y=(y0,y1),frac=.62,**dict(_GOLD,pitch=8.)),dict(kind='line',y=(y1-20,y2),hw=1.5,hi=(150,122,70)),**k)
-_RUNE=lambda **k:dict(dict(kind='rune',lo=(38,37,40),hi=(190,150,72),metal=.8),**k)
-_GI=dict(fn='cast',tone='gild',rim=(1.,.2));_MD=lambda d,**k:_FT('hilt02',('flow',5.5,.8),gain=1.3,field=[dict(_RED,d=d,**k)]);_FACE=_FT('pommel01',('flow',5.,1.2),gain=1.)
-OLD_P={
- 'w_ebony_scimitar':W_('w_ebony_scimitar',blade=dict(fn='cast',tone='ebony',rim=(6.,1.6),rough=.24),gold=_FT('scimitar',('scroll',20.,1.1),tone='gild',gain=1.1),fit=_FT('scimitar',('scroll',12.,1.),tone='gild',gain=1.1),rope=dict(fn='cast',tone='gild',orn=[('weave',7.,1.)],rim=None),grip=dict(fn='cast',tone='ebony',rim=None,rough=.4)),
-}
-PROPS.update(OLD_P)
 #SHAPES
 PIECE=300
 # -- helpers: curves that taper, things that lie on an oval grip, blades with their own facets
@@ -233,9 +219,9 @@ def skin_(rows,pw=2.):
  q=np.array([(list(r)+[0,0])[:5] for r in rows],float);q=q[np.argsort(q[:,0],kind='stable')]
  def z(x,y):a,b,m=(np.interp(y,q[:,0],q[:,i]) for i in(1,2,3));return b*(1-min(.97,abs(x-m)/a)**pw)**(1/pw)
  return z
-def lay(name,kind,Q,z,s,r,h=1.,n=2,lift=0.,cz=0.):
+def lay(name,kind,Q,z,s,r,h=1.,n=2,lift=0.,cz=0.,**a):
  "Curved bar (points x, y) laid on a surface z(x, y), thin at its end if r is a pair."
- C=curve([(x,y,0) for x,y in Q],n);C[:,2]=[cz+s*(z(x,y)+lift) for x,y in C[:,:2]];ridge(name,kind,C,(0,0,s),np.interp(np.linspace(0,1,len(C)),[0,.12,1],[r[0]*.6,r[0],r[1]]) if isinstance(r,tuple) else r,h)
+ C=curve([(x,y,0) for x,y in Q],n);C[:,2]=[cz+s*(z(x,y)+lift) for x,y in C[:,:2]];ridge(name,kind,C,(0,0,s),np.interp(np.linspace(0,1,len(C)),[0,.12,1],[r[0]*.6,r[0],r[1]]) if isinstance(r,tuple) else r,h,**a)
 def setgem(tag,x,y,a,b,z,h,s,tilt=0.,rim=1.2,kind='stone',mk='silver',n=10,cz=0.):
  "Oval stone in a raised mount, turned by tilt degrees; z = height of the ground there."
  c,q=cos(radians(tilt)),sin(radians(tilt));t=np.linspace(0,2*pi,n+1)*s;O=lambda r,u:np.stack([x+r*(a*np.cos(t)*c-b*np.sin(t)*q),y+r*(a*np.cos(t)*q+b*np.sin(t)*c),np.full(n+1,cz+s*(z+u))],1);rings(tag,kind,[O(r,u*h) for r,u in((1.,-.5),(.95,.35),(.66,.82),(.2,1.))]);k=1+rim*.8/min(a,b);ridge(tag+'m',mk,O(k,.25)[:-1],(0,0,s),rim,1.3,True)
@@ -400,7 +386,7 @@ def longsword():
  runes_('ru',446,842,6.6,17,lambda x,y:.42*t-.1,28.,1.25,kind='vein',up=1.3)
  k0=len(V);cut_('to','fit',mirror_([(17,276),(14.4,300),(13,350),(12.6,405),(11.4,424),(7,434),(0,439)]),13.6,3.);[ridge(f'tr{s}','silver',curve([(-9.4,290,s*6.7),(-8.4,345,s*6.7),(-8.2,402,s*6.7),(-5,424,s*6.7),(0,430,s*6.7),(5,424,s*6.7),(8.2,402,s*6.7),(8.4,345,s*6.7),(9.4,290,s*6.7)],1)[::s],(0,0,s),1.2,1.1) for s in(1,-1)]
  for i,y in enumerate((312,342,372,402)):
-  for s in(1,-1):gem(f'ts{i}{s}',0,y,6.5,3.1-.2*i,3.1-.2*i,2.2,s,'silver',6)
+  for s in(1,-1):gem(f'ts{i}{s}',0,y,6.5,3.1-.2*i,3.1-.2*i,2.2,s,'silver',5)
  S_=oval(14.4,11.8);bindgrip(S_,-134,50,22.,28.,r=1.5);tube('gn','core',[(48,14.6,12,0,0),(54,10,7.6,0,0),(98,11,8,0,0)],14,k=1)
  # the two collars, the jaws between them, the wings
  tube('ca','fit',[(97,26,13.4,0,0),(99,37,15.6,0,0),(103,45,16.8,0,0),(107,48.5,17.4,0,0),(107,46.5,16,0,0),(118,49.5,16,0,0),(118,51.5,17.4,0,0),(123,50.5,16.8,0,0),(127,44,15,0,0),(128,36,12,0,0)],20,pw=2.5,k=1)
@@ -415,16 +401,25 @@ def longsword():
   hook(f'wa{g}','claw',[(g*34,130,0),(g*56,131,0),(g*76,140,0),(g*88,156,0),(g*90.5,180,0)],9.4,8,3,rib=.12,ribs=6,p=.6,flat=.95);hook(f'wb{g}','claw',[(g*34,146,0),(g*54,147,0),(g*69,154,0),(g*78,170,0)],7.4,8,2,rib=.12,ribs=5,p=.6);hook(f'wc{g}','claw',[(g*34,161,0),(g*50,161,0),(g*61,166,0),(g*67,176,0)],6.,7,2,p=.6)
   cut_(f'we{g}','back',np.array([(34,130),(60,132),(78,142),(86,156),(74,161),(62,168),(34,170)])[::1]*np.array([g,1.]) if g>0 else (np.array([(34,130),(60,132),(78,142),(86,156),(74,161),(62,168),(34,170)])*np.array([-1.,1.]))[::-1],6.,2.)
   for s in(1,-1):
-   for j,y in enumerate((112.5,193)):x=g*27;z=16*(1-(27/49.)**2.5)**.4-.6;gem(f'ri{g}{s}{j}',x,y,z,5.,4.6,3.4,s,'silver',8);gem(f'rj{g}{s}{j}',x,y,z+2.6,2.4,2.2,1.6,s,'back',7)
-   for j,(y,q) in enumerate(((112.5,8),(193,8))):z=16*(1-(q/49.6)**2.5)**.4-.4;gem(f'rk{g}{s}{j}',g*q,y,z,2.,2.,1.6,s,'silver',6)
+   for j,y in enumerate((112.5,193)):x=g*27;z=16*(1-(27/49.)**2.5)**.4-.6;gem(f'ri{g}{s}{j}',x,y,z,5.,4.6,3.4,s,'silver',7);gem(f'rj{g}{s}{j}',x,y,z+2.6,2.4,2.2,1.6,s,'back',5)
+   for j,(y,q) in enumerate(((112.5,8),(193,8))):z=16*(1-(q/49.6)**2.5)**.4-.4;gem(f'rk{g}{s}{j}',g*q,y,z,2.,2.,1.6,s,'silver',5)
  # tongue over the root of the blade, its eye, the two horns on one side
  tube('do','fit',[(218,24,13.4,0,0),(224,22,13.4,0,0),(240,20.6,12.4,0,0),(258,19.8,11.4,0,0),(270,17.6,10.2,0,0),(279,12,8.4,0,0),(285,4,5.6,0,0)],20,pw=2.6,k=2);D_=oval(21.6,13.2,0,0,2.6)
  for s in(1,-1):
   eye_(D_,0,230,9.,9.4,s,1.5,.2,n=6,name=f'mt{s}',kind='silver',a0=21.6);gem(f'gm{s}',0,230,12.8,6.4,6.4,4.,s);hook(f'sp{s}','silver',[(0,241,s*12.4),(0,252,s*12.6),(0,264,s*11.4),(0,276,s*9.2),(0,286,s*6.6)],3.6,7,2,p=.45)
   for g in(-1,1):hook(f'sq{g}{s}','silver',[(g*7,240,s*11.8),(g*12.4,250,s*10.8),(g*12.6,262,s*9.8),(g*6,274,s*9.)],2.3,5,1,p=.4)
  hook('ha','claw',[(-14,246,0),(-32,246,0),(-56,238.5,0),(-84,241,0)],7.8,8,3,rib=.13,ribs=6,p=.6,flat=.95);hook('hb','claw',[(-13,263,0),(-32,262.5,0),(-54,261,0),(-81.5,268.6,0)],7.2,8,3,rib=.13,ribs=6,p=.6,flat=.95)
- # a dragon's skull that bites the grip, and the ball in its claws
- dragon(lambda s,v,w:(-5.4-v*.60+.05*s,102-s*1.12,w if abs(w)<14 else np.sign(w)*(14+.25*(abs(w)-14))),1.08,tag='dr',jaw=.9,mane=0,tongue=0,w=1.3)
+ # a dragon's head that bites the grip: skull and snout on one side of it, the lower jaw on the other
+ def q(s,v,w):
+  x=-5.6-v*1.06+.02*s;y=102-s*1.08;o=11.8*max(0,1-(x/14.4)**2)**.5+1.6
+  if y<70 and abs(w)>2.6 and x>-13:w=np.sign(w)*max(abs(w),o)
+  return x,y,w if abs(w)<15 else np.sign(w)*(15+.25*(abs(w)-15))
+ dragon(q,1.08,tag='dr',jaw=0.,low=0,mane=0,tongue=0,w=1.35)
+ tube('drck','fit',[(64,2,6,11,0),(67,7,11.8,9,0),(76,12.4,13.8,6.4,0),(90,14,14,4,0),(102,12,12.6,1,0)],16,k=1);hook('drjw','fit',[(9,88,0),(15.4,77,0),(18.6,63,0),(18,50,0),(15,40.6,0)],9.4,9,3,p=.36,flat=1.05)
+ K_=oval(15.4,14.2,4.6);[scale_(f'drs{i}{"ab"[e<0]}','scale',K_,e*(90-t),y,17,13,1.7,-1,k=1) for e in(1,-1) for i,(t,y) in enumerate(((-16,101),(14,101),(44,101),(74,101),(0,92),(30,92),(60,92),(14,83),(44,83),(74,83)))]
+ for g in(-1,1):
+  hook(f'drjl{g}','silver',[(9,79,g*12.6),(14.4,67,g*10.4),(16,55,g*8.4),(14.6,44,g*5.4)],2.3,5,2,p=.4)
+  for i,(y,l) in enumerate(((46,8),(53,6.4),(60,5.4),(67,4.6))):hook(f'drjt{g}{i}','tooth',[(13.6,y,g*(7.6+.2*(y-46))),(12-l*.45,y+.8,g*(9.8+.12*(y-46))),(12-l,y+2.4,g*12.6)],1.8,4,1)
  tube('pc','fit',[(-131.6,14,12,0,0),(-133,18,14.6,0,0),(-138,18.4,15,0,0),(-140,16.4,13.4,0,0),(-143,18,13.8,0,0)][::-1],18,k=1);tube('po','orb',[(-176.4,1,.8,0,0),(-175,8,6,0,0),(-170,15.6,11.6,0,0),(-162,20.6,15,0,0),(-153,21.8,16,0,0),(-145,19.4,14.6,0,0),(-140,15,12,0,0)],18,k=1)
  for i in range(8):c,q=cos(pi*(i+.5)/4),sin(pi*(i+.5)/4);hook(f'pq{i}','claw',[(17.4*c,-138,14.2*q),(22.6*c,-146,17.4*q),(22.8*c,-156,17.4*q),(16.6*c,-168,13*q)],3.6,6,1,p=.55)
  fitbox()
@@ -505,6 +500,79 @@ def broadswordebony():
    L('p1',[(3,-89),(5,-100),(4,-113),(6.4,-125),(3.4,-133)],(2.7,1.3));L('p2',[(7,-90),(12,-100),(11.6,-112),(14,-121),(12,-130)],(2.8,1.1));L('p3',[(11,-91),(20,-98),(21,-108),(17.6,-115),(21,-120)],(2.7,1.));L('p4',volute(24.6,-106.6,5.6,1.1,100,-1,9),(2.,.9),m=1)
   lay(f'p0{s}','silver',[(0,-90),(0,-104),(0,-118),(0,-133)],zp,s,(1.9,.8),1.3)
  fitbox()
+def serpent(name,kind,Q,r,step=10.,n=7,deep=.17,v=.55,lap=.9):
+ "Scaled cord along a line of points: rings of overlapping scales, each drawn out to a point (v, as a part of the radius) on its outer side."
+ C=curve(Q,8);d=np.append(0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1)));m=max(3,int(d[-1]/step));a=np.linspace(0,2*pi,n+1);at=lambda u:np.array([np.interp(u,d,C[:,i]) for i in range(3)]);x=unit(np.cross(unit(C[1]-C[0]),(0,0,1)));o=[];w=v*r*np.cos(2*a)
+ for i in range(m):
+  for f,k in((0.,1.-deep),(lap,1.+deep*.35)):
+   u=(i+f)*d[-1]/m;p=at(u);e=unit(at(u+.5)-at(u-.5));x=unit(x-e*(x@e));y=np.cross(e,x);o.append(p+(r*k*np.cos(a))[:,None]*x+(r*k*np.sin(a))[:,None]*y+w[:,None]*e)
+ rings(name,kind,o,grain='v')
+def ringhorn(name,Q,R,n=10,end=.80,tip='silver',kind='gold'):
+ "Horn with raised rings along its root and a plain bright point."
+ C=curve(Q,6);t=np.linspace(0,1,len(C));at=lambda u:np.stack([np.interp(u,t,C[:,i]) for i in range(3)],-1);rr=lambda u:np.interp(u,np.linspace(0,1,len(R)),R);u=np.linspace(0,end,n+1);U=np.stack([u[:-1]+.002,u[:-1]+(u[1]-u[0])*.9],1).ravel();k=np.tile([.88,1.10],n);rod(name,kind,at(U),rr(U)*k,10,.95);v=np.array([end-.02,end+.05,end+.12,.97,1.]);rod(name+'t',tip,at(v),np.maximum(rr(v)*[.95,.95,.9,.8,.5],.12),8,.95)
+def bow_(name,kind,L,t,f,b=5.):
+ "Cast plate from an outline whose depth falls off along x: half depth t*f(x). Gives back its height z(x, y)."
+ k=len(V);puff(name,kind,L,2*t,b);squash(k,lambda x,y:f(x));return lambda x,y:t*f(x)
+def ebonyscimitar():
+ lay_=lambda *a,**k:lay(*a,c=((-1,-.3),(0,1.),(1,-.3)),**k)
+ S=curve([(13.1,355.3),(37.7,385.6),(52.8,414),(68.2,462.6),(77.2,504),(82.7,544),(84,576),(80.7,632.7),(75,670),(59,725),(47.6,754),(42.1,766)],1);G=curve([(37,346),(58,372),(72,405),(87,457),(95,501),(99,543),(99,577),(94,636),(87,675),(68,730),(52,758),(42.8,767)],1);T=4.6
+ M=[(30,257),(33.6,271),(50,291),(66,306),(77,322),(86,336),(97,365),(106,399),(115,453),(119.5,500),(119.5,545),(117,580),(109,641),(99,682),(76,738),(56,764),(43,768)];G0=[(-25,208,27,236),(-24.6,240,28.4,250),(-24.2,270,23,266),(-23.8,300,21,288),(-23.5,329.4,23,312),(-5,342.4,28,331)]
+ L=np.vstack([[g[:2] for g in G0],S[:,:2]]);R=np.vstack([[g[2:] for g in G0],G[:,:2]])
+ slab2('sp',L,R,[T]*len(L),[('band',[(0,0),(0,.2),(.10,.86),(.17,.98)]),('back',[(.17,.98),(.215,.66),(.26,.98)]),('band',[(.26,.98),(.42,1.10),(.58,1.06)]),('back',[(.58,1.06),(.62,.72),(.66,1.06)]),('band',[(.66,1.06),(.94,.98),(1,0)])])
+ A=np.vstack([[(28.4,250),(23,266),(21,288),(23,312),(28,331)],G[:,:2]]);A=curve(A,2)[:,:2];m=len(A);B=curve(M,2);B=np.stack([np.interp(np.linspace(0,1,m),np.linspace(0,1,len(B)),B[:,i]) for i in(0,1)],1)
+ slab2('ch',A-[.6,0],B+[.8,0],[T]*m,[('back',[(0,.55),(1,.55)])])
+ E_=[(35.8,200.6,36,200.4),(35.6,216,43.6,215),(35,234,53.6,233.5),(34,254,64.5,253.5),(33.2,270.7,74,272),(50,291,88.6,300.5),(66,306,99,324),(86,336,110,349.6),(97,365,118.4,374),(106,399,125.4,398.5),(111,426,130,424),(115,453,133.6,450),(118,476,136.6,475),(119.5,500,138.3,500.6),(120,523,137.6,524),(119.5,545,136,546),(117,580,132,582),(113.6,611,126.4,612),(109,641,119.6,641),(103,666,110.5,670),(99,682,107,682)];E2=[(134.3,622.6,134.5,622.4),(127,640,130.5,641),(118,657,127.4,658),(108.4,676.8,123.7,675.6),(99.4,686,118,696),(90,706,109,716),(76,738,88.3,749.5),(56,764,67,769),(42,767.4,44.6,786.6),(31.6,785,33,793.4),(23.2,798.8,23.3,798.7)]
+ for n,e,k in(('ed',E_,1.),('tp',E2,1.12)):
+  e=np.array(e,float);w=np.linalg.norm(e[:,2:]-e[:,:2],axis=1);slab2(n,e[:,:2],e[:,2:],3.5*k*np.minimum(1,.12+w/12),[('back',[(0,0),(0,.90),(.40,1.)]),('blade',[(.40,1.),(.45,.93),(.94,.12),(1,0)])])
+ for s in(1,-1):
+  lay_(f'rm{s}','vein',M[1:14],lambda x,y:2.6,s,1.25,1.5,n=1)
+  C=(A+B)/2;W_=np.linalg.norm(A-B,axis=1);d=np.append(0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1)));k=np.append(0,np.cumsum(np.diff(d)/(1.36*np.maximum(6,(W_[1:]+W_[:-1])/2))));K0=np.interp(30,d,k);N=int(np.interp(d[-1]-58,d,k)-K0)
+  def at(u,v):
+   u=u+K0;c=np.array([np.interp(u,k,C[:,i]) for i in(0,1)]);e=np.array([np.interp(u+.05,k,C[:,i])-np.interp(u-.05,k,C[:,i]) for i in(0,1)]);e/=np.linalg.norm(e);return c+np.array([-e[1],e[0]])*v*np.interp(u,k,W_)/2
+  z=lambda x,y:2.5
+  w_=lambda u,f:np.maximum(.7,f*np.interp(np.asarray(u)+K0,k,W_))
+  st=[at(u,.62*np.sin(pi*u)) for u in np.linspace(-.35,N+.4,(N+1)*4+1)];lay_(f'st{s}','vein',st,z,s,w_(np.linspace(-.35,N+.4,(N+1)*4+1),.078),1.05,n=1)
+  for i in range(N):
+   g=1 if i%2==0 else -1;u=np.linspace(0,1,12);r=.62*(1-.78*u);b=np.radians(200)-u*2*pi*1.08;Q=[at(i+.56+.5*q*np.cos(a),g*(-.20-q*np.sin(a)*1.0)) for q,a in zip(r,b)];lay_(f'vo{s}{i}','vein',Q,z,s,w_(i+.56,.072)*(1-.4*u),1.05,n=1);lay_(f'lf{s}{i}','vein',[at(i+.66,g*.56),at(i+.90,g*.86),at(i+1.16,g*.74),at(i+1.24,g*.30)],z,s,w_(i+1.,.085)*np.array([.5,1.1,.9,.15]),1.,n=1)
+ # -- carved panel at the root
+ slab2('ta',[(-29,112),(-28.6,135),(-27.4,165),(-26,190),(-25,208.6)],[(17,112),(18,135),(19.8,165),(22.6,200),(27,236.6)],[T]*5,[('band',[(0,0),(0,.3),(.07,1.02),(.13,1.02)]),('back',[(.13,1.02),(.15,.6),(.85,.6),(.87,1.02)]),('band',[(.87,1.02),(.93,1.02),(1,.3),(1,0)])])
+ for s in(1,-1):
+  z=lambda x,y:2.7;lay_(f'di{s}','vein',[(-24.4,208),(-8,211),(10,221),(26,236)],lambda x,y:4.4,s,2.1,1.1);lay_(f'dj{s}','silver',[(-24.4,204),(-8,206.6),(9,215),(24.6,229)],lambda x,y:3.9,s,1.,1.1)
+  for j,(g,yy) in enumerate(((1,150),(-1,177),(1,199))):
+   e=.4*(yy-150)/40;kk=1 if j<2 else .62;lay_(f'tv{s}{j}','vein',[(-4+g*q*kk+e,w) for q,w in volute(2,yy,11.6*kk,1.1,215,1,12)],z,s,(2.5,1.3),1.05,n=1);lay_(f'tw{s}{j}','vein',[(-4-g*3*kk+e,yy-12*kk),(-4-g*10*kk+e,yy-5*kk),(-4-g*12.5*kk+e,yy+5*kk),(-4-g*8*kk+e,yy+13*kk)],z,s,(2.6,.5),1.05,n=1)
+ # -- collar, box and palmette
+ f1=lambda x:max(.16,1-(abs(x+7)/47)**1.5*.86);O=[(-7,122),(6,125.4),(18,131),(29.4,137.3),(35,127),(39.6,116),(24,112.6),(8,111.4),(-7,111)];O=O+[(-14-x,y) for x,y in O[-2:0:-1]];zc=bow_('co','fit',O,21.,f1,4.)
+ tube('bx','fit',[(60,29,16,-7.4,0),(74,29.6,17,-7.4,0),(92,29,16.4,-7.4,0),(114,30,17,-7.4,0)],12,pw=3.2,k=2);zb=skin_([(60,29,16),(74,29.6,17),(92,29,16.4),(114,30,17)],3.2);zb_=lambda x,y:zb(x+7.4,y)
+ f2=lambda x:max(.14,1-(abs(x+7)/42)**2*.88);O=[(-7,70),(8,69.4),(24,69.6),(34.4,67),(24,57),(16,47),(5,36),(-7,28)];O=O+[(-14-x,y) for x,y in O[-2:0:-1]];zm=bow_('pa','fit',O,23.8,f2,5.)
+ for s in(1,-1):
+  m=lambda Q,g:[(-7+g*x,y) for x,y in Q]
+  ridge(f'pr{s}','gold',np.array([(x,y,s*(zm(x,y)*.98)) for x,y in inset_(np.array(O+[O[0]],float),3.6)[:-1]]),(0,0,s),1.5,1.5,True)
+  lay_(f'pm{s}','vein',[(-7,38),(-7,50),(-7,64)],zm,s,(2.6,.8),1.2);gem(f'pg{s}',-7,36.6,22.6,3.4,4.2,3.4,s,'silver',8)
+  for g in(-1,1):
+   for i,Q in enumerate(([(2.4,40),(6,50),(8,64)],[(5,41),(13,50),(17.5,63)],[(8.6,43.6),(19,51.6),(28,63)])):lay_(f'pp{g}{s}{i}','vein',m(Q,g),zm,s,(2.9,1.1),1.1,n=2)
+   lay_(f'c1{g}{s}','vein',m([(2,114.4),(16,116),(30,118.6),(43,118.6)],g),zc,s,(1.5,.9),1.3,n=2);lay_(f'c2{g}{s}','vein',m([(3,119.6),(14,124),(24,128.6),(35,134)],g),zc,s,(1.6,.9),1.3,n=2);lay_(f'c3{g}{s}','vein',m(volute(27.6,123.4,4.4,1.1,90,-1,9),g),zc,s,(1.4,.8),1.2,n=1);lay_(f'c4{g}{s}','silver',m([(6,117.4),(13,119),(19,122.6)],g),zc,s,(1.5,.5),1.2,n=1)
+   for i,x in enumerate((8.4,17.6)):lay_(f'bf{g}{s}{i}','vein',m([(x,72),(x+1,84),(x-.6,97),(x+.6,110)],g),zb_,s,1.35,1.3,n=1)
+  gem(f'cg{s}',-7,116.6,20.4,4.2,3.8,3.,s,'gold',8);runes_(f'ru{s}',76,108,7.4,10,lambda x,y:17.,15.4,1.3,-7.4,seq=(1,4) if s>0 else (0,3),faces=(s,),up=1.1)
+ # -- grip: hide wound round a leaning core, gold wire between the turns, a gold cap with two tongues
+ F=[(62,28,15.6,-7),(40,23.4,16.4,-7),(20,21.6,16.4,-4.4),(0,20.6,16.4,-1),(-26,20.8,16,3.4),(-57,20.4,15.6,7.6),(-96,19.4,14.4,13.6),(-127,18.8,13.8,19.4),(-150,18.8,13.4,24.6)];F=np.array(F[::-1],float);o_=lambda y,i:np.interp(y,F[:,0],F[:,i])
+ def S_(t,y,h=0.):t=np.radians(np.asarray(t,float));y=np.asarray(y,float);return np.stack(np.broadcast_arrays(o_(y,3)+(o_(y,1)+h)*np.cos(t),y,(o_(y,2)+h)*np.sin(t)),-1)
+ coil('gr','grip',S_,-149,32,23.,.9,12);t=np.arange(0,360*8.,360/12);y=-149+t/360*23.;t,y=t[(y>-143)&(y<26)],y[(y>-143)&(y<26)];Q=S_(t,y+.4,.2);ridge('wi','gold',Q[::-1],(S_(t,y,1.)-S_(t,y,0.))[::-1],.95,1.3,c=((-1,-.3),(0,1.),(1,-.3)))
+ t=np.array([0,20,38,52,61,67,71,75,80,90]);e=np.array([-16.,-15,-11,-4,4,13,20,25,27.4,28]);u=np.array([180,160,142,128,119,113,109,105,100]);q=np.array([-40.,-37,-29,-17,-5,8,17,24,27.2]);t=np.concatenate([t,u[::-1],[360-a for a in u[1:]],[360-a for a in t[::-1]]]).astype(float);b=np.concatenate([e,q[::-1],q[1:],e[::-1]])
+ with part('ca',orient=False):full('w','band',np.array([S_(t,b,.2)]+[S_(t,b+(62-b)*v,1.9) for v in(.0,.2,.45,.7,1.)])[::-1],even=True,grain='v')
+ ridge('cr','silver',S_(t[:-1],b[:-1]+.6,1.7),S_(t[:-1],b[:-1],1.)-S_(t[:-1],b[:-1],0.),1.7,1.1,True)
+ H=[(-143,19.6,14.6,22.4,0),(-144.6,21,15.8,22.8,0),(-148.6,21,15.8,23.8,0),(-150,19.4,14.6,24.4,0),(-165,18.2,13.6,29.6,0),(-183,19.8,13,36.2,0),(-192,21,7.6,39.6,0),(-198.8,21.4,.8,40.6,0)];tube('bu','fit',H[::-1],18,pw=2.2,k=1);zp=skin_(H,2.2);Sb=lambda t,h:np.stack([22.9+(21+h)*np.cos(t),np.full(len(t),-146.6),(15.8+h)*np.sin(t)],1);t=np.linspace(0,2*pi,23)[:-1];ridge('bb','gold',Sb(t,0),Sb(t,1.)-Sb(t,0.),2.1,.8,True)
+ for s in(1,-1):
+  for i,Q in enumerate(([(10,-152),(17,-164),(18,-178),(22,-192)],[(18,-152),(23,-164),(27,-178),(30,-194)],[(25,-152),(32,-164),(35,-178),(40,-195)],[(33,-152),(40,-163),(44.6,-178),(50,-194)],[(40,-153),(46.6,-166),(52,-180),(57.6,-193)])):lay_(f'bl{s}{i}','vein',Q,zp,s,(2.4 if i%2==0 else 1.4,.9),1.2,n=1)
+ # -- cord, horned head on the knuckle side
+ U=[(66,-14,14),(62,-36,17),(50,-72,20.4),(33,-102,26),(16,-125,26.6),(3,-141,18)];serpent('ro','gold',U+[(-1.6,-145.6,0)]+[(x,y,-z) for x,y,z in U[::-1]],7.8);U=[(48,44,17),(33,61,23),(7,80,32),(-18,93.5,35),(-37,101.5,26.5)];serpent('rp','gold',U+[(-42.4,104.6,12),(-43,105,0),(-42.4,104.6,-12)]+[(x,y,-z) for x,y,z in U[::-1]],8.2)
+ H=[(68.6,3,5,38,0),(65.6,9.6,15,45,0),(61,11.4,22,51,0),(54,12,25.4,57.4,0),(44,12.6,26,63.4,0),(33,12.4,27.4,67,0),(23,11.8,27.6,69.6,0),(12,10.4,24.6,72,0),(0,9.6,19.6,73.6,0),(-10,7,14,75.4,0),(-20,4,7.6,76,0),(-29,.8,1.2,75,0)];tube('hd','fit',H[::-1],16,pw=2.3,k=1);z=skin_(H,2.3)
+ for s in(1,-1):
+  setgem(f'ey{s}',67.4,42,5.4,3.,24.2,3.,s,-38*1.,1.5,'stone','gold',10)
+  hook(f'br{s}','silver',[(79,24,s*15),(78.6,36,s*20),(72,48,s*24.6),(60,58,s*26),(47,65,s*23),(36,71,s*17)],3.6,7,2,p=.5)
+  for i,Q in enumerate(([(62,24),(70,20),(79,17.6)],[(63.6,16.4),(71,12.4),(80,10)],[(65,8.6),(72,4.6),(81,2)],[(67,1),(73,-3),(81.4,-5.6)])):lay_(f'hn{s}{i}','vein',Q,z,s,(1.8,.7),1.2,n=2)
+  lay_(f'hc{s}','vein',[(50,50),(56,44),(60,34),(61,25)],z,s,(1.7,.6),1.2,n=2);lay_(f'hd{s}','vein',[(76,-26),(72,-14),(70.4,-4)],z,s,(1.6,.6),1.2,n=2)
+  ringhorn(f'ho{s}',[(71,8,s*14),(83,15.6,s*22),(98,28.5,s*30),(109,42,s*37),(116.4,57,s*43),(121.4,72,s*47.4),(121.8,88,s*49.6),(116.6,107,s*50.6),(108,118.4,s*49.6),(99.2,127,s*47.6)],[9.6,9.4,8.8,8.2,7.6,7.,6.2,4.6,2.6,.3])
+ fitbox()
 def razor():
  blade2('bl',P.B,[('back',[(0,.62),(.15,.66)]),('silver',[(.15,.66),(.20,1.),(.30,1.02),(.36,.88)]),('blade',[(.36,.88),(.62,.58)]),('blade',[(.62,.58),(1.,0)])])
  for g in(-1,1):
@@ -525,49 +593,4 @@ def razor():
   runes_(f'ru{s}',-151,-93,5.8,9.6,lambda x,y:zp(x,y)-.1,14.5,1.05,m=2,up=1.1,faces=(s,),seq=(2,1,3,0))
   for g in(-1,1):
    for i,Q in enumerate((((10,-90),(12,-103),(17,-112),(16,-126),(10,-141)),((12,-103),(20,-104),(27,-109)),((16,-126),(21,-128),(24,-126)))):lay(f'pv{g}{s}{i}','silver',[(g*x,y) for x,y in Q],zp,s,(1.2,.5),1.,n=2 if i==0 else 1)
- fitbox()
-# -- first round
-# measured once from the originals: outlines (x, y) and girths (y, half x, half z, middle x, middle z), in the order each shape asks for them
-OLD_N={
- 'w_ebony_scimitar':[[[6.1,156.9],[19.1,156.4],[23.4,214.6],[31.9,267.4],[36.6,226.1],[35.9,200.6],[89.4,301.9],[110.1,349.4],[125.4,399.6],[133.9,447.3],[138.4,499.4],[135.7,551.4],[129.1,599.9],[116.4,657.7],[134.4,622.9],[126,665.8],[115.4,705.2],[103.6,728.9],[88.6,749.4],[66.7,770.2],[44.4,786.9],[23.1,798.7],[42.6,764.9],[50.9,746.5],[67.4,698.7],[74.9,670.4],[80.9,630.4],[83.8,562.6],[80.5,525.8],[73.4,484.1],[61.5,438.8],[53.1,414.4],[46.1,399.5],[26.9,370.5],[13.6,355.9],[-23.6,329.4],[-27.5,241.1],[-27.4,164.6],[-15.1,113.9]],[[-4.4,142],[3.9,157.5],[5,158.6],[6.3,159.1],[11.2,159.2],[17.1,158.7],[18.9,187.1],[21.3,215.1],[25.1,246],[29.7,267.3],[31.9,268.7],[34.1,267.3],[35.3,257.3],[61.1,306.5],[71.7,329.1],[81.1,352.1],[89.4,377.1],[96.3,402.5],[101.2,426.5],[104.9,450.5],[107.8,475.3],[109.3,500.3],[108.7,525.8],[106.7,551.3],[104,576.1],[100.1,601.1],[87.5,658.5],[87.7,659.7],[88.9,660.9],[89.9,661.1],[91.5,660.5],[96.7,651.1],[102.5,639.3],[97.3,666.1],[92.4,686.5],[86.3,706.5],[80.8,719.1],[74.5,730.3],[67.4,740.7],[59.7,750.1],[45.7,763.5],[52.9,747.7],[61,725.7],[68.9,701.7],[73.6,685.7],[77.3,669.7],[80.7,649.8],[83.3,628.1],[85.5,596.3],[86.1,564.7],[84.9,544.4],[82.7,525.3],[79.8,505.2],[75.9,484.7],[70.1,460.8],[63.7,438.3],[59.4,424.9],[51.8,405.7],[47.9,398.1],[39.1,383.8],[29.1,369.7],[21.8,361.1],[13.5,353.1],[-3,340.8],[-21.5,328.1],[-23.7,285.5],[-26.4,202.1],[-25.1,164.3],[-20.4,141.4],[-14.5,120.3]],[[-198.8,0.1,0,61.7,0],[-173.3,16,11.8,36.2,0.2],[-147.7,21.9,22,22,0.6],[-122.2,22.3,29.4,19,1],[-96.7,26.8,30.2,20.9,1.1],[-71.2,34.8,26.1,24,1.1],[-45.7,41.7,22.1,26.5,1.2],[-20.1,46,21.4,26.7,0.9],[5.4,48.4,25.2,25,0.3],[30.9,49.4,28.6,20.9,0.3],[56.4,37,21.8,13.9,-4.8],[81.9,0,0,6.5,-21.6]],[[-198.8,0.1,0,61.7,0],[-196.2,15.6,2.2,45.2,0],[-192.3,20.6,5.4,38.8,0],[-188.5,20.5,8.6,37.5,0],[-184.6,20.3,11.8,36.2,0],[-180.8,20.1,12.8,34.9,0],[-176.9,20,12.9,33.6,0],[-173.1,19.8,13,32.3,0],[-169.2,19.6,13.1,31.1,0],[-165.4,19.5,13.2,29.8,0],[-161.5,19.3,13.3,28.5,0],[-157.7,19.1,13.4,27.2,0],[-153.8,22.8,15.5,22,2],[-150,24,18.7,19.4,1.5]],[[-4,48.2,23.6,26.4,0],[1.7,48.1,25,25.4,0],[7.4,48.3,26.3,24.8,0],[13.1,48.7,27.7,24.4,0],[18.8,49.2,29,23.9,0],[24.5,49.7,29.9,23.4,0],[30.2,50.3,30,22.6,0],[35.8,50.5,29.4,21.3,0],[41.5,50,28.7,19.4,0],[47.2,49.4,28.2,17.2,0.1],[52.9,49,28.4,14.7,0.6],[58.6,49.3,29.8,10.7,1.1],[64.3,41.1,32.3,10.2,1.2],[70,15.5,35,20,1.2]],[[72.9,-28.1],[75.1,-28.6],[79.8,-16],[83.1,-4.6],[83,0.7],[82.4,5.4],[105.6,24.4],[87.9,19.2],[91.9,26.9],[97.9,31.4],[90.4,34.7],[80.1,28.9],[79.9,33.2],[78.9,37.9],[70.6,51.3],[58.6,63.4],[47.3,66.5],[36.9,68.7],[32.5,72.3],[28.9,76.4],[31.9,62.9],[25.4,55.9],[37.8,43],[48.6,29.9],[54.7,18.8],[58.6,7.7],[60.6,-2.5],[60.9,-13.3],[57.7,-30.2],[52.9,-48.1],[58.1,-41.6],[54.1,-66.3],[64.6,-38.8],[62.6,-65.1]]],
-}
-def got_(*a,**k):
- "The next measured outline or girth of this weapon."
- P.at=getattr(P,'at',-1)+1;return np.array(OLD_N[P.name][P.at],float)
-def turned2(name,kind,tex='',box=None,n=14,m=14,sm=1,pw=2.2,grow=0.,ys=None,k=1,clip=None,flat=1.,ends=0):
- "Round or oval body whose girth follows the original's along y."
- ys=np.linspace(*clip,m) if clip else ys;R_=got_(P.name,tex,box,m,ys,sm)
- if ends:R_[0]=(R_[0][0],*R_[1][1:]);R_[-1]=(R_[-1][0],*R_[-2][1:])
- R_=spare_(np.array([r for r in R_ if not clip or clip[0]<=r[0]<=clip[1]]),.25);tube(name,kind,[(y,a+grow,b*flat+grow,x,z) for y,a,b,x,z in R_],n,pw=pw,k=k)
-def straight2(name,kind,tex='',box=None,m=16,tip=.12,full=0,one=0,w=(.60,.30),sm=1,thick=1.,cut=None,sharp=False):
- "Blade with the original's width and sweep; its angular point becomes a smooth one. tip = part of the length that is the point; cut = where it starts."
- A=got_(P.name,tex,box,60);y0,y1=A[0][0],A[-1][0];y0=cut if cut is not None else y0;L=y1-y0;ys=np.concatenate([np.linspace(y0,y1-tip*L,m),y1-tip*L*(1-np.array([.2,.4,.58,.74,.87,.95]))]);R_=np.array(got_(P.name,tex,box,ys=ys));R_[0,1:]=R_[1,1:];ys=R_[:,0];zz=np.interp(ys,ys,np.maximum.accumulate(R_[::-1,2])[::-1]);R_[:,2]=np.maximum(zz*thick,.8)
- if not sharp:
-  a=R_[:,1].copy()
-  for i in range(1,len(R_)-1):R_[i,1]=(a[i-1]+2*a[i]+a[i+1])/4 if ys[i]>y1-tip*1.6*L else a[i]
- R_[1:-1,3:]=(R_[:-2,3:]+2*R_[1:-1,3:]+R_[2:,3:])/4;q=R_[-1];R_=spare_(R_);edged(name,kind,[tuple(r) for r in R_]+[(y1,.35,.3,q[3],q[4])],full,one,w)
-PIECE=300
-def grip_(tex,pw=2.3,n=16,**k):turned2('grip','grip',tex,None,n,9,1,pw,ends=1,**k)
-def jp(tex='jpblade',y=None):straight2('blade','blade',tex,None,16,.16,one=1,sm=1,cut=y)
-def mask_(name,box,tex,t,up,cz=0.):
- "The horned mask: its own outline, eyes, brows and fangs standing out."
- L=got_(tex,box,sym=True,eps=.6);y0,y1=L[:,1].min(),L[:,1].max();puff(name,'face',L,t*.72,8,cz);h=y1-y0;A=shrink(L,6.);puff(name+'k','face',A,t*.98,5,cz);w=np.ptp(A[:,0])/2;m=y0+h*(.40 if up>0 else .60)
- for s in(-1,1):
-  cab_at(f'{name}e{s}',s*w*.42,m,cz,t*.45,w*.17,h*.055,2.6)
-  for z in(-1,1):horn(f'{name}f{s}{z}','face',[(s*w*.2,m-up*h*.10,cz+z*t*.44),(s*w*.24,m-up*h*.19,cz+z*t*.50),(s*w*.18,m-up*h*.27,cz+z*t*.42)],2.4,1.);horn(f'{name}b{s}{z}','face',[(0,m+up*h*.03,cz+z*t*.46),(s*w*.4,m+up*h*.12,cz+z*t*.50),(s*w*.85,m+up*h*.28,cz+z*t*.40)],[3,3.2,.8],1.)
-def eguard(tex='guard',t=22):
- L=got_(tex,sym=True,eps=.7);puff('guard','fit',L,t,8);m=L[np.abs(L[:,0])<8][:,1];y=(m.min()+m.max())/2
- for s in(-1,1):
-  body(f'boss{s}','fit',[(0,-2),(15,-2)],[(15,-2),(15.4,2),(13,3.4)],[(13,3.4),(11.4,1.6),(0,1.6)],n=22,k=2,fr=ZF(0,y,s*t/2) if s>0 else Fr((0,y,s*t/2),(1,0,0),(0,-1,0)))
-  for i,a in enumerate((90,210,330)):cut_(f'tri{s}{i}','inlay',[(9.4*r*cos(radians(a+d_)),y+9.4*r*sin(radians(a+d_))) for d_,r in((-46,1),(0,1.06),(46,1),(0,.35))],3.,1.,s*(t/2+2.))
-def epom():
- L=got_('quillion',(-40,40,-145,-105));y0,y1=L[:,1].min(),L[:,1].max();h=y1-y0;tube('pom','fit',[(y0,6,5,-2,-1),(y0+h*.12,16,11,-2,-1),(y0+h*.35,23.5,16,-2,-1),(y0+h*.62,25,17,-2,-1),(y0+h*.62,25,17,-2,-1),(y0+h*.72,20,14.4,-1.6,-1),(y0+h*.86,20,14.4,-1.4,-1),(y0+h*.86,20,14.4,-1.4,-1),(y1+3,15,12,-1,0)],24,k=2);cab_at('pg',-2,y0+h*.5,-1,13.6,8,6,3.6,'inlay')
-def sleeve(tex,box,t,d=8.):L=got_(tex,box,sym=True,eps=.6);puff('sleeve','sleeve',L,t,d)
-def w_ebony_scimitar():
- L=got_('scimitar',(-60,140,140,900),eps=1.6,n=2);puff('blade','blade',L,6.5,9,-.5,.10,prof=((1.,1.),));G=got_(L,-27,2,2.2,keep=(-60,60,100,238));both_at('gold','gold',G,-.5,2.7,1.3,1.6)
- B=(-60,70,-205,70);turned2('grip','grip','scimitar',B,16,12,1,ends=0);turned2('butt','fit','scimitar',B,18,14,0,grow=1.4,clip=(-200,-150));turned2('neck','fit','scimitar',B,18,14,1,grow=1.6,clip=(-4,70))
- flange_('fan','fit',40,46,34,27,10,-24,0,.16);tube('stem','fit',[(60,30,16,-14,0),(90,29,13,-8,0),(118,28,12,-6,0),(150,27,7,-6,0),(168,25,4.4,-4,0)],12,pw=3,k=1);tube('bar','fit',[(-54,5,10,120,0),(-50,9,17,120,0),(-30,7,20,120,0),(-6,11,24,120,0),(18,7,20,120,0),(36,9,17,120,0),(40,5,10,120,0)],10,"x",3.,k=1)
- puff('beak','fit',got_('scimitar',(30,90,-40,75),eps=1.8,n=2),30,12)
- for s in(-1,1):
-  rod(f'rope{s}','rope',curve([(-8,-151,s*15),(8,-128,s*31),(38,-90,s*28),(56,-48,s*17),(64,-8,s*12),(52,30,s*25),(28,60,s*39),(0,82,s*39),(-28,100,s*27),(-46,113,s*9)],2),6.,6);horn(f'curl{s}','fit',[(68,14,s*10),(98,36,s*27),(118,66,s*45),(120,92,s*51),(108,112,s*51),(96,126,s*46)],7.,.9,6,2)
  fitbox()
