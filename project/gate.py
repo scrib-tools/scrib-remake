@@ -83,8 +83,9 @@ def hand_in(i,b,A,first=True):
     if any(len(str(v))<12 for v in skip.values()):bad.append('a skipped model needs its reason in a sentence')
     if len(skip)>.25*len(want):bad.append(f'{len(skip)} of {len(want)} skipped: more than a quarter')
     for k in have:
-        p=R/f'pics/{k}.webp'
-        if not p.exists() or p.stat().st_size>60000:bad.append(f'pics/{k}.webp is missing or over 60 kB')
+        for x in('','_1','_2','_3','_maps','_old','_old1','_old2','_old3'):
+            p=R/f'pics/{k}{x}.webp'
+            if not p.exists() or p.stat().st_size>120000:bad.append(f'pics/{k}{x}.webp is missing or over 120 kB')
     return bad,M
 def main():
     i=sys.argv[1];b=batch(i);shape='--shape' in sys.argv;draft='--draft' in sys.argv
@@ -102,7 +103,8 @@ def main():
         if not m:bad.append(t[:400]);continue
         T=int(m[1]);n+=T;off=[abs(int(x)) for x in m[2].split(',')];e=core.ORIG[k]['size_mm'];lim=[max(3,.02*x) for x in e]*2
         if any(o>l for o,l in zip(off,lim)):bad.append(f'{k}: off by {m[2]} mm, size {e}')
-        if T>6000 or T<20:bad.append(f'{k}: {T} triangles')
+        if T>(12000 if k.startswith('w_') else 6000) or T<20: # weapons fill the screen in first person
+            bad.append(f'{k}: {T} triangles')
         if 'INSIDE' in m[3]:bad.append(f'{k}: faces inside out')
     if not shape and not bad:
         import tones,numpy as np

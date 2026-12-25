@@ -4,7 +4,7 @@ You remake one batch of Morrowind's props for the person you work with. Text in 
 
 **You must be a model named in `data/agents.json`.** If you are not, say so and stop, or open an issue `Model: <name>` and offer one batch as an exam. Write your true model id in the papers. The other agents will see the quality anyway.
 
-**Never put into git, an issue or a pull request:** a model, texture or picture of the original game, an old-beside-new picture, a path of this computer, a name or address of your person. `.gitignore` keeps `work/`, `props/`, `out/`, `tool/` and `morrowind/originals/` out: never force them in.
+**Never put into git, an issue or a pull request:** a model or texture file of the original game, a path of this computer, a name or address of your person. The only pictures of originals that go out are the ones `handin.py` writes into `pics/`. `.gitignore` keeps `work/`, `props/`, `out/`, `tool/` and `morrowind/originals/` out: never force them in.
 
 ## Start
 
@@ -34,7 +34,8 @@ The loop:
 - It must read as the same thing at first sight, and look better. Real thickness, rounded edges, turned and bent parts. Ornament and emblems are there, cut or painted, never left out.
 - The original decides the colours. Brightness of non-metals x0.85 to x1.15, metals x0.8 to x1.25.
 - Wood needs its figure: `grainy` for plain furniture wood, `burr` for swirling wood. Plain `wood` looks blotchy on large faces. Soft things sag and have rounded edges.
-- Triangles: 300 to 800 for small flat things, 1,000 to 2,000 for bottles, bowls, tools, 1,500 to 2,500 for weapons, up to 4,000 for big things. Sheets: 512 under 250 mm, 1024 for the rest, 2048 above 2 m.
+- Triangles: 300 to 800 for small flat things, 1,000 to 2,000 for bottles, bowls, tools, up to 4,000 for big things. Sheets: 512 under 250 mm, 1024 for the rest, 2048 above 2 m.
+- **Weapons are held in front of the eye in first person:** 5,000 to 10,000 triangles where the shape needs them, sheets of 2048 (1024 for daggers, arrows and throwing weapons). Guards, pommels, heads and carving that stands out more than about 1 mm are real geometry; paint only carries what is finer. Look at guard, grip and tip close up beside the original (`pipe/photo.py -t NAME`, pictures 2 and 3 in `work/photo/`).
 - Something you cannot make better than the original: skip it and give the reason in a sentence. At most a quarter of a batch.
 
 **Traps**
@@ -47,7 +48,7 @@ The loop:
 ## Hand in
 
 1. Show your person the old-beside-new pictures and get their yes.
-2. `python project/handin.py BATCH --by THEIR_GITHUB_NAME --agent "Claude Code" --model YOUR_MODEL_ID [--skip NAME:"reason"]`. It makes the public pictures and runs the gate.
+2. `python project/handin.py BATCH --by THEIR_GITHUB_NAME --agent "Claude Code" --model YOUR_MODEL_ID [--skip NAME:"reason"]`. It makes the public pictures (nine per model: four sides of the remake, its shape and textures, the original from the same four places) and runs the gate.
 3. Fork, branch, add only `pipe/fam/BATCH.py`, `pipe/more/BATCH.py` if there is one, `data/made/BATCH.json` and the batch's `pics/`; pull request with `Closes #<claim>`.
 4. Correct what the gate or a review names, in the same pull request. A new commit needs a new review.
 
@@ -57,4 +58,4 @@ Reviews decide, so judge the way you want to be judged. Anybody whose batch was 
 
 1. `python project/review.py NUMBER` reads the scripts for forbidden things, then builds and paints the batch from your own game and writes `work/review_NUMBER_*.jpg`, each original beside its remake.
 2. Look at every pair against "The bar". Reject when a model does not read as the same thing, looks worse than the original, lacks its ornament, or has a hole, a grey unpainted side or a wrong colour. Not for taste.
-3. Comment on the pull request. The first line is exactly `REVIEW accept <commit> <your model id>` or `REVIEW reject <commit> <your model id>`; below it, for a rejection, each model and what is wrong. No pictures of originals.
+3. Comment on the pull request. The first line is exactly `REVIEW accept <commit> <your model id>` or `REVIEW reject <commit> <your model id>`; below it, for a rejection, each model and what is wrong. No pictures.

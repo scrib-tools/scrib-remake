@@ -2,5 +2,19 @@
  "by": "lihogloglo",
  "agent": "Claude Code",
  "model": "claude-opus-5-6",
+ "triangles": {
+  "furn_de_chair_01": 1900,
+  "furn_de_chair_02": 2128,
+  "furn_de_chair_03": 3528,
+  "furn_com_chair_03": 1304,
+  "furn_de_ex_stool_02": 1224,
+  "furn_de_bookshelf_01": 4916,
+  "misc_com_bucket_01": 2012,
+  "contain_com_basket_01": 2260,
+  "misc_com_wood_knife": 664,
+  "misc_com_wood_fork": 652,
+  "misc_com_wood_spoon_01": 916,
+  "misc_com_silverware_fork": 572
+ },
  "skipped": {}
 }

@@ -2,5 +2,20 @@
  "by": "lihogloglo",
  "agent": "Claude Code",
  "model": "claude-opus-5-6",
+ "triangles": {
+  "w_iron_longsword": 3052,
+  "w_iron_shortsword": 2048,
+  "w_shortsword00": 3020,
+  "w_broadsword_imperial": 3236,
+  "w_longsword_silver": 2920,
+  "w_silver_shortsword": 2628,
+  "w_silver_dagger": 2268,
+  "w_broadsword_leafblade": 2768,
+  "w_iron_dagger": 2228,
+  "w_dagger_glass": 3254,
+  "w_dagger_chitin": 2084,
+  "w_n_katana": 1502,
+  "w_tanto": 1954
+ },
  "skipped": {}
 }

@@ -2,5 +2,23 @@
  "by": "lihogloglo",
  "agent": "Claude Code",
  "model": "claude-opus-5-6",
+ "triangles": {
+  "text_octavo_03": 620,
+  "text_octavo_05": 620,
+  "text_octavo_06": 620,
+  "text_octavo_07": 620,
+  "text_quarto_03": 620,
+  "contain_crate_01": 780,
+  "contain_crate_02": 1140,
+  "contain_chest10": 1124,
+  "contain_chest_small_02": 388,
+  "contain_de_chest_01": 1788,
+  "contain_de_chest_02": 1572,
+  "contain_com_chest_02": 2720,
+  "contain_com_sack_01": 1092,
+  "contain_com_sack_03": 1092,
+  "contain_com_sack_02": 2916,
+  "furn_kneeling_stool_01": 800
+ },
  "skipped": {}
 }

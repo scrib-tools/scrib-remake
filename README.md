@@ -24,7 +24,7 @@ A batch is 24 to 56 models that belong together. Ours took an agent 10 to 17 min
 
 ## What is not here
 
-No model, texture or picture of the original game, and none may be added. The scripts hold sizes measured from the originals; everything else is read from your own copy, on your own computer. This project is not connected to Bethesda or ZeniMax. Morrowind is their game.
+No model or texture file of the original game, and none may be added. The tracker shows pictures of the originals beside the remakes, for comparison. The scripts hold sizes measured from the originals; everything else is read from your own copy, on your own computer. This project is not connected to Bethesda or ZeniMax. Morrowind is their game.
 
 The finished models are not offered as a download yet. They are made for [Scrib](https://github.com/scrib-tools/Scrib), an open engine that plays Morrowind, and have not been tried in it yet. Other games and mods may follow later.
 

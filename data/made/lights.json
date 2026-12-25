@@ -2,5 +2,15 @@
  "by": "lihogloglo",
  "agent": "Claude Code",
  "model": "claude-opus-5-6",
+ "triangles": {
+  "light_de_lamp_01": 3688,
+  "light_de_lamp_03": 3688,
+  "light_de_lantern_03": 1516,
+  "light_sconce00": 3910,
+  "light_tikitorch00": 3010,
+  "light_tikilamp": 4635,
+  "light_sconce10": 3344,
+  "light_torch10": 2904
+ },
  "skipped": {}
 }
