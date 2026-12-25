@@ -613,3 +613,267 @@ def medallion(p,w,c=(0,0),half=(190,150),h=4.,ground=.55,fn='burr',**k):
  cc,r,m,ht,sl=(burr if fn=='burr' else grainy)(p,w,**k);on_=step(p.N[...,2],.8,.9);x,y=(p.x-c[0])/half[0],(p.y-c[1])/half[1];R_=np.hypot(x/.36,y/.62);a=np.arctan2(y/.62,x/.36);H=np.exp(-((R_-1)/.10)**2)+step(.80-R_,-.05,.05)*(.35+.65*np.clip(np.cos(5*a)*.6+.7-R_,0,1));o=np.hypot(x,y)
  S=filig(np.abs(p.x-c[0])+18,p.y-c[1]+half[1],half[1]*.62,1.)*step(R_,1.15,1.3)*step(1.02-o,0,.10);H=np.maximum(H,S);g=on_*step(1.02-o,0,.10);return cc*(1-(1-ground)*g*(1-np.clip(H,0,1)))[...,None],r,m,ht+.1*g*(H-1),sl+rel(p,h*g*H)
 WOOD.update(drift=((34,28,21),(108,92,74)),chalk=((104,96,80),(222,214,192)))
+# -- storage --------------------------------------------------------------------------------------------
+WOOD.update(col9=((40,36,26),(120,112,90)),col13=((40,36,22),(112,104,74)),col14=((58,60,47),(146,150,124)),khak2=((66,60,50),(178,168,148)),oldw2=((34,29,20),(100,88,64)),strip=((32,26,14),(100,84,54)),cherr=((25,15,8),(88,60,36)),shel2=((28,23,12),(88,76,48)),crat=((22,24,13),(80,80,54)),plain=((62,48,30),(150,126,90)))
+IRON.update(chestm=((116,108,106),.46),chestd=((52,48,50),.5))
+def bugs_(X,Y):
+ "Horned beetle between scrolls, in a square of -1..1."
+ x,y=np.abs(X),Y;return np.maximum.reduce([ell(x,y,0,.42,.26,.24),ell(x,y,.0,.02,.13,.30),ell(x,y,.22,-.20,.10,.34,.35)*(1-ell(x,y,.22,-.20,.045,.24,.35)),ell(x,y,0,-.62,.26,.13),curl_(x,y,.34,.70,.20,1,.2),seg(x,y,(.16,.50),(.42,.56),.06),seg(x,y,(.52,.70),(.50,.95),.045),curl_(x,y,.42,.10,.20,-1,.2),seg(x,y,(.12,.14),(.30,.24),.05),curl_(x,y,.38,-.62,.24,1,.2),seg(x,y,(.58,.02),(.62,-.40),.045),seg(x,y,(0,-.7),(0,-.97),.05),curl_(x,y,.72,.42,.14,-1,.2),curl_(x,y,.74,-.30,.13,1,.2)])*(1-.8*step(.02-np.abs(X),-.01,.01)*(Y<.3))*(1-.8*ell(x,y,.10,.44,.055,.05))
+def carve(p,w,F=(),base='burr',h=2.4,ground=.5,lift=1.10,**k):
+ "Any finish with cut ornament in fields on flat faces. F: dicts with kind (zig, scroll, boss, frame, star, arch, bug, groove), ax = the way the face looks (x, y, z; +y or -y for one side), box = (s0,s1,t0,t1): s,t = x,z / y,z / x,y; rim, pitch, deep as wanted."
+ c,r,m,ht,sl={'burr':burr,'grainy':grainy,'iron':iron,'wood':wood}[base](p,w,**k);H=np.zeros(p.shape,'f');G=np.zeros(p.shape,'f');N=p.N
+ for f in F:
+  a=f['ax'];i='xyz'.index(a[-1]);u,v=[(p.y,p.z),(p.x,p.z),(p.x,p.y)][i];s0,s1,t0,t1=f['box'];g=np.abs(N[...,i])>.8
+  if len(a)>1:g=g&(N[...,i]*(1 if a[0]=='+' else -1)>0)
+  if 'at' in f:q=[p.x,p.y,p.z][i];g=g&(q>f['at'][0])&(q<f['at'][1])
+  e=np.minimum(np.minimum(u-s0,s1-u),np.minimum(v-t0,t1-v));g=g&(e>-3)
+  if not g.any():continue
+  g=g.astype('f');W_,T_=s1-s0,t1-t0;U,V=(u-(s0+s1)/2),(v-(t0+t1)/2);K=f['kind'];rim=f.get('rim',.10*min(W_,T_));q=step(e,0,1.2);fr=0*u;z=0*u
+  if K=='zig':
+   if T_>W_:U,V,W_,T_=V,U,T_,W_
+   n_=max(1,round(W_/f.get('pitch',1.5*T_)));tri=np.abs((U/W_*n_)%1-.5)*2;y=V/T_+.5;fr=np.maximum(np.exp(-((y-.05)/.045)**2),np.exp(-((y-.95)/.045)**2));z=np.clip(1-np.exp(-((y-.16-.66*tri)/.09)**2)*1.1,0,1);z=np.where(y>.18+.64*tri,z,.55*z);z=np.maximum(z*step(y,.10,.14)*step(1-y,.10,.14),fr);G=np.maximum(G,q*g);H=np.where(q*g>.3,z,H);continue
+  if K=='groove':d=np.exp(-((e-rim)/f.get('w',3.))**2)*g*(e>0);G=np.maximum(G,d);H=np.where(d>.2,0*d,H);continue
+  fr=np.exp(-((e-rim*.45)/(rim*.3))**2)
+  if K=='scroll':P_=(T_-2*rim)/f.get('rows',1);z=filig(np.abs(U)+.30*P_,V+T_/2-rim,P_,1.)
+  elif K=='boss':
+   R0=.36*min(T_,W_);R_=np.hypot(U,V);A=np.arctan2(V,U);x,y=np.abs(U)/R0,V/R0;face=np.maximum.reduce([ell(x,y,.30,.22,.15,.10),ell(x,y,0,-.12,.13,.20),.8*seg(x,y,(.12,-.46),(.42,-.36),.06),.8*seg(x,y,(.16,.46),(.55,.40),.07),.7*curl_(x,y,.55,-.05,.20)])
+   z=np.maximum(np.exp(-((R_-R0)/(.09*R0))**2),(R_<.92*R0)*(.35+.65*face));P_=(T_-2*rim)*.62;S=np.maximum(filig(np.abs(U)-R0*1.05,V+.31*(T_-2*rim),P_,1.),0)*step(np.abs(U)-1.12*R0,0,4)*step(1.02*(W_/2-rim)-np.abs(U),0,6);z=np.maximum(z,S)
+  elif K=='star':
+   P_=f.get('pitch',T_);n_=max(1,round(W_/P_));x=((U/W_+.5)*n_)%1-.5;x=x*W_/n_/(T_/2);y=V/(T_/2);A=np.arctan2(y,x);R_=np.hypot(x,y);k=np.abs(((A/(2*np.pi)*8)%1)-.5)*2;z=step(.86-.52*(1-k)-R_*(1+0*k),-.03,.05)*(.45+.55*k);z=np.maximum(z,step(.13-R_,-.03,.03));z=np.maximum(z,.7*np.exp(-((np.abs(x)-W_/n_/T_+.05)/.05)**2))
+  elif K=='arch':
+   n_=f.get('n',4);wd=W_/n_;x=np.abs(((U/W_+.5)*n_)%1-.5)*wd;y=v-t0;Rr=.40*wd;zc=T_-rim-Rr*1.08;d=np.where(y<zc,Rr-x,Rr-np.hypot(x,y-zc));z=np.maximum(np.exp(-((d+.06*wd)/(.05*wd))**2),np.exp(-((d-.03*wd)/(.018*wd))**2));z=np.maximum(z,step(x-.44*wd,0,3)*step(zc-y,0,4)*(.75+.25*np.cos(x*0+y*.9)));X,Y=(((U/W_+.5)*n_)%1-.5)*wd,y-.52*zc;R_=np.hypot(X,Y)/(.30*wd);A=np.arctan2(Y,X);k=np.abs(((A/(2*np.pi)*8)%1)-.5)*2;z=np.maximum(z,step(1-.55*(1-k)-R_,-.03,.05)*(.45+.55*k));z=np.where(d<0,np.maximum(z,.35),z)
+  elif K=='bug':z=bugs_(U/(W_/2-rim),V/(T_/2-rim))
+  if K=='frame':fr=np.exp(-((e-rim)/(rim*.22))**2);G=np.maximum(G,step(e,rim*.55,rim*.75)*step(rim*1.75-e,0,rim*.25)*g*.8);H=np.where((e>rim*.55)&(g>0),fr,H);continue
+  z=np.maximum(np.clip(z,0,1)*step(e,rim*.8,rim*1.2),fr) if f.get('edge',1) else np.clip(z,0,1);H=np.where(q*g>.3,z,H);G=np.maximum(G,q*g)
+ c=c*(1-(1-ground)*G*(1-H)**1.3)[...,None]*(1+(lift-1)*G*H)[...,None];return np.clip(c,0,255),r+.05*G*(1-H),m,ht-.10*G*(1-H),sl+rel(p,h*G*(H-1.))
+def stamped(p,w,box=(-1,1,-1,1),red=(118,46,22),k_=.75,base='grainy',**k):
+ "Crate boards with a red painted sign, a rune in a frame, on all sides; moss and light patches."
+ c,r,m,h,sl={'burr':burr,'grainy':grainy,'wood':wood}[base](p,w,**k);q=soil(p);a=np.abs(p.N).argmax(2);u=np.where(a==0,p.y,p.x);v=np.where(a==2,p.y,p.z);T=look_up(table(84,512,512,30.,9.),v*.10+p.sseed%91,u*.10);c=c*(1+.16*T)[...,None];c=mix(c,.35*sat(T*.8),(120,118,78));s0,s1,t0,t1=box;x=(u-(s0+s1)/2)/((s1-s0)/2);y=(v-(t0+t1)/2)/((t1-t0)/2)
+ M=np.maximum.reduce([seg(x,y,(-.62,-.82),(-.62,.82),.09),seg(x,y,(.62,-.82),(.62,.82),.09),seg(x,y,(0,-.95),(0,.95),.13),seg(x,y,(-.62,.55),(.62,.20),.09),seg(x,y,(-.62,-.50),(.62,-.15),.09),curl_(x,y,-.30,.02,.24),seg(x,y,(.1,.75),(.62,.82),.07)]);wear=sat(.75+.35*T+.3*q.cloud);return mix(c,k_*M*wear,red),r,m,h,sl
+def adobe(p,w,tone=(104,96,70),**k):
+ "Rubbed clay plaster: pale worn patches, darker pits, a few grooves are in the shape."
+ q=soil(p);g=p.sseed%83;A=look_up(table(86,512,512,7.,7.),p.x*.05+g,p.y*.05);B=look_up(table(87,512,512,2.4,2.4),p.x*.11,p.y*.11+g+p.z*.1);C=look_up(table(88,512,512,1.,1.),p.x*.24+p.z*.2,p.y*.24);c=lin(tone)*(1+.06*A+.05*B+.10*C)[...,None];pit=step(-.4*B-C,1.9,2.6);c=c*(1-.22*pit)[...,None];rub=sat(p.crest*(.6+.4*q.cloud));c=mix(c,.4*rub,lin(tone)*1.35);return dirt(p,q,c,.88+0*A,0*A,.5+.03*C-.06*pit,rel(p,.3*B+.3*C-.8*pit),grime=(44,38,26))
+WOOD.update(doorb=((26,21,17),(92,77,63)),gildw=((24,25,9),(92,88,34)),crat10=((66,51,37),(136,112,88)),plain2=((98,74,48),(170,136,96)),crat2=((36,38,23),(116,114,80)));IRON.update(rdark=((40,30,19),.62),crband=((35,35,22),.54),chestp=((150,148,152),.40))
+def cut2(p,w,G=(),F=(),gold=(150,140,36),h=2.6,**k):
+ "carve() with more fields, G: egg (egg and dart moulding, gold eggs), corner (a curled leaf in both lower corners). Boxes as in carve; faces may slope a little."
+ c,r,m,ht,sl=carve(p,w,F,h=h,**k);N=p.N;H=np.zeros(p.shape,'f');A_=H.copy()
+ for f in G:
+  a=f['ax'];i='xyz'.index(a[-1]);u,v=[(p.y,p.z),(p.x,p.z),(p.x,p.y)][i];s0,s1,t0,t1=f['box'];g=(np.abs(N[...,i])>.72)&(u>s0)&(u<s1)&(v>t0)&(v<t1)
+  if len(a)>1:g=g&(N[...,i]*(1 if a[0]=='+' else -1)>0)
+  if not g.any():continue
+  U,V_=u-(s0+s1)/2,v-(t0+t1)/2;W_,T_=s1-s0,t1-t0
+  if f['kind']=='egg':
+   if T_>W_:U,V_,W_,T_=V_,U,T_,W_
+   n_=max(1,round(W_/(1.15*T_)));P_=W_/n_;x=((U/P_+.5*(n_%2)+.5)%1-.5)*P_/T_;y=V_/T_;q=np.hypot(x/.17,y/.27);egg=np.sqrt(np.clip(1-q*q,0,1));ring_=np.exp(-((q-1.45)/.16)**2)*step(.36-np.abs(y),0,.03);dart=np.exp(-((np.abs(x)-.5*P_/T_)/.05)**2)*step(.34-np.abs(y),0,.04);ln=np.exp(-((np.abs(y)-.42)/.025)**2);z=np.maximum.reduce([egg,.75*ring_,.7*dart,.8*ln]);gd=np.maximum(.85*step(egg,.05,.35),.35*np.maximum(ring_,ln))
+   c=np.where(g[...,None],mix(c*(.45+.55*z)[...,None],gd,lin(gold)*(.75+.35*egg)[...,None]),c);H=np.where(g,z,H);A_=np.maximum(A_,g)
+  elif f['kind']=='bug':z=bugs_(U/(W_/2),V_/(T_/2));c=c*(1-.72*g*z)[...,None];H=np.where(g,-.8*z,H);A_=np.maximum(A_,g*1.)
+  elif f['kind']=='corner':
+   x=(W_/2-np.abs(U))/T_;y=V_/T_+.5;z=np.maximum.reduce([curl_(x,y,.24,.66,.17),seg(x,y,(.10,.12),(.14,.62),.07),.9*ell(x,y,.30,.26,.20,.075),.8*ell(x,y,.17,.36,.075,.22),.8*curl_(x,y,.52,.24,.11),.7*seg(x,y,(.06,.09),(.62,.09),.035)]);z=np.clip(z,0,1);on=g*step(z,.05,.3);c=c*(1-.38*g*np.exp(-((z-.12)/.10)**2)+.16*on*z)[...,None];H=np.where(g,.8*z,H);A_=np.maximum(A_,g*step(z,.01,.1))
+ return np.clip(c,0,255),r,m,ht+.06*H*A_,sl+rel(p,h*H*A_)
+WOOD.update(twig=((42,31,23),(112,88,68)),weth=((22,22,17),(92,90,74)))
+def weave2(p,w,tone=(112,96,66),rmax=395,stakes=72,pitch=13.,pt=44.):
+ "Shallow basket: the bottom inside rmax is plaited in a square twill, the wall is woven round upright stakes."
+ r0=np.hypot(p.x,p.y);A=wicker(p,w,tone=tone,stakes=stakes,pitch=pitch,rnd=1);a=np.pi/4;u,v=(p.x*np.cos(a)+p.y*np.sin(a))/pt,(-p.x*np.sin(a)+p.y*np.cos(a))/pt;q=soil(p)
+ i,j=np.floor(u),np.floor(v);over=((i+j)%4)<2;s=np.where(over,v-j,u-i)-.5;l=np.where(over,(u+(j%4))%2,(v+(i%4))%2)/2-.5;T=np.random.default_rng(9).uniform(-1,1,211)[(np.where(over,j,i+57)*31).astype(int)%211];fib=look_up(table(85,256,256,30.,1.),np.where(over,u,v)*20+T*90,np.where(over,v,u)*22);pr=np.sqrt(np.clip(1-(2*s)**2,0,1));H=3.2*pr*(.55+.45*np.cos(l*np.pi*1.6))
+ c=lin(tone)*(1+.16*T+.13*fib+.08*q.cloud)[...,None]*(.30+.78*np.clip(H/3.2,0,1)**.7)[...,None];B=dirt(p,q,c,.76+.03*fib,0*u,.5+.01*fib,rel(p,H),grime=(38,30,20));k=step(rmax-r0,-3,3);return tuple(x*(1-(k[...,None] if x.ndim==3 else k))+y*(k[...,None] if x.ndim==3 else k) for x,y in zip(A,B))
+def straw(p,w,tone=(72,56,43),wide=9.,dark=.22,seed=0):
+ "Rough mat of straw and twigs laid every way round a body, one over another, dark holes between."
+ q=soil(p);a=np.arctan2(p.y,p.x);R_=float(np.median(np.hypot(p.x,p.y)));top=np.abs(p.N[...,2])>.75;u=np.where(top,p.x,a*R_);v=np.where(top,p.y,p.z);H=np.zeros(p.shape,'f');T=H.copy();g=np.random.default_rng(seed+3);side=np.where(p.N[...,0]*p.x+p.N[...,1]*p.y>0,0,71.)
+ for i,an in enumerate((.1,-.75,.55,1.35,-.25,.95,-1.2,.0,.6)):
+  c_,s_=np.cos(an),np.sin(an);x,y=u*c_+v*s_+side,-u*s_+v*c_;y=y+6*np.sin(x/90+i*2);j=np.floor(y/wide);f=y/wide-j-.5;r=np.random.default_rng(i*9+seed).uniform(0,1,(211,3))[j.astype(int)%211];L=170.;k=np.floor(x/L+r[...,0]*7);e=x/L+r[...,0]*7-k;on_=np.sin(k*12.9898+j*78.233+i*37.7)*43758.5;on_=on_-np.floor(on_);pr=np.sqrt(np.clip(1-(f/.42)**2,0,1))*step(e,.02,.10)*step(1-e,.02,.10)*(on_<.36);z=pr*(.55+.05*i);m_=z>H;H=np.where(m_,z,H);T=np.where(m_,np.modf(on_*17)[0]-.5,T)
+ fib=n(cv.GaussianBlur(p.rng.standard_normal(p.shape,dtype='f'),(0,0),.8));c=lin(tone)*(1+.55*T+.07*fib+.10*q.cloud)[...,None]*(1+.10*T[...,None]*lin((1,0,-1)))*(dark+1.05*sat(H))[...,None];return dirt(p,q,c,.82+.03*fib,0*H,.5+.02*H,rel(p,5.*H),grime=(34,26,18))
+# -- the last cupboards (storage)
+WOOD.update(cherd=((13,8,8),(50,31,26)),door3=((30,20,11),(92,66,40)),door4=((44,26,15),(116,80,50)))
+WOOD.update(door3=((28,21,11),(84,64,38)),door4=((44,30,15),(112,84,50)))
+def calm(p,w,flat=.5,edge=0.,**k):
+ "grainy with its light and dark drawn together (flat 0..1), for quiet old boards; edge darkens the sawn edges, so that joints between boards read as clear black lines."
+ c,r,m,h,sl=grainy(p,w,**k);lo,hi=(np.array(x,'f') for x in WOOD[k.get('tone','brown')]);mid=lo+(hi-lo)*.42;l=c.mean(-1);c=mix(c,flat*step(l,.45*float(lo.mean()),.95*float(lo.mean())),mid)
+ if edge:e=sat(p.crest*1.5+.7*p.crease)*edge;c=c*(1-e)[...,None]
+ return c,r,m,h,sl*(1-.5*flat)
+def wash(p,w,wear=(92,68,45),amt=.85,box=None,cr=(),**k):
+ "Old whitewash: calm wood, worn to brown at the edges and in patches, with long dark cracks. box = half sizes in x, y of the board: brown reaches in from its edges; cr = cracks as (y, how far they swim)."
+ c,r,m,h,sl=calm(p,w,**k);q=soil(p);g=np.random.default_rng(p.sseed+9);a,b=g.uniform(0,500,2);n1=look_up(table(82,256,256,16.,9.),p.gu*.12+a,p.gv*.3+b);n2=look_up(table(84,512,512,46.,2.6),p.gu*.3+b,p.gv*.5+a)
+ rub=np.maximum(step(p.crest*(1+.35*n1),.10,.45),.5*step(n1+.5*q.cloud,.9,1.9));line=0*r;wh=0*r
+ if box:e=np.minimum(box[0]-np.abs(p.x),box[1]-np.abs(p.y));rub=np.maximum(rub,step(58+44*n1+26*n2-e,-30,45));wh=step(n2+.4*n1,.4,1.5)*(1-rub)
+ c=mix(c,amt*rub,np.array(wear,'f')*(1+.16*n1+.10*n2)[...,None]);c=mix(c,.45*wh,(206,202,190))
+ for i,(y0,am) in enumerate(cr):
+  y=y0+am*look_up(table(84,512,512,46.,2.6),p.x*.10+77*i+a,0*p.x+9.3)+4*look_up(table(83,512,512,40.,.8),p.x*.6+31*i,0*p.x+3.);w_=4.5*sat(.5+.9*look_up(table(84,512,512,46.,2.6),p.x*.16+190*i+b,0*p.x+50.));line=np.maximum(line,step(w_+1.5-np.abs(p.y-y),-1.,2.)*step(w_,.4,1.2)*(np.abs(p.N[...,2])>.5))
+ for i in range(5):kx,ky=g.uniform(-.9,.9)*(box or (400,200))[0],g.uniform(-.8,.8)*(box or (400,200))[1];d=np.hypot((p.x-kx)*.55,p.y-ky)/(10+7*g.uniform());line=np.maximum(line,.75*step(1.2-d,0,.6)*(np.abs(p.N[...,2])>.5)*bool(box))
+ return c*(1-.85*line)[...,None],r,m,h-.08*line,sl+rel(p,-2.2*line)
+WOOD.update(shel3=((30,25,15),(84,72,48)))
+WOOD.update(jet=((7,7,6),(24,22,19)),oldw3=((60,52,36),(142,126,92)),shel4=((48,40,24),(120,104,72)))
+WOOD.update(cherr2=((32,19,10),(108,73,44)))
+IRON.update(strip0=((58,60,62),.52))
+WOOD.update(cherd2=((24,15,13),(88,55,44)))
+# -- books, scrolls, notes: flat art drawn on a canvas of its own and laid on by place ------------------
+def spiral_(cx,cy,r,a0=0.,turn=1,n=1.6,m=22):
+ "Points of a curl that runs out from its middle; mm."
+ t=np.linspace(0,1,m);a=a0+turn*t*n*2*np.pi;q=r*(.12+.88*t);return np.stack([cx+q*np.cos(a),cy+q*np.sin(a)],1)
+def word_(g,x,y,h,style,m):
+ "One word of made-up letters: strokes [(points, width)] and where it ends. No alphabet: minims, bowls, hooks and tails in random order."
+ o=[];wd={'text':.17,'hand':.12,'rune':.19}[style]*h
+ if style=='hand':
+  P=[(x,y+.1*h)]
+  for i in range(m):
+   k=g.integers(0,7);w=h*g.uniform(.45,.75)
+   if k<3:P+=[(x+.3*w,y+h*g.uniform(.8,1.)),(x+.55*w,y+.05*h)]
+   elif k==3:P+=[(x+.5*w,y+1.75*h),(x+.25*w,y+1.7*h),(x+.4*w,y)]
+   elif k==4:P+=[(x+.5*w,y+.8*h),(x+.3*w,y-.7*h),(x+.1*w,y-.4*h),(x+.8*w,y+.1*h)]
+   elif k==5:P+=[(x+.8*w,y+.8*h),(x+.35*w,y+.9*h),(x+.2*w,y+.25*h),(x+.8*w,y+.02*h)]
+   else:P+=[(x+w,y+.12*h),(x+1.5*w,y+.05*h)];x+=.5*w
+   x+=w
+   if g.random()<.16:o.append(([(x-.6*w,y+1.4*h),(x-.45*w,y+1.45*h)],wd*1.2))
+  P.append((x+.2*h,y+.3*h));o.append((P,wd,1));return o,x+.2*h
+ if style=='rune':
+  x0=x
+  for i in range(m):
+   k=g.integers(0,6);w=h*g.uniform(.5,.85);d=y-(.45*h if g.random()<.25 else 0)
+   if k!=2:o.append(([(x,y+h),(x+.06*h,y+.4*h),(x,d)],wd))
+   if k in(0,3,5):o.append(([(x+w*.75,y+h),(x+w*.68,y+.5*h),(x+w*.8,y)],wd))
+   if k==1:o.append(([(x,y+.5*h),(x+.5*w,y+.62*h),(x+.75*w,y+.1*h)],wd*.8))
+   if k==2:o.append(([(x,y+h),(x+.7*w,y+.7*h),(x+.5*w,y+.2*h),(x+.05*w,y+.02*h)],wd))
+   if k==4:o.append(([(x,y+.05*h),(x+.7*w,y+.05*h),(x+.75*w,y+.35*h)],wd*.8))
+   if k==5:o.append(([(x+.1*w,y+.45*h),(x+.7*w,y+.45*h)],wd*.6))
+   x+=w+.16*h
+  o.append(([(x0-.1*h,y+h),(x-.1*h,y+h*.97)],wd*.9));return o,x
+ for i in range(m):
+  k=g.integers(0,9);w=h*.42
+  def minim(a,lo=0.,hi=1.):o.append(([(a-.10*h,y+(hi-.14)*h),(a,y+hi*h),(a,y+(lo+.12)*h),(a+.13*h,y+lo*h)],wd))
+  if k<2:minim(x);minim(x+w);o.append(([(x,y+.85*h),(x+w,y+h)],wd*.45));x+=2*w
+  elif k==2:[minim(x+j*w) for j in range(3)];o.append(([(x,y+.8*h),(x+w,y+h)],wd*.45));x+=3*w
+  elif k==3:minim(x,0,1.75);x+=w*1.05
+  elif k==4:minim(x,-.65,1.);o.append(([(x,y+.9*h),(x+w,y+.95*h),(x+w,y+.2*h),(x,y+.06*h)],wd*.75));x+=2*w
+  elif k==5:o.append(([(x+w,y+.95*h),(x,y+.8*h),(x,y+.18*h),(x+w,y+.04*h)],wd*.9));o.append(([(x,y+.5*h),(x+.9*w,y+.6*h)],wd*.5));x+=1.8*w
+  elif k==6:o.append(([(x+w,y+.9*h),(x,y+.75*h),(x,y+.15*h),(x+.9*w,y+.05*h)],wd*.8));minim(x+w,0,1.55);x+=2*w
+  elif k==7:o.append(([(x+.8*w,y+.95*h),(x+.05*w,y+.7*h),(x+.9*w,y+.35*h),(x,y+.04*h)],wd*.95));x+=1.6*w
+  else:minim(x);x+=w
+ return o,x
+def drawn_(L,W,H,s,seed=1):
+ """Canvas W x H mm at s pixels a mm from a list of (kind, numbers..., {col, k, g metal, h relief mm, mir '' x y 4, soft mm, worn}). Places run 0..1 across and up, widths are mm.
+ rect x0 y0 x1 y1 | box ... wd | poly P | line P wd [1 smooth] | ell cx cy rx ry [wd] | lobe cx cy rx ry n amp [wd] | text x0 y0 x1 y1 lines style [fill] | word x y size style letters | vine x0 y0 x1 y1 pitch | vbox x0 y0 x1 y1 strip pitch
+ beads x0 y0 x1 y1 pitch r | net x0 y0 x1 y1 pitch wd | specks x0 y0 x1 y1 n size | shape cx cy size [('p',P) ('l',P,wd) ('o',x,y,r)] in parts of size."""
+ k=2 if max(W,H)*s*2<5200 else 1;Z=s*k;hh,ww=max(4,int(np.ceil(H*Z/k))*k),max(4,int(np.ceil(W*Z/k))*k);C=np.zeros((hh//k,ww//k,3),'f');A=np.zeros((hh//k,ww//k),'f');G=A.copy();R_=A.copy()
+ px=lambda P:np.rint(np.stack([np.asarray(P,'f')[:,0]*ww,(1-np.asarray(P,'f')[:,1])*hh],1)*16).astype(np.int32)
+ def soft(P,m=5):
+  P=np.asarray(P,'f');o=[]
+  for i in range(len(P)-1):
+   a,b,c,d=P[max(i-1,0)],P[i],P[i+1],P[min(i+2,len(P)-1)];t=np.linspace(0,1,m+1)[:-1,None];o.append(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3))
+  return np.concatenate(o+[P[-1:]])
+ noise=None
+ for i,op in enumerate(L):
+  o=op[-1] if isinstance(op[-1],dict) else {};a=op[1:-1] if o else op[1:];q=op[0];M=np.zeros((hh,ww),'u1');g=np.random.default_rng(seed*1000+i);T=lambda wd:max(1,int(round(wd*Z)))
+  fill=lambda P,v=255:cv.fillPoly(M,[px(P)],v,cv.LINE_AA,4)
+  line=lambda P,wd,v=255:cv.polylines(M,[px(P)],False,v,T(wd),cv.LINE_AA,4)
+  mm=lambda P:np.asarray(P,'f')/[W,H]
+  dot=lambda x,y,rx,ry=None:cv.ellipse(M,(int(x*ww*16),int((1-y)*hh*16)),(max(8,int(rx*Z*16)),max(8,int((ry or rx)*Z*16))),0,0,360,255,-1,cv.LINE_AA,4)
+  def strip(x0,y0,x1,y1,pitch):
+   up=(y1-y0)*H>(x1-x0)*W;n_=((y1-y0)*H,(x1-x0)*W)[::1] if up else ((x1-x0)*W,(y1-y0)*H);l,b=n_;m=max(1,round(l/pitch));pt=l/m;at=lambda P:mm(np.stack([x0*W+b/2+P[:,1],y0*H+P[:,0]],1) if up else np.stack([x0*W+P[:,0],y0*H+b/2+P[:,1]],1));t=np.linspace(0,l,m*14+1);wd=b*.10;line(at(np.stack([t,.20*b*np.sin(t/pt*2*np.pi)],1)),wd)
+   for j in range(2*m):
+    u=(j+.5)*pt/2;e=1 if j%2 else -1;S_=spiral_(u+pt*.06,e*b*.13,min(b*.27,pt*.24),a0=-e*np.pi/2,turn=e,n=1.15);line(at(S_),wd*.85)
+    for z_ in(.10,.36):v=np.array([(u+pt*z_,-e*b*.12),(u+pt*(z_+.04),-e*b*.34),(u+pt*(z_+.13),-e*b*.40),(u+pt*(z_+.10),-e*b*.2)]);fill(at(v))
+  if q=='rect':x0,y0,x1,y1=a;fill([(x0,y0),(x1,y0),(x1,y1),(x0,y1)])
+  elif q=='box':
+   x0,y0,x1,y1,wd=a;u,v=wd/W,wd/H
+   for b in((x0,y0,x1,y0+v),(x0,y1-v,x1,y1),(x0,y0,x0+u,y1),(x1-u,y0,x1,y1)):fill([(b[0],b[1]),(b[2],b[1]),(b[2],b[3]),(b[0],b[3])])
+  elif q=='poly':fill(soft(list(a[0])+[a[0][0]]) if len(a)>1 else a[0])
+  elif q=='line':line(soft(a[0]) if len(a)>2 else a[0],a[1])
+  elif q in('ell','lobe'):
+   cx,cy,rx,ry=a[:4];t=np.linspace(0,2*np.pi,97);f=1.;r=a[4:]
+   if q=='lobe':f=1+r[1]*(np.abs(np.cos(r[0]*t/2))-.5);r=r[2:]
+   P=np.stack([cx+rx*f*np.cos(t),cy+ry*f*np.sin(t)],1);line(P,r[0]) if r else fill(P)
+  elif q=='vine':strip(*a)
+  elif q=='vbox':
+   x0,y0,x1,y1,b,pt=a;u,v=b/W,b/H;strip(x0+u,y1-v,x1-u,y1,pt);strip(x0+u,y0,x1-u,y0+v,pt);strip(x0,y0+v,x0+u,y1-v,pt);strip(x1-u,y0+v,x1,y1-v,pt)
+   for x,y in((x0,y0),(x1-u,y0),(x0,y1-v),(x1-u,y1-v)):
+    cx,cy=(x+u/2),(y+v/2);dot(cx,cy,b*.13)
+    for t in range(4):dot(cx+.27*u*np.cos(t*np.pi/2+.785),cy+.27*v*np.sin(t*np.pi/2+.785),b*.12)
+  elif q=='beads':
+   x0,y0,x1,y1,pt,r=a;l=np.hypot((x1-x0)*W,(y1-y0)*H);m=max(1,round(l/pt))
+   for j in range(m):t=(j+.5)/m;dot(x0+(x1-x0)*t,y0+(y1-y0)*t,r)
+  elif q=='net':
+   x0,y0,x1,y1,pt,wd=a;w_,h_=(x1-x0)*W,(y1-y0)*H;K=np.zeros_like(M);M,K=K,M
+   for j in range(-int(h_/pt)-1,int(w_/pt)+2):line(mm([(x0*W+j*pt,y0*H),(x0*W+j*pt+h_,y1*H)]),wd);line(mm([(x0*W+j*pt,y1*H),(x0*W+j*pt+h_,y0*H)]),wd)
+   K=M;M=np.zeros_like(K);fill([(x0,y0),(x1,y0),(x1,y1),(x0,y1)]);M=np.minimum(M,K)
+  elif q=='specks':
+   x0,y0,x1,y1,m,r=a
+   for j in range(int(m)):x,y=g.uniform(x0,x1),g.uniform(y0,y1);f=g.uniform(.4,1.3)*r;cv.ellipse(M,(int(x*ww*16),int((1-y)*hh*16)),(max(8,int(f*Z*16)),max(8,int(f*g.uniform(.3,1)*Z*16))),g.uniform(0,180),0,360,int(g.uniform(120,255)),-1,cv.LINE_AA,4)
+  elif q in('text','word'):
+   if q=='word':x,y,h_,st,m=a;J=[(x*W,9e9,y*H,h_,st,m)]
+   else:
+    x0,y0,x1,y1,m,st=a[:6];f=a[6] if len(a)>6 else .94;pt=(y1-y0)*H/m;h_=pt*dict(text=.46,hand=.34,rune=.62)[st];J=[(x0*W,(x0+(x1-x0)*(1 if g.random()<f else g.uniform(.45,.9)))*W,y1*H-(j+.80)*pt,h_,st,0) for j in range(int(m))]
+   for x,e,y,h_,st,m in J:
+    while 1:
+     S_,x2=word_(g,x,y,h_,st,m or int(g.integers(2,8)))
+     if x2>e+.5*h_:
+      if m or x>e-1.6*h_:break
+      S_,x2=word_(g,x,y,h_,st,2)
+      if x2>e+h_:break
+     v=int(g.uniform(190,255))
+     for P in S_:line(soft(mm(P[0]),4) if len(P)>2 else mm(P[0]),P[1],v)
+     if m:break
+     x=x2+h_*(.55 if st!='hand' else .4)
+  elif q=='shape':
+   cx,cy,z_,J=a[:4];t=np.radians(a[4]) if len(a)>4 else 0.;ro=np.array([[np.cos(t),np.sin(t)],[-np.sin(t),np.cos(t)]]);at=lambda P:mm(np.asarray(P,'f')@ro*z_)+[cx,cy]
+   for e in J:
+    if e[0]=='p':fill(at(soft(list(e[1])+[e[1][0]])) if len(e)>2 else at(e[1]))
+    elif e[0]=='l':line(at(soft(e[1])),e[2]*z_)
+    elif e[0]=='x':fill(at(soft(list(e[1])+[e[1][0]])),0)
+    else:c_=at([(e[1],e[2])])[0];dot(c_[0],c_[1],e[3]*z_)
+  v=o.get('mir','')
+  if v in('x','4'):M=np.maximum(M,M[:,::-1])
+  if v in('y','4'):M=np.maximum(M,M[::-1])
+  K=cv.resize(M,(ww//k,hh//k),interpolation=cv.INTER_AREA).astype('f')/255
+  if 'soft' in o:K=cv.GaussianBlur(K,(0,0),max(.3,o['soft']*s))
+  if o.get('worn'):
+   if noise is None:noise=[(lambda b:(b-b.mean())/b.std())(cv.GaussianBlur(np.random.default_rng(seed+77).standard_normal(A.shape).astype('f'),(0,0),max(.6,z_*s))) for z_ in(2.2,14.)]
+   K=K*np.clip(1.15-o['worn']*(.55+.42*noise[0]+.42*noise[1]),0,1)
+  K=K*o.get('k',1.)
+  if 'col' in o:C=C*(1-K)[...,None]+K[...,None]*lin(o['col']);A=A+(1-A)*K;G=G*(1-K)+K*o.get('g',0.)
+  if 'h' in o:R_=R_+o['h']*cv.GaussianBlur(K,(0,0),max(.4,.8*s))
+ return np.dstack([C,A,G,R_])
+_CANVAS={}
+def laid_(p,L,a,b,W,H,seed=1):
+ "The canvas of L read at places a, b (0..1): colour already times its cover, cover, metal, relief in mm."
+ if not len(L):z=np.zeros(p.shape+(6,),'f');return z[...,:3],z[...,3],z[...,4],z[...,5]
+ s=round(float(np.clip(p.s*1.25,.35,5200/max(W,H))),2);k=(id(L),s,round(W),round(H))
+ if k not in _CANVAS:_CANVAS[k]=drawn_(L,W,H,s,seed)
+ T=_CANVAS[k];h,w=T.shape[:2];u,v=(np.clip(a,0,1)*w-.5).astype('f'),((1-np.clip(b,0,1))*h-.5).astype('f');o=[cv.remap(T[...,i],u,v,cv.INTER_LINEAR,borderMode=cv.BORDER_REPLICATE) for i in range(6)];return np.dstack(o[:3]),o[3],o[4],o[5]
+def turned_(p,turn,c):
+ "Across and up on a thing lying flat; turn=1: its right side looks along +y."
+ return (p.y-c[1],-(p.x-c[0])) if turn else (p.x-c[0],p.y-c[1])
+def bind(p,w,tone=(110,60,36),art=(),spine=(),turn=0,c=(0,0),half=(200,300),j=40.,z=None,x0=0.,wear=.7,rough=.52,edge=None,mott=None,seed=1,sk=1.):
+ """Book cover in leather with its art. Closed book: z = half its thickness, x0 = its back, boards from j to half[0]. z=None: the book lies open, boards from j to half[0] on both sides of the back.
+ art covers one board (0 = at the back, 1 = fore edge), spine the back (0..1 round it). mott = (colour, amount, size mm): blotched leather. edge = colour of rubbed edges."""
+ co,r,m,h,sl=leather(p,w,tone,rough=rough,k=4.,deg=8,wear=wear);q=soil(p);U,V=turned_(p,turn,c);v=(V+half[1])/(2*half[1]);W=half[0]-j;flat=step(np.abs(p.N[...,2]),.75,.93);f=1.
+ if mott:
+  for i,(col,am,mm) in enumerate(mott if isinstance(mott[0][0],(tuple,list)) else (mott,)):n1=look_up(table(301+i,256,256,9.,9.),U*9/mm+17*i,V*9/mm+31*np.sign(p.N[...,2]));n2=look_up(table(311+i,256,256,2.2,2.2),U*9/mm,V*9/mm);co=mix(co,am*step(.75*n1+.5*n2,-.1,1.1),lin(col))
+ if z is None:a=(np.abs(U)-j)/W;s=U/(2*j)+.5;Ws=2*j;on=step(a*W,-1.,1.)*flat;sp=1-step(np.abs(U),j-2,j)
+ else:a=(U-j)/W;l=j-x0+4;t=p.z+np.sign(p.z)*np.clip(U-x0,0,l)*sat(np.abs(p.z)/z*1.6-.6);Ws=2*(z+l);s=t/Ws+.5;on=step(a*W,-1.,1.)*flat;sp=(1-step(U,j-2,j))
+ rub=sat(p.crest*(.75+.5*q.cloud))*wear
+ for L,k,x,ww in((art,on,a,W),(spine,sp,s,Ws)):
+  if not len(L):continue
+  K,A,G,R_=laid_(p,L,x,v,ww,2*half[1],seed);e=k*sat(.96+.10*q.cloud-.35*sat(q.scr-.45)-.85*rub);co=co*(1-A*e)[...,None]+K*e[...,None]*(1+.07*q.cloud)[...,None];g=G*e;m=m*(1-A*e)+.75*g;r=r*(1-g)+(.36+.08*q.cloud)*g;sl=sl+rel(p,R_*k*sk);h=h+.05*np.clip(R_*k,-1.5,1.5)
+ if z is not None:g=np.exp(-((U-j+3)/3.2)**2)*flat;co=co*(1-.45*g)[...,None]
+ if edge:co=mix(co,.8*sat(1.3*rub+.0*q.cloud),lin(edge))
+ return co,r,m,h,sl
+def leaf(p,w,tone=(206,184,138),art=(),turn=0,c=(0,0),half=(200,300),seed=1,rim=(112,76,40),rimw=26.,rimk=.5,fox=.5,gut=.55,foxc=(138,98,54),ink=1.,fib=1.,bright=1.):
+ "Written vellum. art = (one,) for a single sheet or (left, right) for an open book; rim, fox: browned edge and stains; gut: shadow at the back."
+ q=soil(p);U,V=turned_(p,turn,c);H=2*half[1];v=(V+half[1])/H;k=np.sign(p.N[...,2])
+ A1=look_up(table(321,256,256,14.,.8),U*1.1+k*41,V*1.7);A2=look_up(table(322,256,256,.8,14.),U*1.6,V*1.1+k*23);B=look_up(table(323,256,256,11.,11.),U*.42+7*seed,V*.42+k*9);B2=look_up(table(324,256,256,3.,3.),U*.8,V*.8+5*seed)
+ co=lin(tone)*bright*(1+fib*(.030*A1+.030*A2)+.045*B+.02*B2)[...,None];co=mix(co,fox*sat(.35*step(B+.35*B2,.6,1.7)+.30*step(-B+.4*B2,1.1,2.)),lin(foxc))
+ e=np.minimum(half[0]-np.abs(U),half[1]-np.abs(V));co=mix(co,rimk*sat(np.exp(-np.maximum(e,0)/rimw)*(1+.28*B+.15*B2)),lin(rim));r=.80+.03*A1;m=0*r;h=.5+.02*A1;R_=.05*A1+.05*A2+.20*B2
+ if len(art)==2:
+  g=np.exp(-np.abs(U)/(.05*half[0]))*gut+.35*gut*np.exp(-np.abs(U)/(.18*half[0]));co=co*(1-np.minimum(g,.85))[...,None]
+ for i,L in enumerate(art):
+  if not len(L):continue
+  if len(art)==2:on=step((1 if i else -1)*U,0,1.);a=U/half[0] if i else 1+U/half[0];W=half[0]
+  else:on=1.;a=U/(2*half[0])+.5;W=2*half[0]
+  K,A,G,Z=laid_(p,L,a,v,W,H,seed+i);f=on*(p.N[...,2]>.05)*ink*sat(.95+.10*B2-.10*A1);co=co*(1-A*f)[...,None]+K*f[...,None];m=m+.7*G*f;r=r*(1-G*f)+.36*G*f;R_=R_+Z*f
+ co=co*(1-.30*sat(.85-p.ao))[...,None];return dirt(p,q,co,r,m,h,rel(p,R_),grime=(74,54,30))
+def sheets(p,w,tone=(168,146,104),turn=0,c=(0,0),prof=None,n_=26,half=None,dark=.5,cut=(1,1)):
+ "Cut edges of many leaves. prof = rows (u, z under, z over) of an open book: the lines then follow its bend; without it they lie level."
+ q=soil(p);U,V=turned_(p,turn,c)
+ if prof is None:t=p.z*1.0
+ else:P=np.array(prof,'f');lo=np.interp(U,P[:,0],P[:,1]);hi=np.interp(U,P[:,0],P[:,2]);t=sat((p.z-lo)/np.maximum(hi-lo,1))*n_
+ al=np.where(np.abs(p.N[...,0])>np.abs(p.N[...,1]),p.y,p.x);t=t+.35*look_up(table(331,64,256,14.,1.),al*.35,t*.3);i=np.floor(t).astype(int);f=t-i;g=np.random.default_rng(3).standard_normal(400);L=g[(i+200)%400];L2=look_up(table(332,256,256,12.,.7),al*.8,t*9.)
+ ln=np.exp(-(np.minimum(f,1-f)/.16)**2)*(.55+.45*(g[(i*7+90)%400]>.1));co=lin(tone)*(1+.10*L+.07*L2+.05*q.cloud)[...,None]*(1-dark*ln)[...,None];r=.88+.02*L;return dirt(p,q,co,r,0*r,.5-.06*ln,rel(p,-.5*ln),grime=(80,58,32))
