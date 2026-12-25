@@ -10,6 +10,7 @@ Made by {by} with {model}. Licence: CC BY-NC 4.0 (LICENSE.txt). Use and change t
 meshes/     glTF binary, metres, y up, the original's size and pivot, same path as the original .nif
 textures/   NAME.png colour, NAME_n.png normals (DirectX, green down), NAME_spec.png red = metal, green = roughness, blue = occlusion
 The .glb names only the colour texture; a game or program has to be told about the other two. Keep both folders side by side.
+Not tried in a running game yet: tell us what you find, https://github.com/scrib-tools/scrib-remake/issues
 No file of the original game is in here. Not connected to Bethesda or ZeniMax.
 '''
 def pack(b,M,J):
