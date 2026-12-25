@@ -1,5 +1,5 @@
 """photo_eevee.py [NAME...] [--to=pics]: the pictures of photo.py out of Blender's EEVEE on the graphics card, whole sets: NAME, _1.._3 and _old, _old1.._old3.
-Same cameras, lamps, floor and tone curve as photo.py (read from there). Without names: every made model without NAME_old. Goes to work/eevee/, --maps makes the NAME_maps that are missing (photo.py's own function), --to=pics copies finished sets.
+Same cameras, lamps, floor and tone curve as photo.py (read from there). Without names: every made model without NAME_old. Goes to work/eevee/, --maps makes the NAME_maps that are missing (photo.py's own function), --to=pics copies finished sets (pictures of a finished model stay, --over replaces them).
 One Blender for all models; it is stopped while the game runs and goes on after."""
 import sys,os,json,time
 from pathlib import Path
@@ -89,9 +89,9 @@ def main():
         n=0
         for k in A:
             if all((W/f'{k}{x}.webp').exists() for x in sides) and any((d/f'{k}_maps.webp').exists() for d in(W,R/'pics')):
-                n+=1
+                n+=1;done=(R/f'pics/{k}_old.webp').exists() and '--over' not in sys.argv # a finished picture stays, only the missing ones are added
                 if (W/f'{k}_maps.webp').exists() and not (R/f'pics/{k}_maps.webp').exists():shutil.copyfile(W/f'{k}_maps.webp',R/f'pics/{k}_maps.webp')
-                [shutil.copyfile(W/f'{k}{x}.webp',R/f'pics/{k}{x}.webp') for x in sides[1:4]+sides[5:]+['','_old']] # _old last: it says the set is there
+                [shutil.copyfile(W/f'{k}{x}.webp',R/f'pics/{k}{x}.webp') for x in sides[1:4]+sides[5:]+['','_old'] if not(done and (R/f'pics/{k}{x}.webp').exists())] # _old last: it says the set is there
             else:print('no whole set:',k)
         return print('copied',n,'sets')
     un=P.unit;g=lambda k,v:float(opt.get(k,v))
@@ -109,7 +109,7 @@ def main():
     while todo:
         while game():time.sleep(10)
         (J/'list.txt').write_text('\n'.join(todo));log=J/'blender.log'
-        with open(log,'w') as l:p=sp.Popen([json.loads((R/'tool/settings.json').read_text())['blender'],'-b','--factory-startup','--python-exit-code','1','--python',str(Path(__file__).resolve())],stdout=l,stderr=sp.STDOUT,creationflags=0x8000 if os.name=='nt' else 0) # a little above the others: it needs less than one core, but on a full processor it waited 20 times longer than it worked
+        with open(log,'w') as l:p=sp.Popen([json.loads((R/'tool/settings.json').read_text())['blender'],'-b','--factory-startup','--python-exit-code','1','--python',str(Path(__file__).resolve())],stdout=l,stderr=sp.STDOUT,creationflags=0x4000 if os.name=='nt' else 0) # below normal: a build and the game come first
         hit=False
         while p.poll() is None:
             time.sleep(2)

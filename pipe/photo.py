@@ -114,11 +114,14 @@ def picture(m,tex,sm,lo,eye,at,w,maps=False):
         line=.8*np.clip(1.2-dist,0,1)[:,None];wire=clay*.6*(1-line)+line*np.array([1.,.5,.12]);bg=.045
         o.append([np.uint8(255*np.clip(i,0,1)) for i in(tone(full(clay)),tone(full(wire)),full(col,.17),full(nm,.17),full(np.repeat(rough,3,1),.17),full(np.repeat(metal,3,1),.17))])
     return o
+def reach(v,d,at,w):
+    "How far the points v go in a picture of draw(): 1 = its edge."
+    d=unit(d);r=unit(np.cross([0,0,1.],d));q=v-np.asarray(at)-d*w*F*1.06;z=-(q@d)/(2*F);return max(abs(q@r/z).max(),abs(q@np.cross(d,r)/z).max())
 def views(m,lo,hi):
     "Four cameras: whole, whole from the other side, two close. Long things: the two stretches with most work in them."
     e=hi-lo;c=(lo+hi)/2;D=np.linalg.norm(e);o=np.argsort(e);long=e[o[2]]>2.6*e[o[1]];thin=e[2]<.25*max(e[:2]);V=[((-.5,-1,.45),c,D*.98),((.6,-.8,.75),c,D*.98)] if not thin else [((-.25,-.45,1),c,D*.98),((.5,-.6,.8),c,D*.98)]
     if long:
-        V=[(d,c,D*.84) for d,_,_ in V];x=m['v'][m['f']].mean(1)[:,o[2]];w=max(.2*e[o[2]],1.15*e[o[1]]);s=np.linspace(lo[o[2]]+w*.45,hi[o[2]]-w*.45,41);n=np.array([((x>y-w/2)&(x<y+w/2)).sum() for y in s])/1.;i=int(n.argmax());far=np.where(abs(s-s[i])>w*.9,n,-1);j=int(far.argmax())
+        V=[(d,c,D*.84*(lambda z:z/.93 if z>.96 else 1)(reach(m['v'],d,c,D*.84))) for d,_,_ in V];x=m['v'][m['f']].mean(1)[:,o[2]];w=max(.2*e[o[2]],1.15*e[o[1]]);s=np.linspace(lo[o[2]]+w*.45,hi[o[2]]-w*.45,41);n=np.array([((x>y-w/2)&(x<y+w/2)).sum() for y in s])/1.;i=int(n.argmax());far=np.where(abs(s-s[i])>w*.9,n,-1);j=int(far.argmax())
         for y,d in((s[i],V[0][0]),(s[j],V[1][0])):
             a=c.copy();a[o[2]]=y;k=abs(m['v'][:,o[2]]-y)<w/2
             if k.any():q=m['v'][k];z=(q.min(0)+q.max(0))/2;z[o[2]]=y;a=z
