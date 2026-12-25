@@ -221,12 +221,11 @@
   },
   "storage": {
    "by": "lihogloglo",
-   "done": 0,
-   "issue": 2,
+   "done": 52,
+   "model": "claude-opus-5-6",
    "models": 52,
-   "since": "2026-12-25",
    "skipped": 0,
-   "state": "claimed"
+   "state": "done"
   },
   "tables": {
    "by": "lihogloglo",
@@ -277,8 +276,8 @@
   }
  },
  "total": {
-  "done": 400,
-  "left": 805,
+  "done": 452,
+  "left": 753,
   "models": 1207,
   "skipped": 2
  }
