@@ -9,10 +9,13 @@
    "state": "done"
   },
   "beds": {
+   "by": "lihogloglo",
    "done": 0,
+   "issue": 1,
    "models": 56,
+   "since": "2026-12-25",
    "skipped": 0,
-   "state": "free"
+   "state": "claimed"
   },
   "blades": {
    "by": "lihogloglo",
