@@ -3,20 +3,20 @@
  "agent": "Claude Code",
  "model": "claude-opus-5-6",
  "triangles": {
-  "w_dagger_dragon": 1896,
-  "w_dagger_daedric": 2244,
+  "w_dagger_dragon": 8936,
+  "w_dagger_daedric": 6680,
   "w_tanto_daedric": 11956,
-  "w_shortsword_daedric": 3262,
-  "w_longsword_daedric": 3806,
-  "w_claymore_daedric": 3338,
+  "w_shortsword_daedric": 11802,
+  "w_longsword_daedric": 11678,
+  "w_claymore_daedric": 11778,
   "w_wakazashi_daedric": 11516,
   "w_katana_daedric": 11708,
   "w_dai-katana_daedric": 11948,
-  "w_shortsword_ebony": 2389,
-  "w_longsword_ebony": 2862,
-  "w_broadsword_ebony": 2268,
+  "w_shortsword_ebony": 8168,
+  "w_longsword_ebony": 8768,
+  "w_broadsword_ebony": 8200,
   "w_ebony_scimitar": 4162,
-  "w_art_mehrunesrazor": 1154
+  "w_art_mehrunesrazor": 5178
  },
  "skipped": {}
 }
