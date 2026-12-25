@@ -1,4 +1,5 @@
 _w=lambda t,**k:dict(dict(fn='wood',tone=t),**k)
+_g=lambda t,**k:dict(dict(fn='grainy',tone=t,streak=.34),**k)
 _L=lambda fn,fin,size=1024,**p:dict(fn=fn,size=size,p=p,fin=fin)
 _I=dict(fn='iron',tone='lamp',rust=.32,ham=.8)
 _BR=dict(fn='bronze',tone='old_bronze',rust=.14,dots=((62,22,3.4,1.3),(158,24,3.2,1.2)),lines=((74,1.6,.8),(36,1.6,.8)))
@@ -6,11 +7,11 @@ _BOWL=dict(bronze=_BR,trim=dict(fn='iron',tone='worn',rust=.10,ham=.5),ash=dict(
 _LAMP=lambda t,d:dict(_L('lamp',dict(iron=_I,wax=dict(fn='wax',tone=t),wick=dict(fn='wick')),dz=d),share=['bar'])
 PROPS={
  'light_de_lamp_01':_LAMP((200,186,140),0),'light_de_lamp_03':_LAMP((128,48,46),-78),
- 'light_de_lantern_03':_L('lantern',dict(iron=_I,paper=dict(fn='paper',c=(52,0),z=(-391,-178),half=(83,121)))),
- 'light_sconce00':_L('sconce00',dict(_BOWL,wood=_w('brown',k=2.8),plate=_w('brown',k=2.2))),
- 'light_tikitorch00':dict(_L('tikitorch',dict(_BOWL,wood=_w('brown',k=3.))),share=['strap']),
+ 'light_de_lantern_03':_L('lantern',dict(iron=dict(_I,rust=.08),paper=dict(fn='paper',tone=(226,178,126),red=(150,78,44),c=(52,0),z=(-391,-178),half=(83,121)))),
+ 'light_sconce00':_L('sconce00',dict(_BOWL,wood=_g('brown',k=2.8),plate=_g('brown',k=2.2))),
+ 'light_tikitorch00':dict(_L('tikitorch',dict(_BOWL,wood=_g('brown',k=3.))),share=['strap']),
  'light_tikilamp':dict(_L('tikilamp',dict(_BOWL,pole=dict(fn='iron',tone='old_bronze',rust=.18,ham=1.))),share=['strap']),
- 'light_sconce10':_L('sconce10',dict(iron=dict(fn='iron',tone='black',rust=.75,ham=1.2),wood=_w('brown',k=4.),wrap=dict(fn='wrap',c=(-2,-267),pitch=13.,z0=226.,burnt=306.),cord=dict(fn='rope',tone=(112,88,60),r=2.6,strands=2,pitch=14.))),
+ 'light_sconce10':_L('sconce10',dict(iron=dict(fn='iron',tone='black',rust=.75,ham=1.2),wood=_g('brown',k=4.),wrap=dict(fn='wrap',c=(-2,-267),pitch=13.,z0=226.,burnt=306.),cord=dict(fn='rope',tone=(112,88,60),r=2.6,strands=2,pitch=14.))),
  'light_torch10':dict(_L('torch10',dict(iron=dict(_I,rust=.42),wood=_w('weath',k=4.),ash=dict(fn='ash',k=.25))),share=['prong']),
 }
 #SHAPES
