@@ -245,10 +245,13 @@
    "state": "done"
   },
   "tools_1": {
+   "by": "lihogloglo",
    "done": 0,
+   "issue": 5,
    "models": 31,
+   "since": "2026-12-25",
    "skipped": 0,
-   "state": "free"
+   "state": "claimed"
   },
   "tools_2": {
    "done": 0,
