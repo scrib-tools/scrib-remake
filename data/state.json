@@ -40,10 +40,12 @@
    "state": "free"
   },
   "bones": {
+   "by": "lihogloglo",
    "done": 0,
    "models": 24,
+   "pr": 3,
    "skipped": 0,
-   "state": "free"
+   "state": "review"
   },
   "books": {
    "done": 0,
