@@ -45,10 +45,13 @@
    "state": "free"
   },
   "books": {
+   "by": "lihogloglo",
    "done": 0,
+   "issue": 4,
    "models": 33,
+   "since": "2026-12-25",
    "skipped": 0,
-   "state": "free"
+   "state": "claimed"
   },
   "bottles": {
    "by": "lihogloglo",
