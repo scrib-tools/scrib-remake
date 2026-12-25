@@ -1,5 +1,5 @@
 """photo.py [-t] BATCH|NAME... : the public pictures of a remake, no Blender: pics/NAME.webp, NAME_1, _2, _3 (other sides, close) and NAME_maps.webp
-(shape, triangles, colour, normals, roughness, metal). Four soft lights with real shadows, all four sheets of the paint. NAME_old, _old1.._old3 = the original from the same places. --new: only what was painted since its last picture. --left: pictures of the originals nobody has made yet. -t writes to work/photo/ instead."""
+(shape, triangles, colour, normals, roughness, metal). Four soft lights with real shadows, all four sheets of the paint. NAME_old, _old1.._old3 = the original from the same places. --new: only what was painted since its last picture. --front: only the two pictures the gallery needs. --left: pictures of the originals nobody has made yet. -t writes to work/photo/ instead."""
 import sys,os,time,cv2 as cv,numpy as np
 from concurrent.futures import ProcessPoolExecutor as Pool
 sys.path.insert(0,str(__import__('pathlib').Path(__file__).parent));import core
@@ -136,6 +136,10 @@ def one(a):
         o,t=original(k);sm=shade_maps(cloud(o));z0=o['v'][:,2].min()-.0006
         for i,(d,c,z) in enumerate(W):w(f'_old{i or ""}',picture(o,t,sm,z0,d,c,z)[0])
     return k,len(m['f']),time.time()-t0
+def front(a):
+    "Only the first picture of the remake and of the original: the page needs these two of every model first."
+    k,out=a;t0=time.time();m=dict(np.load(R/f'props/{k}/art/mesh.npz'));v=m['v'];lo,hi=v.min(0),v.max(0);d,c,z=views(m,lo,hi)[0];w=lambda s,i:(out/f'{k}{s}.webp').write_bytes(cv.imencode('.webp',i[:,:,::-1],[cv.IMWRITE_WEBP_QUALITY,78])[1].tobytes())
+    w('',picture(m,sheets(k,S*SS),shade_maps(cloud(m)),lo[2]-.0006,d,c,z)[0]);o,t=original(k);w('_old',picture(o,t,shade_maps(cloud(o)),o['v'][:,2].min()-.0006,d,c,z)[0]);return k,len(m['f']),time.time()-t0
 def before(a):
     "Only the original, for a model that nobody has made yet."
     k,out=a;f=out/f'{k}_old.webp'
@@ -163,4 +167,4 @@ if __name__=='__main__':
     with Pool(jobs(len(W)),initializer=quiet) as P:
         for i in range(0,len(W),40):
             if late():print('stopped by the clock');break
-            for r in P.map(one,[(k,out) for k in W[i:i+40]]):print('%s %d tris %.1fs'%r,flush=True)
+            for r in P.map(front if '--front' in sys.argv else one,[(k,out) for k in W[i:i+40]]):print('%s %d tris %.1fs'%r,flush=True)
