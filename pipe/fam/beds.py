@@ -2,7 +2,7 @@ _w=lambda t,**k:dict(dict(fn='grainy',tone=t),**k)
 _F=lambda fn,fin,size=2048,**p:dict(fn=fn,size=size,p=p,fin=fin)
 _li=dict(fn='linen',tone=(240,232,219))
 _C=dict(red=dict(field=(118,78,65),ground=(86,48,38),pat=(132,88,66)),grey=dict(field=(96,87,71),ground=(70,62,50),pat=(118,106,84)),olive=dict(field=(82,73,59),ground=(58,56,46),pat=(98,94,76)),green=dict(field=(88,96,68),ground=(50,62,40),pat=(110,122,80)),
- purple=dict(kind='frame',field=(84,49,51),ground=(66,40,44),pat=(128,92,94),line=(152,120,120)),orange=dict(kind='border',field=(88,42,43),ground=(94,52,43),pat=(166,108,72)),bluec=dict(kind='border',field=(26,42,50),ground=(38,42,49),pat=(98,100,109)),
+ purple=dict(kind='frame',field=(84,49,51),ground=(66,40,44),pat=(128,92,94),line=(152,120,120)),orange=dict(kind='border',field=(94,60,56),ground=(90,57,48),pat=(144,104,78)),bluec=dict(kind='border',field=(26,42,50),ground=(38,42,49),pat=(98,100,109)),
  aqua=dict(kind='damask',field=(36,43,46),ground=(26,30,34),pat=(98,112,108)),burg=dict(kind='brocade',field=(124,44,37),ground=(124,44,37),pat=(156,102,58)),blue=dict(kind='damask',field=(82,88,107),pat=(108,115,136),bw=0))
 _b=lambda c,**k:dict(_C[c],fn='blanket',**k)
 def _bd(t,c,**k):return dict(top=_w(t,k=1.8),post=_w(t,k=2.8),wood=_w(t,k=2.4),linen=_li,cover=_b(c),**k)
