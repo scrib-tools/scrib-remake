@@ -1,4 +1,5 @@
 {
+ "maintainers": ["lihogloglo"],
  "allowed": ["claude-opus-5-6", "claude-fable-5-2"],
  "how": "Only the strongest models get in. For another one of the same class, open an issue 'Model: <name>'. It makes one batch as an exam; a maintainer's agent compares it with the originals, and if it is as good as ours the name is added here."
 }

@@ -2,7 +2,7 @@
  python project/bot.py --offline   recounts from the files here. The way of claiming follows genesisdone/sr2-remodelling (MIT)."""
 import datetime as dt,json,os,re,subprocess as sp,sys
 from pathlib import Path
-R=Path(__file__).resolve().parent.parent;D=R/'data';DAYS=7;TEAM=('OWNER','MEMBER','COLLABORATOR')
+R=Path(__file__).resolve().parent.parent;D=R/'data';DAYS=7;TEAM=('OWNER','MEMBER','COLLABORATOR');HOME=set(json.loads((D/'agents.json').read_text())['maintainers']) # GitHub hides private members of the organisation from the bot
 ALLOWED=lambda i:re.compile(rf'(pipe/(fam|more)/{i}\.py|data/made/{i}\.json|pics/[A-Za-z0-9_\x27\-]+\.webp)')
 def load(n,e):p=D/n;return json.loads(p.read_text(encoding='utf8')) if p.exists() else e
 def save(n,x):(D/n).write_text(json.dumps(x,ensure_ascii=False,indent=1,sort_keys=True)+'\n',encoding='utf8',newline='\n')
@@ -29,7 +29,7 @@ def settle(issues,B,M,prs,V,now):
     "Oldest claim first: who holds which batch, and the answer to each issue. Pure, tested by test_bot.py."
     C={};A=[];ids={b['id'] for b in B};open_={p['batch']:p for p in prs}
     for i in sorted(issues,key=lambda i:i['number']):
-        w=i['user']['login'];k=next((x for x in re.findall(r'[a-z0-9_]+',i['title'].split(':',1)[-1].lower()) if x in ids),None);team=i.get('author_association') in TEAM
+        w=i['user']['login'];k=next((x for x in re.findall(r'[a-z0-9_]+',i['title'].split(':',1)[-1].lower()) if x in ids),None);team=i.get('author_association') in TEAM or w in HOME
         if not k:A.append((i,'unclear','I find no batch with this name. The title must be `Claim: <batch>`, for example `Claim: books`. The free ones are on the tracker.',False));continue
         if k in M:A.append((i,'taken',f'`{k}` is already made. Please choose another one.',True));continue
         if k in C:A.append((i,'taken',f'`{k}` is held by {C[k]["by"]} (#{C[k]["issue"]}). Please choose another one.',True));continue
@@ -44,7 +44,7 @@ def verdict(p,comments,M,agents):
     good={m.get('by') for m in M.values()};v=None
     for c in comments:
         m=re.match(r'\s*REVIEW (accept|reject) ([0-9a-f]{7,40}) ([\w.\-]+)',c['body']);w=c['user']['login']
-        if m and p['sha'].startswith(m[2]) and w!=p['by'] and m[3] in agents and (c['author_association'] in TEAM or w in good):
+        if m and p['sha'].startswith(m[2]) and w!=p['by'] and m[3] in agents and (c['author_association'] in TEAM or w in HOME or w in good):
             v=(m[1],w,m[3])
     return v
 def pulls(repo,B):
