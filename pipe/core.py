@@ -81,4 +81,4 @@ def many(n):
     "How many to run at once: few while a game runs, so its measurements stay true."
     import subprocess as sp
     busy=os.name=='nt' and 'bevyrrowind' in sp.run(['tasklist'],capture_output=True,text=True).stdout.lower()
-    return min(2 if busy else 6,os.cpu_count() or 2,max(1,n))
+    return min(2 if busy or (R/'work/SLOW').exists() else 6,os.cpu_count() or 2,max(1,n))
