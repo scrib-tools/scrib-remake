@@ -577,3 +577,39 @@ def netcloth(p,w,tone=(88,72,48),cord=(132,108,70),pitch=92.,k=3.):
  q=soil(p);T=table(95,256,256,14.,14.);x=p.x+14*look_up(T,p.x*.35,p.y*.35);y=p.y+12*look_up(T,p.x*.35+90,p.y*.35+40);a,b=x/(pitch*1.7)+y/pitch,x/(pitch*1.7)-y/pitch;d=lambda t:np.abs(t%1-.5);s=np.minimum(d(a),d(b))*pitch*.86;g=step(-s,-9,-6);kn=step(-np.hypot(d(a),d(b))*pitch,-17,-10);tw=np.sin((x+np.sign(d(a)-d(b))*y)/5.);g=np.maximum(g,kn)
  c,r,m,ht,sl=cloth(p,w,tone=tone,k=k,deg=24);f,sw=wrinkle(p,5.,200.,8);sh=step(-s,-22,-8)*(1-g);c=c*(f*(1-.38*sh))[...,None];c=mix(c,g*.92,lin(cord)*(1+.13*tw+.10*q.cloud)[...,None]);H=5.*np.sqrt(np.clip(1-(s/9.)**2,0,1))+2.5*kn+.8*g*tw;return c,r,m,ht,sl+sw+rel(p,H)
 WOOD.update(oldb=((45,37,26),(126,108,80)),swirlb=((35,26,14),(110,87,51)),whitew=((92,84,72),(222,212,194)),tabl3=((36,30,17),(112,96,60)))
+# -- seats ---------------------------------------------------------------------------------------------
+def fur(p,w,dark_=(46,30,23),mid=(104,76,58),tip=(178,150,124),lock=46.,seed=6):
+ "Bear or wolf hide: long hairs that lie along the part's u, gathered in locks with dark roots between them and pale tips."
+ q=soil(p);a,b=np.random.default_rng(seed).uniform(0,300,2);u,v=p.gu,p.gv;W_=look_up(table(101,256,256,7.,7.),u*.045+a,v*.045+b);v=v+.45*u+30*W_
+ A=look_up(table(102,512,512,7.,2.6),u*.20+a,v*8./lock+b);B=look_up(table(103,512,512,9.,1.2),u*.42+b,v*.60+a);C=look_up(table(104,512,512,16.,.9),u*.8+a,v*1.2+b);D=look_up(table(105,256,256,8.,8.),u*.03+b,v*.03+a)
+ t=.44+.13*A+.19*B+.13*C+.08*D;c=mix(np.ones(p.shape+(1,),'f')*lin(dark_),step(t,.12,.62),lin(mid));c=mix(c,.85*step(t,.60,1.05),lin(tip));rub=sat(p.crest)*.2;c=mix(c,rub,lin(tip))
+ return c,.86-.08*step(t,.5,1.)+0*u,0*u,.5+.12*np.clip(t-.45,-1,1),rel(p,1.4*A+1.1*B+.6*C)
+def lace_(nx=3,ny=4,w=.052,asp=.8,n_=420,px=512):
+ "Height map (0..1) of one endless band that crosses itself over and under: a knot of nx by ny loops."
+ t=np.linspace(0,2*np.pi,4000,endpoint=False);X=np.cos(nx*t+.45);Y=np.cos(ny*t);k=.90;X=np.sign(X)*np.abs(X)**.86;Q=np.stack([(X*k*.5+.5)*px*asp,(Y*(1-(1-k)*asp)*.5+.5)*px],1);S=[]
+ G=Q[::8];m=len(G);E=np.roll(G,-1,0)-G
+ for i in range(m):
+  d=G-G[i];cr=E[i,0]*E[:,1]-E[i,1]*E[:,0];cr=np.where(np.abs(cr)<1e-9,1e-9,cr);s=(d[:,0]*E[:,1]-d[:,1]*E[:,0])/cr;r=(d[:,0]*E[i,1]-d[:,1]*E[i,0])/cr;j=np.where((s>=0)&(s<1)&(r>=0)&(r<1))[0]
+  for a in j:
+   if min((a-i)%m,(i-a)%m)>2:S.append(i+s[a])
+ S=np.array(sorted(S))*8;H=np.zeros((px,int(px*asp)),'f');W=w*px;arcs=[]
+ for i,c in enumerate(S):
+  a=(S[i-1]+c)/2 if i else (S[-1]-4000+c)/2;b=(c+S[(i+1)%len(S)]+(4000 if i==len(S)-1 else 0))/2;arcs.append((i%2,a,b))
+ for o,a,b in sorted(arcs):
+  L=Q[np.arange(int(a)-6*(1-o),int(b)+6*(1-o)+1)%4000];M=np.full(H.shape,255,'u1');cv.polylines(M,[np.round(L*8).astype(np.int32)],False,0,1,cv.LINE_8,3);d=cv.distanceTransform(M,cv.DIST_L2,5)/W;f=np.where(d<1,np.sqrt(np.clip(1-d*d,0,1))*.55+.45-.38*np.exp(-((d-.62)/.13)**2),0.);H=np.where(d<1.32,f,H)
+ return H.astype('f')
+def norse(p,w,box=(-1,1,0,1),tone='sixth',red=(96,24,18),h=9.,rim=26.,ground=.42,knot=(3,4),band=.052,**k):
+ "Weathered wood with a sunk field of carved, red painted interlace; box = x0,x1,z0,z1 of the field, on faces that look along y."
+ c,r,m,ht,sl=grainy(p,w,tone=tone,**k);q=soil(p);x0,x1,z0,z1=box;on_=step(np.abs(p.N[...,1]),.7,.8);e=np.minimum(np.minimum(p.x-x0,x1-p.x),np.minimum(p.z-z0,z1-p.z));g=step(e,0,3)*on_;px=900;asp=(x1-x0-2*rim)/(z1-z0-2*rim);T=lace_(*knot,w=band,asp=asp,px=px);s=px/(z1-z0-2*rim)
+ H=cv.remap(T,((p.x-x0-rim)*s).astype('f'),((z1-rim-p.z)*s).astype('f'),cv.INTER_LINEAR,borderMode=cv.BORDER_CONSTANT);b=np.exp(-((e-rim*.42)/(rim*.2))**2)*g;H=np.maximum(H*g,b)
+ on2=step(H,.10,.3)*g*(1-step(b,.2,.5));wear=sat(.30+.35*q.cloud+.5*step(H,.8,1.));L=c.mean(2,keepdims=True)/max(1.,float(c.mean()));c=c*(1-(1-ground)*g*(1-step(H,.05,.4)))[...,None];sh=cv.GaussianBlur(on2.astype('f'),(0,0),max(1.,5*p.s))*(1-on2)*g;c=c*(1-.95*np.clip(sh*1.5,0,.9))[...,None];c=mix(c,on2*(1-.38*wear),lin(red)*(.55+.45*L)*(.55+.55*H)[...,None])
+ return c,r-.16*on2*(1-wear),m,ht+.2*(H-1)*g,sl+rel(p,h*(H-1.)*g)
+def damask_(p,w,tone=(74,84,108),pitch=120.,**k):
+ "Upholstery cloth with a faint figure of blossoms, tone in tone, on its upper side; dark where it is tucked in."
+ c,r,m,ht,sl=cloth(p,w,tone=tone,k=4.,**k);q=soil(p);u=p.x/pitch;v=p.y/pitch;row=np.floor(v);a=(u+.5*(row%2))%1-.5;b=v%1-.5;R_=np.hypot(a,b);f=np.arctan2(b,a);pet=step(.30+.10*np.cos(6*f)-R_,-.02,.03);core=step(.11-R_,-.02,.02);ring=np.exp(-((R_-.44)/.03)**2);M=np.clip(pet-.8*core+.6*ring,0,1);f1,s=wrinkle(p,2.,190.,7)
+ return c*((1+.20*(M-.35))*f1)[...,None],r-.12*M,m,ht,sl+s+rel(p,.6*M)
+def medallion(p,w,c=(0,0),half=(190,150),h=4.,ground=.55,fn='burr',**k):
+ "Polished wood with an oval carved boss between scrolls, on faces that look up."
+ cc,r,m,ht,sl=(burr if fn=='burr' else grainy)(p,w,**k);on_=step(p.N[...,2],.8,.9);x,y=(p.x-c[0])/half[0],(p.y-c[1])/half[1];R_=np.hypot(x/.36,y/.62);a=np.arctan2(y/.62,x/.36);H=np.exp(-((R_-1)/.10)**2)+step(.80-R_,-.05,.05)*(.35+.65*np.clip(np.cos(5*a)*.6+.7-R_,0,1));o=np.hypot(x,y)
+ S=filig(np.abs(p.x-c[0])+18,p.y-c[1]+half[1],half[1]*.62,1.)*step(R_,1.15,1.3)*step(1.02-o,0,.10);H=np.maximum(H,S);g=on_*step(1.02-o,0,.10);return cc*(1-(1-ground)*g*(1-np.clip(H,0,1)))[...,None],r,m,ht+.1*g*(H-1),sl+rel(p,h*g*H)
+WOOD.update(drift=((34,28,21),(108,92,74)),chalk=((104,96,80),(222,214,192)))
