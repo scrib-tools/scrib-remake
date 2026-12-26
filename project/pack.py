@@ -35,8 +35,8 @@ Pictures and the other packages: https://scrib-tools.github.io/scrib-remake/
 No file of the original game is in here. Not connected to Bethesda or ZeniMax.
 '''
 def games(b,M):
-    import export
-    A=[k for g in b['groups'] for k in g if k not in M.get('skipped',{})];K=[k for k in A if not export.gone(k)];no=[k for k in A if export.gone(k)];o=[]
+    import export,core;P=core.props()
+    A=[k for g in b['groups'] for k in g if k not in M.get('skipped',{})];K=[k for k in A if not export.gone(k)];no=[k for k in A if export.gone(k)];o=[];held=[k for k in K if export.check(k,P[k])];K=[k for k in K if k not in held] # what fails the check never goes out
     if not K:return f'{b["id"]}: nothing for the games, all carry a flame, a light or movement'
     for g,(name,how) in GAME.items():
         F=[]
@@ -45,10 +45,10 @@ def games(b,M):
         if gone:return f'{b["id"]}: {len(gone)} files missing, not packed: {gone[:3]}'
         z=O/g/f'scrib-remake_{b["id"]}_{g}.zip';z.parent.mkdir(parents=True,exist_ok=True)
         with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as Z:
-            Z.writestr('README.txt',GREAD.format(game=name,how=how,title=b['title'],n=len(K),by=M['by'],model=M['model'],left=f'Left out, because the original carries a flame, a light or movement that ours would lose: {", ".join(no)}\n' if no else ''));Z.write(R/'LICENSE-MODELS','LICENSE.txt')
+            Z.writestr('README.txt',GREAD.format(game=name,how=how,title=b['title'],n=len(K),by=M['by'],model=M['model'],left=f'Left out, because the original carries a flame, a light or movement that ours would lose: {", ".join(no)}\n' if no else '')+(f'Held back, because the check of size or texture places found a fault: {", ".join(held)}\n' if held else ''));Z.write(R/'LICENSE-MODELS','LICENSE.txt')
             for x in F:Z.write(export.OUT/g/x,x)
         o.append(f'{g} {z.stat().st_size>>20} MB')
-    return f'{b["id"]}: {len(K)} models, {len(no)} left out, '+', '.join(o)
+    return f'{b["id"]}: {len(K)} models, {len(no)} left out, {len(held)} held back, '+', '.join(o)
 def pack(b,M,J):
     K=[k for g in b['groups'] for k in g if k not in M.get('skipped',{})];F=[];gone=[]
     for k in K:

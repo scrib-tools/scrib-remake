@@ -1,0 +1,87 @@
+{
+ "barrel": {
+  "openmw-pbr": 14,
+  "openmw": 15,
+  "mge-xe": 3
+ },
+ "beds": {
+  "openmw-pbr": 291,
+  "openmw": 285,
+  "mge-xe": 64
+ },
+ "blades_daedric": {
+  "openmw-pbr": 69,
+  "openmw": 81,
+  "mge-xe": 16
+ },
+ "blades": {
+  "openmw-pbr": 17,
+  "openmw": 21,
+  "mge-xe": 4
+ },
+ "books": {
+  "openmw-pbr": 48,
+  "openmw": 55,
+  "mge-xe": 12
+ },
+ "bottles": {
+  "openmw-pbr": 36,
+  "openmw": 40,
+  "mge-xe": 9
+ },
+ "boxes": {
+  "openmw-pbr": 25,
+  "openmw": 27,
+  "mge-xe": 6
+ },
+ "candles": {
+  "openmw-pbr": 1,
+  "openmw": 1,
+  "mge-xe": 1
+ },
+ "furniture": {
+  "openmw-pbr": 17,
+  "openmw": 18,
+  "mge-xe": 4
+ },
+ "lamps": {
+  "openmw-pbr": 21,
+  "openmw": 26,
+  "mge-xe": 6
+ },
+ "pots": {
+  "openmw-pbr": 51,
+  "openmw": 60,
+  "mge-xe": 12
+ },
+ "seats": {
+  "openmw-pbr": 34,
+  "openmw": 36,
+  "mge-xe": 8
+ },
+ "storage": {
+  "openmw-pbr": 166,
+  "openmw": 176,
+  "mge-xe": 39
+ },
+ "tables": {
+  "openmw-pbr": 90,
+  "openmw": 100,
+  "mge-xe": 22
+ },
+ "tableware": {
+  "openmw-pbr": 31,
+  "openmw": 37,
+  "mge-xe": 7
+ },
+ "turned": {
+  "openmw-pbr": 15,
+  "openmw": 17,
+  "mge-xe": 4
+ },
+ "weapons": {
+  "openmw-pbr": 8,
+  "openmw": 10,
+  "mge-xe": 2
+ }
+}
