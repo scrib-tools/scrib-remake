@@ -26,7 +26,16 @@ A batch is 24 to 56 models that belong together. Ours took an agent 10 to 17 min
 
 No model or texture file of the original game, and none may be added. The tracker shows pictures of the originals beside the remakes, for comparison. The scripts hold sizes measured from the originals; everything else is read from your own copy, on your own computer. This project is not connected to Bethesda or ZeniMax. Morrowind is their game.
 
-The finished models are a [free download](https://github.com/scrib-tools/scrib-remake/releases/tag/models), one zip per batch. They are made for [Scrib](https://github.com/scrib-tools/Scrib), an open engine that plays Morrowind, and have not been tried in a running game yet. Other games and mods may follow later.
+The finished models are a [free download](https://github.com/scrib-tools/scrib-remake/releases/tag/models), one zip per batch. They come in four forms, made by the same command from the same model:
+
+| For | Download | What is in it |
+|---|---|---|
+| [Scrib](https://github.com/scrib-tools/Scrib), an open engine that plays Morrowind | [models](https://github.com/scrib-tools/scrib-remake/releases/tag/models) | `.glb`, colour, normals, metal, roughness, shade |
+| OpenMW with [PBR shaders](https://github.com/wareya/OpenMW-PBR) | [openmw-pbr](https://github.com/scrib-tools/scrib-remake/releases/tag/openmw-pbr) | `.nif` and a far model; colour, normals, metal, roughness, shade; height on broad wooden things |
+| OpenMW as it is | [openmw](https://github.com/scrib-tools/scrib-remake/releases/tag/openmw) | the same models; shade in the colour, normals, height, colour and sharpness of the shine |
+| Morrowind with MGE XE | [mge-xe](https://github.com/scrib-tools/scrib-remake/releases/tag/mge-xe) | `.nif` with far levels inside; colour with the shade in it |
+
+**None of them has been tried in the game yet.** A program opened every file again and measured it, nobody has looked at one in a game. [Tell us](https://github.com/scrib-tools/scrib-remake/issues) what you see, good or bad. Models whose original carries a flame, a light or movement are left out of the three game packages, because ours would lose it: candles, most lamps, torches, a bow.
 
 ## Licences
 

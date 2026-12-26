@@ -20,6 +20,7 @@ Read the finished family file nearest to yours in `pipe/fam/`, `pipe/geo.py`, an
 You write one file, `pipe/fam/BATCH.py`:
 - `PROPS` above the line `#SHAPES`: for each model its shape function, sheet size, parameters `p` and `fin`, the finish of each part.
 - the shape functions below it, in millimetres, in the game's own place and pivot. `P` = parameters, `BOX` = the original's smallest and largest corner.
+- `relief=2` beside `size`, only for broad flat things with deep joints or carving (tables, crates, chests, shields): OpenMW then gets a height map. Leave it off small and turned things.
 - New finishes, only if no old one fits, in `pipe/more/BATCH.py`: functions as in `finish.py`. Change no other file.
 - Only shape and paint: no imports, files or system calls. `np` is there. The gate refuses the rest, because others run your script. Older files hold a few things it no longer takes (`globals`, `vars`); do not copy those. The same goes for the helpers that read the original while they build (`out_`, `girth_`, `pot_` and their like): the server has no game, so measure first and write the numbers into your file.
 
@@ -29,6 +30,7 @@ The loop:
 3. Paint: `bash pipe/do.sh BATCH`, in the background when it is long; `bash pipe/do.sh NAME...` for a few.
 4. Compare: `python pipe/grid.py OUT 230 8 NAME +NAME ...` puts original and remake (`+`) side by side. Look at every model, correct, repeat. Do not hand in what you have not looked at.
 5. `python project/gate.py BATCH --draft` at any time.
+6. Other games: `python project/export.py BATCH` writes the same models for OpenMW (with and without PBR shaders) and for MGE XE into `out/games/`: `.nif`, far levels, a simple shape to bump into, `.dds` with the maps each game reads. `handin.py` runs it and the gate opens every file again, so you never make these by hand. If it reports a fault, correct the shape or the paint, not the files. Models listed under `lost` in `data/live.json` (a flame, a light, movement) are left out by themselves.
 
 **The bar**
 - It must read as the same thing at first sight, and look better. Real thickness, rounded edges, turned and bent parts. Ornament and emblems are there, cut or painted, never left out.

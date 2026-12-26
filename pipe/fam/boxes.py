@@ -19,6 +19,8 @@ PROPS={
  'contain_com_sack_02':dict(fn='bag',size=1024,p={},fin=dict(cloth=dict(fn='cloth',tone=(98,85,61)),rope=dict(fn='wicker',tone=(116,96,62),stakes=26,pitch=8.))),
  'furn_kneeling_stool_01':dict(fn='kneel',size=1024,p={},fin=dict(wood=dict(fn='wood',tone='old'),cloth=dict(fn='cloth',tone=(98,91,67),k=3.6))),
 }
+for _k in PROPS: # broad wood: OpenMW gets a height map, twice as deep as measured
+    if _k.startswith(('contain_crate', 'contain_de_crate', 'contain_chest', 'contain_com_chest', 'contain_de_chest')):PROPS[_k]['relief']=2
 #SHAPES
 def book():
  x0,x1,y=P.x0,P.x1,P.y

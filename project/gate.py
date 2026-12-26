@@ -112,5 +112,10 @@ def main():
             if not (R/f'out/textures/remake/{k}.png').exists():bad.append(f'{k}: not painted');continue
             r=tones.new(k).mean()/max(1,tones.old(k).mean())
             if not .7<r<1.35:bad.append(f'{k}: brightness x{r:.2f} of the original')
+        import export # what the other games read: every file is opened again and measured
+        for k in K:
+            if export.gone(k):continue
+            if not (export.OUT/'mge-xe/textures/remake'/f'{k}.dds').exists():bad.append(f'{k}: not exported, run project/export.py {i}');continue
+            bad+=export.check(k,A[k])
     print('\n'.join(bad[:60]));print(f'{len(K)} models, {n:,} triangles, {len(bad)} faults');sys.exit(bool(bad))
 if __name__=='__main__':main()

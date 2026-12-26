@@ -39,6 +39,8 @@ PROPS={
  'furn_spinwheel00':_F('spin0',dict(wood=_w('beam',k=2.6),d1=dict(fn='endgrain',tone='old',c=(-36,568),ax='z',pitch=20.,r0=200),d2=dict(fn='endgrain',tone='old',c=(-138,-1085),ax='z',pitch=20.,r0=200),iron=dict(fn='iron',tone='black',rust=.6),yarn=dict(fn='rope',tone=(190,160,118),r=8.,pitch=30.)),2048),
  'furn_de_loom_01':_F('loom',dict(wood=_w('loomw',k=2.6),rug=dict(fn='rug',half=(420,425),c=(14,178),field=(92,30,22),gold=(146,98,50),rust=(112,46,30)),rug2=dict(fn='rug',half=(420,300),c=(14,-60),ax=2,field=(92,30,22),gold=(146,98,50),rust=(112,46,30)),yarn=dict(fn='rope',tone=(150,92,48),r=12.,pitch=30.)),2048),
 }
+for _k in PROPS: # broad wood: OpenMW gets a height map, twice as deep as measured
+    if _k.startswith(('furn_com_table', 'furn_de_table', 'furn_com_bar', 'active_com_bar', 'furn_de_bar')):PROPS[_k]['relief']=2
 #SHAPES
 def vloft(*a,**k):loft(*a,**dict(dict(grain='v'),**k))
 M=dict(furn_de_table_07=[('z',((-417,-874,629,63,83),(-356,-874,552,109,75),(225,-874,300,56,38),(377,-874,110,82,35))),('z',((-417,-874,-629,62,83),(-356,-874,-552,109,74),(225,-874,-301,56,39),(377,-874,-110,82,36))),('y',((-688,868,380,57,4),(-572,873,251,74,39),(-331,873,122,88,44),(0,873,69,88,50),(318,873,113,88,44),(566,873,248,74,38),(684,868,380,57,4))),('y',((-690,-870,380,56,4),(-573,-874,248,72,38),(-324,-874,113,86,44),(-6,-874,69,86,50),(324,-874,122,86,44),(566,-874,251,72,39),(682,-870,380,56,4))),('x',((-822,-2,89,47,46),(-442,-2,280,78,38),(1,-2,342,104,51),(428,-2,289,78,39),(823,-2,92,47,48)))],

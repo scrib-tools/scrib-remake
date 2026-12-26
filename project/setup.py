@@ -28,6 +28,6 @@ def main():
     if not O.exists():
         d=Path(a[0]) if a else game()
         if not d or not (d/'Morrowind.bsa').exists():sys.exit('Morrowind not found. Run: python project/setup.py "<your Morrowind>/Data Files"')
-        l=R/'work/list.txt';M=json.loads((R/'data/models.json').read_text());l.write_text('\n'.join(m['model'] for m in M.values())+'\n');run(sys.executable,'morrowind/extract.py',d,R/'morrowind/originals',l)
+        l=R/'work/list.txt';M=json.loads((R/'data/models.json').read_text());l.write_text('\n'.join(m['model'] for m in M.values())+'\n');run(sys.executable,'morrowind/extract.py',d,R/'morrowind/originals',l);(R/'work/game.txt').write_text(str(d),encoding='utf8')
     n=len(json.loads(O.read_text()));N=len(json.loads((R/'data/models.json').read_text()));print(f'ready: {n} of {N} original models read'+('' if n==N else '. The missing ones need Tribunal and Bloodmoon; choose batches without them.'))
 main()

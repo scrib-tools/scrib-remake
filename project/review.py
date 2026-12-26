@@ -19,7 +19,7 @@ def main():
         t=gate.scripts(i)
         if t:sys.exit('REJECT, not run: '+'; '.join(t[:8]))
         py=lambda *a:sp.run([sys.executable,'-W','ignore',*a],cwd=R).returncode
-        py('pipe/prep.py',i);py('pipe/paint.py',i);r=py('project/gate.py',i);import core;K=[k for k,v in core.props().items() if v['file']==i+'.py']
+        py('pipe/prep.py',i);py('pipe/paint.py',i);py('project/export.py',i);r=py('project/gate.py',i);import core;K=[k for k,v in core.props().items() if v['file']==i+'.py']
         for j in range(0,len(K),20):py('pipe/grid.py',f'review_{n}_{j//20+1}','260','8',*[x for k in K[j:j+20] for x in(k,'+'+k)])
         print(f'gate {"passed" if r==0 else "FAILED"}. Look at work/review_{n}_*.jpg, then comment on the pull request, first line:\nREVIEW accept {git("rev-parse","--short=10",h).strip()} <your model id>   (or reject, then name the models and what is wrong)')
     finally:

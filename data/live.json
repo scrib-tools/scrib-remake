@@ -1,0 +1,804 @@
+{
+"lost": {
+"active_akhul_steam": [
+"particles",
+"movement"
+],
+"active_dag_port10": [
+"particles",
+"movement"
+],
+"contain_egg_kwama00": [
+"movement"
+],
+"furn_banner_dagoth_01": [
+"movement"
+],
+"furn_banner_hlaalu_01": [
+"movement"
+],
+"furn_banner_tavern_01": [
+"movement"
+],
+"furn_banner_temple_01": [
+"movement"
+],
+"furn_banner_temple_02": [
+"movement"
+],
+"furn_banner_temple_03": [
+"movement"
+],
+"furn_bannerd_alchemy_01": [
+"movement"
+],
+"furn_bannerd_clothing_01": [
+"movement"
+],
+"furn_bannerd_danger_01": [
+"movement"
+],
+"furn_bannerd_goods_01": [
+"movement"
+],
+"furn_bannerd_wa_shop_01": [
+"movement"
+],
+"furn_bannerd_welcome_01": [
+"movement"
+],
+"furn_de_banner_book_01": [
+"movement"
+],
+"furn_de_banner_pawn_01": [
+"movement"
+],
+"furn_de_banner_telvani_01": [
+"movement"
+],
+"furn_de_firepit_f": [
+"particles"
+],
+"furn_de_firepit_f_01": [
+"particles"
+],
+"furn_dwrv_beltdrive00": [
+"particles",
+"movement"
+],
+"furn_dwrv_dynamo00": [
+"particles",
+"movement"
+],
+"furn_dwrv_fitting40": [
+"particles"
+],
+"furn_dwrv_tranny00": [
+"particles",
+"movement"
+],
+"furn_imp_flag_01": [
+"movement"
+],
+"furn_redoran_flag_01": [
+"movement"
+],
+"furn_tikitorch_out": [
+"movement"
+],
+"light_6th_brazier": [
+"particles",
+"a light"
+],
+"light_6th_candle_01": [
+"particles"
+],
+"light_6th_candle_02": [
+"particles"
+],
+"light_6th_candle_03": [
+"particles"
+],
+"light_6th_candle_04": [
+"particles"
+],
+"light_6th_candle_05": [
+"particles"
+],
+"light_6th_candle_06": [
+"particles"
+],
+"light_buglamp_01": [
+"particles",
+"a light"
+],
+"light_com_candle_01": [
+"particles",
+"a light"
+],
+"light_com_candle_02": [
+"particles",
+"a light"
+],
+"light_com_candle_03": [
+"particles",
+"a light"
+],
+"light_com_candle_04": [
+"particles",
+"a light"
+],
+"light_com_candle_05": [
+"particles",
+"a light"
+],
+"light_com_candle_06": [
+"particles",
+"a light"
+],
+"light_com_candle_07": [
+"particles",
+"a light"
+],
+"light_com_candle_08": [
+"particles",
+"a light"
+],
+"light_com_candle_09": [
+"particles",
+"a light"
+],
+"light_com_candle_10": [
+"particles",
+"a light"
+],
+"light_com_candle_11": [
+"particles",
+"a light"
+],
+"light_com_candle_12": [
+"particles",
+"a light"
+],
+"light_com_candle_13": [
+"particles",
+"a light"
+],
+"light_com_candle_14": [
+"particles",
+"a light"
+],
+"light_com_candle_15": [
+"particles",
+"a light"
+],
+"light_com_candle_16": [
+"particles",
+"a light"
+],
+"light_com_chandelier_01": [
+"particles"
+],
+"light_com_chandelier_01_l": [
+"particles"
+],
+"light_com_chandelier_02": [
+"particles"
+],
+"light_com_chandelier_03": [
+"particles"
+],
+"light_com_chandelier_03_l": [
+"particles"
+],
+"light_com_chandelier_04": [
+"particles"
+],
+"light_com_chandelier_05": [
+"particles"
+],
+"light_com_chandelier_05_l": [
+"particles"
+],
+"light_com_chandelier_06": [
+"particles"
+],
+"light_com_lamp_01": [
+"particles"
+],
+"light_com_lamp_02": [
+"particles"
+],
+"light_com_lantern_01": [
+"particles",
+"a light"
+],
+"light_com_lantern_02": [
+"particles",
+"a light"
+],
+"light_com_sconce_01": [
+"particles"
+],
+"light_com_sconce_02": [
+"particles"
+],
+"light_com_torch_01": [
+"particles",
+"a light"
+],
+"light_com_torch_02": [
+"particles",
+"a light"
+],
+"light_dae_brazier00": [
+"particles",
+"a light"
+],
+"light_dae_censer": [
+"particles",
+"a light"
+],
+"light_de_candle_01": [
+"particles"
+],
+"light_de_candle_02": [
+"particles"
+],
+"light_de_candle_03": [
+"particles",
+"a light"
+],
+"light_de_candle_04": [
+"particles"
+],
+"light_de_candle_05": [
+"particles",
+"a light"
+],
+"light_de_candle_06": [
+"particles",
+"a light"
+],
+"light_de_candle_07": [
+"particles"
+],
+"light_de_candle_08": [
+"particles"
+],
+"light_de_candle_09": [
+"particles"
+],
+"light_de_candle_10": [
+"particles",
+"a light"
+],
+"light_de_candle_11": [
+"particles",
+"a light"
+],
+"light_de_candle_12": [
+"particles",
+"a light"
+],
+"light_de_candle_13": [
+"particles",
+"a light"
+],
+"light_de_candle_14": [
+"particles",
+"a light"
+],
+"light_de_candle_15": [
+"particles",
+"a light"
+],
+"light_de_candle_16": [
+"particles",
+"a light"
+],
+"light_de_candle_17": [
+"particles",
+"a light"
+],
+"light_de_candle_18": [
+"particles",
+"a light"
+],
+"light_de_candle_19": [
+"particles",
+"a light"
+],
+"light_de_candle_20": [
+"particles",
+"a light"
+],
+"light_de_candle_21": [
+"particles",
+"a light"
+],
+"light_de_candle_22": [
+"particles",
+"a light"
+],
+"light_de_candle_23": [
+"particles",
+"a light"
+],
+"light_de_candle_24": [
+"particles",
+"a light"
+],
+"light_de_candle_25": [
+"particles",
+"a light"
+],
+"light_de_candle_26": [
+"particles",
+"a light"
+],
+"light_de_candle_blue_01": [
+"particles",
+"a light"
+],
+"light_de_candle_blue_02": [
+"particles",
+"a light"
+],
+"light_de_candle_green_01": [
+"particles",
+"a light"
+],
+"light_de_candle_ivory_01": [
+"particles",
+"a light"
+],
+"light_de_candle_red_01": [
+"particles",
+"a light"
+],
+"light_de_candle_red_02": [
+"particles",
+"a light"
+],
+"light_de_lamp_01": [
+"particles",
+"a light"
+],
+"light_de_lamp_02": [
+"particles",
+"a light"
+],
+"light_de_lamp_03": [
+"particles",
+"a light"
+],
+"light_de_lamp_04": [
+"particles",
+"a light"
+],
+"light_de_lamp_05": [
+"particles",
+"a light"
+],
+"light_de_lamp_06": [
+"particles",
+"a light"
+],
+"light_de_lamp_07": [
+"particles",
+"a light"
+],
+"light_de_lamp_08": [
+"particles",
+"a light"
+],
+"light_de_lamp_09": [
+"particles",
+"a light"
+],
+"light_de_lantern_01": [
+"a light"
+],
+"light_de_lantern_02": [
+"particles",
+"a light"
+],
+"light_de_lantern_03": [
+"a light"
+],
+"light_de_lantern_04": [
+"a light"
+],
+"light_de_lantern_05": [
+"a light"
+],
+"light_de_lantern_06": [
+"particles",
+"a light"
+],
+"light_de_lantern_07": [
+"a light"
+],
+"light_de_lantern_08": [
+"a light"
+],
+"light_de_lantern_09": [
+"a light"
+],
+"light_de_lantern_10": [
+"a light"
+],
+"light_de_lantern_11": [
+"a light"
+],
+"light_de_lantern_12": [
+"a light"
+],
+"light_de_lantern_13": [
+"a light"
+],
+"light_de_lantern_14": [
+"a light"
+],
+"light_logpile": [
+"particles",
+"a light",
+"movement"
+],
+"light_logpile10": [
+"particles",
+"a light"
+],
+"light_logpile_burnedout": [
+"a light"
+],
+"light_mh_rope_lantern": [
+"a light"
+],
+"light_om_brazier": [
+"particles",
+"a light",
+"movement"
+],
+"light_om_censure": [
+"particles",
+"a light"
+],
+"light_redware_lamp": [
+"particles",
+"a light"
+],
+"light_sconce00": [
+"particles",
+"a light"
+],
+"light_sconce10": [
+"particles",
+"a light"
+],
+"light_spear_skull00": [
+"particles",
+"a light"
+],
+"light_tikilamp": [
+"particles",
+"a light"
+],
+"light_tikitorch00": [
+"particles",
+"a light"
+],
+"light_torch10": [
+"particles",
+"a light"
+],
+"light_torch_01": [
+"particles",
+"a light"
+],
+"light_velothi_brazier": [
+"particles",
+"a light"
+],
+"w_almalexia_scimitar": [
+"particles"
+],
+"w_art_ice_mace": [
+"particles"
+],
+"w_art_longbow_shade": [
+"movement"
+],
+"w_battleaxe_daedric": [
+"a reflection"
+],
+"w_crossbow_dwemer": [
+"movement"
+],
+"w_crossbow_steel": [
+"movement"
+],
+"w_huntsman_crossbow": [
+"movement"
+],
+"w_longbow": [
+"movement"
+],
+"w_longbow_ariel": [
+"movement"
+],
+"w_longbow_bonemold": [
+"movement"
+],
+"w_longbow_daedric": [
+"movement"
+],
+"w_longbow_steel": [
+"movement"
+],
+"w_nerevarblade_flame": [
+"particles"
+],
+"w_nord_leg": [
+"movement"
+],
+"w_shortbow_chitin": [
+"movement"
+],
+"w_shortbow_steel": [
+"movement"
+],
+"w_shortsword00": [
+"a reflection"
+],
+"w_silver_claymore": [
+"a reflection"
+],
+"w_staff00": [
+"a reflection"
+]
+},
+"nobump": [
+"active_akhul_steam",
+"app_g_calcinator_01",
+"app_m_calcinator_01",
+"app_s_calcinator_01",
+"apparatus_a_alembic_01",
+"apparatus_a_calcinator_01",
+"apparatus_a_retort_01",
+"apparatus_g_alembic_01",
+"apparatus_g_retort_01",
+"apparatus_j_alembic_01",
+"apparatus_j_retort_01",
+"apparatus_m_alembic_01",
+"apparatus_m_retort_01",
+"apparatus_s_alembic_01",
+"apparatus_s_retort_01",
+"contain_trama_shrub_01",
+"contain_trama_shrub_04",
+"contain_trama_shrub_05",
+"contain_trama_shrub_06",
+"contain_tramaroot_01",
+"contain_tramaroot_02",
+"contain_tramaroot_03",
+"contain_tramaroot_04",
+"contain_tramaroot_05",
+"contain_tramaroot_06",
+"food_kwama_egg_02",
+"furn_ashl_chime_01",
+"furn_ashl_chime_02",
+"furn_ashl_chime_03",
+"furn_ashl_chime_04",
+"furn_ashl_chime_05",
+"furn_ashl_chime_06",
+"furn_ashl_chime_07",
+"furn_ashl_chime_08",
+"furn_banner_dagoth_01",
+"furn_banner_helseth_01",
+"furn_banner_helseth_02",
+"furn_banner_hlaalu_01",
+"furn_banner_imp_01",
+"furn_banner_stage_01",
+"furn_banner_tavern_01",
+"furn_banner_tavern_in",
+"furn_banner_temple_01",
+"furn_banner_temple_01_in",
+"furn_banner_temple_02",
+"furn_banner_temple_02_in",
+"furn_banner_temple_03",
+"furn_banner_temple_03_in",
+"furn_bannerd_alchemy_01",
+"furn_bannerd_alchemy_in",
+"furn_bannerd_clothing_01",
+"furn_bannerd_clothing_in",
+"furn_bannerd_danger_01",
+"furn_bannerd_goods_01",
+"furn_bannerd_goods_in",
+"furn_bannerd_wa_shop_01",
+"furn_bannerd_wa_shop_in",
+"furn_bannerd_welcome_01",
+"furn_bearskin_rug",
+"furn_bone_01",
+"furn_bone_rib_01",
+"furn_bone_skull_01",
+"furn_c_t_akatosh_01",
+"furn_c_t_apprentice_01",
+"furn_c_t_arkay_01",
+"furn_c_t_dibella_01",
+"furn_c_t_golem_01",
+"furn_c_t_julianos_01",
+"furn_c_t_kynareth_01",
+"furn_c_t_lady_01",
+"furn_c_t_lord_01",
+"furn_c_t_lover_01",
+"furn_c_t_mara_01",
+"furn_c_t_ritual_01",
+"furn_c_t_shadow_01",
+"furn_c_t_steed_01",
+"furn_c_t_stendarr_01",
+"furn_c_t_theif_01",
+"furn_c_t_tower_01",
+"furn_c_t_warrior_01",
+"furn_c_t_wizard_01",
+"furn_c_t_zenithar_01",
+"furn_chandelier_burnedout",
+"furn_com_coatofarms_01",
+"furn_com_coatofarms_02",
+"furn_com_lantern_hook",
+"furn_com_lantern_hook_02",
+"furn_com_tapestry_01",
+"furn_com_tapestry_02",
+"furn_com_tapestry_03",
+"furn_com_tapestry_04",
+"furn_com_tapestry_05",
+"furn_com_torch_ring_01",
+"furn_com_torch_ring_02",
+"furn_de_banner_book_01",
+"furn_de_banner_book_in",
+"furn_de_banner_pawn_01",
+"furn_de_banner_telvani_01",
+"furn_de_banner_telvani_in",
+"furn_de_practice_mat",
+"furn_de_rope_03",
+"furn_de_rope_04",
+"furn_de_rope_05",
+"furn_de_rope_07",
+"furn_de_shack_hook",
+"furn_de_tapestry_01",
+"furn_de_tapestry_02",
+"furn_de_tapestry_03",
+"furn_de_tapestry_04",
+"furn_de_tapestry_05",
+"furn_de_tapestry_06",
+"furn_de_tapestry_07",
+"furn_de_tapestry_08",
+"furn_de_tapestry_09",
+"furn_de_tapestry_10",
+"furn_de_tapestry_11",
+"furn_de_tapestry_12",
+"furn_de_tapestry_13",
+"furn_de_tapestry_m_01",
+"furn_hook_01",
+"furn_imp_flag_01",
+"furn_redoran_flag_01",
+"furn_redoran_flag_in",
+"furn_redwolf_rug",
+"furn_rope_hook",
+"furn_rope_hooks",
+"furn_rug_big_01",
+"furn_rug_big_02",
+"furn_rug_big_03",
+"furn_rug_big_04",
+"furn_rug_big_05",
+"furn_rug_big_06",
+"furn_rug_big_07",
+"furn_rug_big_08",
+"furn_rug_big_09",
+"furn_s_tapestry02",
+"furn_s_tapestry03",
+"furn_spinningwheel_01",
+"furn_uni_weaponrack_01",
+"furn_whitewolf_rug",
+"light_6th_candle_01",
+"light_6th_candle_02",
+"light_6th_candle_03",
+"light_6th_candle_04",
+"light_6th_candle_05",
+"light_6th_candle_06",
+"light_ashl_lantern_01",
+"light_ashl_lantern_02",
+"light_ashl_lantern_03",
+"light_ashl_lantern_04",
+"light_ashl_lantern_05",
+"light_ashl_lantern_06",
+"light_ashl_lantern_07",
+"light_buglamp_01",
+"light_com_candle_01",
+"light_com_candle_02",
+"light_com_candle_03",
+"light_com_candle_04",
+"light_com_candle_05",
+"light_com_candle_06",
+"light_com_candle_07",
+"light_com_candle_08",
+"light_com_candle_09",
+"light_com_candle_10",
+"light_com_candle_11",
+"light_com_candle_12",
+"light_com_candle_14",
+"light_com_candle_15",
+"light_com_candle_16",
+"light_com_chandelier_01",
+"light_com_chandelier_01_l",
+"light_com_chandelier_02",
+"light_com_chandelier_03",
+"light_com_chandelier_03_l",
+"light_com_chandelier_04",
+"light_com_chandelier_05",
+"light_com_chandelier_05_l",
+"light_com_chandelier_06",
+"light_com_lantern_01",
+"light_com_lantern_02",
+"light_com_sconce_01",
+"light_com_sconce_02",
+"light_com_torch_01",
+"light_com_torch_02",
+"light_de_candle_01",
+"light_de_candle_02",
+"light_de_candle_03",
+"light_de_candle_04",
+"light_de_candle_05",
+"light_de_candle_06",
+"light_de_candle_07",
+"light_de_candle_08",
+"light_de_candle_09",
+"light_de_candle_10",
+"light_de_candle_11",
+"light_de_candle_12",
+"light_de_candle_13",
+"light_de_candle_14",
+"light_de_candle_15",
+"light_de_candle_16",
+"light_de_candle_17",
+"light_de_candle_18",
+"light_de_candle_19",
+"light_de_candle_20",
+"light_de_candle_21",
+"light_de_candle_22",
+"light_de_candle_23",
+"light_de_candle_24",
+"light_de_candle_25",
+"light_de_candle_26",
+"light_de_candle_blue_01",
+"light_de_candle_blue_02",
+"light_de_candle_green_01",
+"light_de_candle_ivory_01",
+"light_de_candle_red_01",
+"light_de_candle_red_02",
+"light_de_lantern_01",
+"light_de_lantern_02",
+"light_de_lantern_03",
+"light_de_lantern_04",
+"light_de_lantern_05",
+"light_de_lantern_06",
+"light_de_lantern_07",
+"light_de_lantern_08",
+"light_de_lantern_09",
+"light_de_lantern_10",
+"light_de_lantern_11",
+"light_de_lantern_12",
+"light_de_lantern_13",
+"light_de_lantern_14",
+"light_mh_rope_lantern",
+"light_paper_lantern_01",
+"light_paper_lantern_02",
+"light_paper_lantern_off",
+"light_redware_lamp",
+"light_sconce00",
+"light_sconce10",
+"light_torch10",
+"misc_muck_shovel_01",
+"misc_pot_redware_02"
+]
+}
