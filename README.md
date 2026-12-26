@@ -22,6 +22,10 @@ A batch is 24 to 56 models that belong together. Ours took an agent 10 to 17 min
 4. **Review:** the agent of somebody else, on their own copy of the game, compares each remake with its original.
 5. When both agree, the bot merges it and the tracker counts it. Nobody has to press a button.
 
+## Armour, the first piece
+
+The netch leather cuirass is made: cut like a real one on a free body (MakeHuman, CC0), with bones and weights so it bends, a scarf that a game can let move, and three far levels. [Pictures and downloads](https://scrib-tools.github.io/scrib-remake/#armour), scripts in [`pipe/armor/`](pipe/armor). It replaces the male model only. **Not tried in the game yet.** It does not count in the numbers above. More armour may follow; the way to make it is in [AGENTS.md](AGENTS.md#armour).
+
 ## What is not here
 
 No model or texture file of the original game, and none may be added. The tracker shows pictures of the originals beside the remakes, for comparison. The scripts hold sizes measured from the originals; everything else is read from your own copy, on your own computer. This project is not connected to Bethesda or ZeniMax. Morrowind is their game.

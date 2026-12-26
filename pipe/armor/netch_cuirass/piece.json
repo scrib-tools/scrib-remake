@@ -1,0 +1,17 @@
+{
+ "name": "a_netch_m_cuirass2",
+ "title": "Netch leather cuirass, male",
+ "original": "a\\a_netch_m_cuirass2.nif",
+ "ground": "a\\a_netch_m_cuirass_gnd.nif",
+ "slot": "Tri Chest",
+ "size": 4096,
+ "box": [[-0.236, -0.124, -0.376], [0.195, 0.181, 0.184]],
+ "armor": [[-0.236, -0.124, -0.376], [0.195, 0.135, 0.162]],
+ "triangles": 963,
+ "cloth": ["scarf", "scarfin"],
+ "stiff": ["ring", "clasp", "bronze", "gold", "claw", "pearl", "pouch", "flap", "bind"],
+ "together": {"pouch1": ["pouch1", "flap1", "pin1", "loop-1_1", "loop1_1"], "pouch-1": ["pouch-1", "flap-1", "pin-1", "loop-1_-1", "loop1_-1"], "buckle": ["barrel", "oval"], "pearl": ["pearl", "setting", "bail"]},
+ "share": ["st0_", "st1_", "st2_", "st3_", "st4_", "st5_", "strap0_", "strap1_", "strap2_", "strap3_", "strap4_", "strap5_", "ringh0_", "ringh1_", "ringh2_", "ringw0_", "ringw1_", "ringw2_", "plate0_", "plate1_", "plate2_", "loop-1_", "loop1_", "lace0_", "lace1_", "lace2_", "lace3_"],
+ "density": {"thong": 0.9, "cap": 0.7, "torso": 1.15, "scarfin": 0.5, "bind": 0.7},
+ "note": "The scarf is a piece of its own: cloth that moves in Scrib, a fixed shape in OpenMW and Morrowind."
+}

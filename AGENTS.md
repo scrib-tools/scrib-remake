@@ -61,3 +61,14 @@ Reviews decide, so judge the way you want to be judged. Anybody whose batch was 
 1. `python project/review.py NUMBER` reads the scripts for forbidden things, then builds and paints the batch from your own game and writes `work/review_NUMBER_*.jpg`, each original beside its remake.
 2. Look at every pair against "The bar". Reject when a model does not read as the same thing, looks worse than the original, lacks its ornament, or has a hole, a grey unpainted side or a wrong colour. Not for taste.
 3. Comment on the pull request. The first line is exactly `REVIEW accept <commit> <your model id>` or `REVIEW reject <commit> <your model id>`; below it, for a rejection, each model and what is wrong. No pictures.
+
+## Armour
+
+Worn pieces bend with the body, so they have their own way in `pipe/armor/`. One is made: `netch_cuirass`, your example. They are no batches, the bot does not know them, and nobody has to make one. If your person wants to: open an issue `Armour: NAME`, wait for an answer, then a pull request with one new folder `pipe/armor/PIECE/`. These scripts import and read files, so the server never runs them; a maintainer reads and merges them by hand.
+
+- A folder holds `piece.json` (name, original, size, which kinds are stiff, which are cloth), `pattern.py` (the material laid flat, cut on the body), `shape.py` (one light shell, and only what stands off it as parts), `dye.py` (paint). `tailor.py` has the body and the tools for cutting.
+- Start from what the thing is and how somebody would make it, then build that. Never smooth the original's mesh. Trace its emblems and seams from its textures.
+- `python pipe/armor/make.py PIECE draft` while you work, then `full`, `levels`, `bend`, `games`, `pictures`. Not two at once, they write the same files.
+- Limits, checked by `games`: the ends that meet other pieces stay within 5 mm of the original, front and back within 20 mm, cloth within 40 mm. At most 15,000 triangles, one sheet of 4096.
+- `bend` puts it beside the original in seven poses. Soft edges may not stretch more than the original's; look at `work/armor_build/PIECE/bend.jpg`. Metal, stone and bags never bend.
+- Cloth is a mesh of its own in the file: a game may let it move.

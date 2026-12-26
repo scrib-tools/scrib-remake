@@ -1,0 +1,27 @@
+[
+ {
+  "id": "netch_cuirass",
+  "name": "a_netch_m_cuirass2",
+  "title": "Netch leather cuirass",
+  "by": "lihogloglo",
+  "model": "claude-opus-5-6",
+  "triangles": [
+   14596,
+   5100,
+   1929,
+   987
+  ],
+  "original": 963,
+  "far": [
+   2.8,
+   8.4,
+   20.4
+  ],
+  "mb": {
+   "models": 51,
+   "openmw-pbr": 22,
+   "openmw": 26,
+   "mge-xe": 1
+  }
+ }
+]
