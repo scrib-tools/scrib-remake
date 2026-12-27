@@ -87,8 +87,8 @@ def one(a):
     except Exception as e:return k,[f'{k}: {type(e).__name__} {e}'],''
 def check(k,c):
     "Reads the written files back. Returns what is wrong with them."
-    import core
-    bad=[];w=lambda s:bad.append(f'{k}: {s}');p=place(k);e=core.ORIG[k];lo,hi=np.array(e['min']),np.array(e['max']);tol=np.maximum(.003,.02*(hi-lo));relief=c.get('relief',0)
+    import core,fit
+    bad=[];w=lambda s:bad.append(f'{k}: {s}');p=place(k);e=core.ORIG[k];relief=c.get('relief',0)
     for g in GAMES:
         for s in('','_dist'):
             f=OUT/g/'meshes'/f'{p}{s}.nif'
@@ -99,7 +99,7 @@ def check(k,c):
             if s and max(n)>.8*T0:w(f'{g}: the far model has {max(n)} of {T0} triangles')
             if not s:
                 T0=max(n);v=near['v']*M
-                if (np.abs(v.min(0)-lo)>tol).any() or (np.abs(v.max(0)-hi)>tol).any():w(f'{g}: size or place is off')
+                if fit.of(k,v,e):w(f'{g}: size or place is off')
                 if (k in LIVE['nobump'])==any(q['type']=='RootCollisionNode' for q in nif.order(t)):w(f'{g}: shape to bump into')
             for b,_ in see:
                 x=b['data']['mesh'];l=np.linalg.norm(x['n'],axis=1);q=[m['tex']['file'] for r in b['props'] if r['type']=='NiTexturingProperty' for m in r['maps'] if m]

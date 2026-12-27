@@ -101,8 +101,8 @@ def main():
     for k,t in zip(K,L):
         m=re.match(r'\S+ (\d+) tris \(was \d+\) off \[(.*?)\](.*)',t)
         if not m:bad.append(t[:400]);continue
-        T=int(m[1]);n+=T;off=[abs(int(x)) for x in m[2].split(',')];e=core.ORIG[k]['size_mm'];lim=[max(3,.02*x) for x in e]*2
-        if any(o>l for o,l in zip(off,lim)):bad.append(f'{k}: off by {m[2]} mm, size {e}')
+        T=int(m[1]);n+=T;off=[abs(int(x)) for x in m[2].split(',')];e=core.ORIG[k]['size_mm']
+        if m[3].endswith(' OFF'):bad.append(f'{k}: off by {m[2]} mm, size {e}')
         if T>(12000 if k.startswith('w_') else 6000) or T<20: # weapons fill the screen in first person
             bad.append(f'{k}: {T} triangles')
         if 'INSIDE' in m[3]:bad.append(f'{k}: faces inside out')

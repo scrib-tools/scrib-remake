@@ -108,6 +108,10 @@ def sweep(name,kind,P_,prof,ends=(0,0)):
   n_=np.array([d[1],-d[0]]);m=-ends[0] if i==0 else ends[1] if i==len(P_)-1 else 0;xy=p+pr[:,:1]*(n_+m*d);o.append(np.column_stack([xy,pr[:,1]]))
  rings(name,kind,o,grain='v')
 def tiers(name,kind,cx,cy,R_,b=4.):loft(name,kind,[(a,c,z,cx,cy) for a,c,z in R_],b)
+def grow():
+ "Pieces that share a place differ in length: the place is as large as the largest of them, or the longer ones run off the sheet."
+ for uv,k in zip(U,S):
+  for a,b in uv:isl[k]['w']=max(isl[k]['w'],float(a));isl[k]['h']=max(isl[k]['h'],float(b))
 # -- the colony's shop shelves: boards from their measured footprints
 def turn(a):return cos(radians(a)),sin(radians(a))
 def colony():
@@ -144,6 +148,7 @@ def colony():
    L=1306.;ang=radians(90-34.5*sg);u=(cos(ang)*c,cos(ang)*s,sin(ang));n_=(s,-c,0);v=np.cross(n_,u);block(f'cr{j}','door',(-L/2,-46,0),(L/2,46,14+3*j),5,Fr((-653,2404-6,1276),u,v))
   Q=curve([(-498,-30,1220),(-505,-62,1250),(-507,-74,1364),(-505,-62,1480),(-498,-30,1510)],3);rod('pull','iron',[f(*q) for q in Q],9,8)
   for z in(1210,1520):plate(f'pp{z}','iron',ring(52,60,10,3),6,Fr(f(-498,-27,z),(c,s,0),(0,0,1)),1.5)
+ grow()
 def cshelf():
  planks('top','wood',[(-P.x,-P.y),(P.x,-P.y),(P.x,P.y),(-P.x,P.y)],263,300,2,b=7,cuts=(-P.y,.08*P.y,P.y),gap=1.2)
  for s in(-1,1):slat(f'arm{s}','arm',runs([(240,268),(240,-292)],[(240,-300),(121,-299)],[(121,-299),(91,-290),(67,-271),(57,-234)],[(57,-234),(28,-220)],[(28,-220),(39,-123),(32,-40),(10,38),(-27,128),(-65,169),(-133,195)],[(-133,195),(-168,210),(-186,240),(-190,268)],n=2,tol=1.)+np.array([0,P.dy]) if 0 else [(y+P.dy,z) for y,z in runs([(240,-300),(121,-299)],[(121,-299),(91,-290),(67,-271),(57,-234)],[(57,-234),(28,-220)],[(28,-220),(39,-123),(32,-40),(10,38),(-27,128),(-65,169),(-133,195)],[(-133,195),(-168,210),(-186,240),(-190,268)],[(-190,268),(240,268)],n=2,tol=1.)],s*P.bx-P.hw,s*P.bx+P.hw,5,'x')
@@ -194,6 +199,7 @@ def winer():
   for i,c in enumerate(C_):
    q=np.array([(-x0,c-sg*k*x0-18),(x0,c+sg*k*x0-18),(x0,c+sg*k*x0+18),(-x0,c-sg*k*x0+18)]);q=clip_(clip_(q,(0,1),z0),(0,-1),z0)
    if len(q)>2 and np.ptp(q[:,0])>60:slat(f'{nm}{i}','lath',q,y0,200,5,up=0)
+ grow()
 def rshelf():
  L=P.L if P.L!=1 else [(-579,-1292),(-609,-1274),(-642,-1207),(-664,-1102),(-664,1103),(-643,1206),(-609,1274),(-579,1292),(179,1292),(209,1274),(242,1207),(264,1103),(264,-1102),(243,-1206),(209,-1274),(179,-1292)]
  L=np.array(L+L[:1],float);z0,z1=P.z;h=z1-z0;I=lambda d:inset_(L,d) if d else L;R_=[np.column_stack([I(d),np.full(len(L),z0+h*f)]) for d,f in((16,0),(5,.06),(0,.16),(0,.30),(7,.35),(7,.41),(0,.46),(0,.62),(7,.67),(7,.72),(1,.77),(4,.92),(16,1.))]

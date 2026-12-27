@@ -1,7 +1,7 @@
 """Tests of the .nif writer, the far levels and the .dds writer; needs neither the game nor the kit. The two sums belong to files that Greatness7's Rust library (github.com/Greatness7/tes3, e61ad14) read and wrote again with the same bytes."""
 import hashlib,sys,tempfile
 from pathlib import Path
-R=Path(__file__).resolve().parent.parent;sys.path[:0]=[str(R/'pipe')];import numpy as np,nif,far,dds
+R=Path(__file__).resolve().parent.parent;sys.path[:0]=[str(R/'pipe')];import numpy as np,nif,far,dds,fit
 def ball(n=24):
     a,b=np.meshgrid(np.arange(n+1)/n,np.arange(n//2+1)/(n//2));v=np.stack([np.cos(a*2*np.pi)*np.sin(b*np.pi),np.sin(a*2*np.pi)*np.sin(b*np.pi),-np.cos(b*np.pi)],-1).reshape(-1,3).round(6);w=n+1;f=np.array([t for i in range(n//2) for j in range(n) for t in((i*w+j,i*w+j+1,i*w+w+j+1),(i*w+j,i*w+w+j+1,i*w+w+j))]);return dict(v=v,n=v,uv=np.stack([a,b],-1).reshape(-1,2),f=f)
 def plain():
@@ -21,4 +21,10 @@ if __name__=='__main__':
         for k in('BC1','BC3','BC5'):p=Path(d)/'a.dds';dds.write(p,a,k);assert dds.info(p)==(32,64,7,k)
         from PIL import Image
         f=np.zeros((16,16,3),'u1')+np.array([200,90,30],'u1');dds.write(p,f,'BC1','colour');assert np.abs(np.array(Image.open(p).convert('RGB')).astype(int)-f).max()<9
+    # size and place: a true circle in place of the original's ten corners passes, a model that is really off does not
+    t=np.arange(360)*np.pi/180;ring=lambda rx,ry,z=(0,.4):np.array([[rx*np.cos(a),ry*np.sin(a),h] for a in t for h in z])
+    o=dict(min=[-.4,-.3804,0],max=[.4,.3804,.4],turned=.4);assert not fit.off(o,ring(.4,.4));assert fit.off(dict(o,turned=None),ring(.4,.4))
+    assert fit.off(o,ring(.432,.432));assert fit.off(o,ring(.4,.36));assert fit.off(o,ring(.4,.4,(-.039,.4)))
+    o=dict(min=[-.02,-1,-.02],max=[.02,1,.02]);assert not fit.off(o,ring(.0245,1,(-.0245,.0245)));assert fit.off(o,ring(.027,1,(-.02,.02)));assert fit.off(o,ring(.02,.956,(-.02,.02)))
+    o=dict(min=[-.3,-.3,0],max=[.3,.3,.4]);assert fit.off(o,ring(.32,.3))
     print('export: ok')

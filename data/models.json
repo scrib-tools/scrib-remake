@@ -77,7 +77,8 @@
 764.0,
 1619.0
 ],
-"placed": 1547
+"placed": 1547,
+"turned": 0.4018
 },
 "light_tikitorch00": {
 "model": "l\\light_tikitorch00.nif",
@@ -97,7 +98,8 @@
 197.0,
 1666.0
 ],
-"placed": 1457
+"placed": 1457,
+"turned": 0.0986
 },
 "contain_barrel_01": {
 "model": "o\\contain_barrel_01.nif",
@@ -117,7 +119,8 @@
 812.0,
 952.0
 ],
-"placed": 1408
+"placed": 1408,
+"turned": 0.4184
 },
 "contain_com_basket_01": {
 "model": "o\\contain_com_basket_01.nif",
@@ -257,7 +260,8 @@
 148.0,
 212.0
 ],
-"placed": 725
+"placed": 725,
+"turned": 0.0926
 },
 "misc_com_bottle_05": {
 "model": "m\\misc_com_bottle_05.nif",
@@ -277,7 +281,8 @@
 126.0,
 483.0
 ],
-"placed": 717
+"placed": 717,
+"turned": 0.0661
 },
 "contain_crate_02": {
 "model": "o\\contain_crate_02.nif",
@@ -357,7 +362,8 @@
 126.0,
 483.0
 ],
-"placed": 622
+"placed": 622,
+"turned": 0.0661
 },
 "misc_com_bottle_08": {
 "model": "m\\misc_com_bottle_08.nif",
@@ -377,7 +383,8 @@
 126.0,
 483.0
 ],
-"placed": 605
+"placed": 605,
+"turned": 0.0661
 },
 "furn_de_chair_02": {
 "model": "f\\furn_de_chair_02.nif",
@@ -437,7 +444,8 @@
 126.0,
 457.0
 ],
-"placed": 564
+"placed": 564,
+"turned": 0.0661
 },
 "light_de_lamp_03": {
 "model": "l\\light_de_lamp_03.nif",
@@ -517,7 +525,8 @@
 429.0,
 172.0
 ],
-"placed": 495
+"placed": 495,
+"turned": 0.2257
 },
 "misc_com_wood_knife": {
 "model": "m\\misc_com_wood_knife.nif",
@@ -557,7 +566,8 @@
 280.0,
 453.0
 ],
-"placed": 458
+"placed": 458,
+"turned": 0.1474
 },
 "misc_com_wood_fork": {
 "model": "m\\misc_com_wood_fork.nif",
@@ -637,7 +647,8 @@
 132.0,
 176.0
 ],
-"placed": 436
+"placed": 436,
+"turned": 0.0659
 },
 "light_torch10": {
 "model": "l\\light_torch10.nif",
@@ -677,7 +688,8 @@
 367.0,
 42.0
 ],
-"placed": 429
+"placed": 429,
+"turned": 0.1837
 },
 "misc_com_bottle_10": {
 "model": "m\\misc_com_bottle_10.nif",
@@ -697,7 +709,8 @@
 202.0,
 511.0
 ],
-"placed": 426
+"placed": 426,
+"turned": 0.1064
 },
 "text_octavo_07": {
 "model": "m\\text_octavo_07.nif",
@@ -757,7 +770,8 @@
 126.0,
 457.0
 ],
-"placed": 411
+"placed": 411,
+"turned": 0.0661
 },
 "contain_urn_03": {
 "model": "o\\contain_urn_03.nif",
@@ -777,7 +791,8 @@
 764.0,
 1190.0
 ],
-"placed": 401
+"placed": 401,
+"turned": 0.4018
 },
 "contain_com_chest_02": {
 "model": "o\\contain_com_chest_02.nif",
@@ -837,7 +852,8 @@
 280.0,
 453.0
 ],
-"placed": 397
+"placed": 397,
+"turned": 0.1474
 },
 "misc_redware_cup": {
 "model": "m\\misc_redware_cup.nif",
@@ -857,7 +873,8 @@
 146.0,
 143.0
 ],
-"placed": 390
+"placed": 390,
+"turned": 0.0765
 },
 "text_octavo_03": {
 "model": "m\\text_octavo_03.nif",
@@ -897,7 +914,8 @@
 202.0,
 511.0
 ],
-"placed": 387
+"placed": 387,
+"turned": 0.1064
 },
 "misc_com_wood_spoon_01": {
 "model": "m\\misc_com_wood_spoon_01.nif",
@@ -997,7 +1015,8 @@
 235.0,
 337.0
 ],
-"placed": 339
+"placed": 339,
+"turned": 0.1238
 },
 "misc_glass_green_01": {
 "model": "m\\misc_glass_green_01.nif",
@@ -1017,7 +1036,8 @@
 145.0,
 272.0
 ],
-"placed": 336
+"placed": 336,
+"turned": 0.0762
 },
 "misc_com_bottle_15": {
 "model": "m\\misc_com_bottle_15.nif",
@@ -1037,7 +1057,8 @@
 202.0,
 511.0
 ],
-"placed": 336
+"placed": 336,
+"turned": 0.1064
 },
 "misc_bowl_redware_02": {
 "model": "m\\misc_bowl_redware_02.nif",
@@ -1057,7 +1078,8 @@
 399.0,
 113.0
 ],
-"placed": 336
+"placed": 336,
+"turned": 0.2045
 },
 "light_com_candle_07": {
 "model": "l\\light_com_candle_07.nif",
@@ -1097,7 +1119,8 @@
 126.0,
 457.0
 ],
-"placed": 332
+"placed": 332,
+"turned": 0.0661
 },
 "contain_barrel10": {
 "model": "o\\contain_barrel10.nif",
@@ -1117,7 +1140,8 @@
 880.0,
 1210.0
 ],
-"placed": 313
+"placed": 313,
+"turned": 0.44
 },
 "furn_de_bookshelf_01": {
 "model": "f\\furn_de_bookshelf_01.nif",
@@ -1257,7 +1281,8 @@
 280.0,
 453.0
 ],
-"placed": 300
+"placed": 300,
+"turned": 0.1474
 },
 "misc_de_pitcher_01": {
 "model": "m\\misc_de_pitcher_01.nif",
@@ -1277,7 +1302,8 @@
 212.0,
 398.0
 ],
-"placed": 298
+"placed": 298,
+"turned": 0.1277
 },
 "misc_bowl_redware_03": {
 "model": "m\\misc_bowl_redware_03.nif",
@@ -1297,7 +1323,8 @@
 167.0,
 129.0
 ],
-"placed": 290
+"placed": 290,
+"turned": 0.0878
 },
 "light_de_candle_07": {
 "model": "l\\light_de_candle_07.nif",
@@ -1317,7 +1344,8 @@
 224.0,
 207.0
 ],
-"placed": 288
+"placed": 288,
+"turned": 0.1121
 },
 "misc_com_silverware_fork": {
 "model": "m\\misc_com_silverware_fork.nif",
@@ -1357,7 +1385,8 @@
 135.0,
 189.0
 ],
-"placed": 284
+"placed": 284,
+"turned": 0.0707
 },
 "misc_com_metal_plate_04": {
 "model": "m\\misc_com_metal_plate_04.nif",
@@ -1377,7 +1406,8 @@
 338.0,
 42.0
 ],
-"placed": 282
+"placed": 282,
+"turned": 0.1689
 },
 "contain_urn_04": {
 "model": "o\\contain_urn_04.nif",
@@ -1397,7 +1427,8 @@
 677.0,
 1262.0
 ],
-"placed": 279
+"placed": 279,
+"turned": 0.3557
 },
 "w_steel_arrow": {
 "model": "w\\w_steel_arrow.nif",
@@ -2337,7 +2368,8 @@
 200.0,
 5791.0
 ],
-"placed": 573
+"placed": 573,
+"turned": 0.0999
 },
 "furn_shell00": {
 "model": "f\\furn_shell00.nif",
@@ -2697,7 +2729,8 @@
 894.0,
 595.0
 ],
-"placed": 316
+"placed": 316,
+"turned": 0.4472
 },
 "food_kwama_egg_01": {
 "model": "f\\food_kwama_egg_01.nif",
@@ -2737,7 +2770,8 @@
 61.0,
 62.0
 ],
-"placed": 310
+"placed": 310,
+"turned": 0.032
 },
 "furn_de_tapestry_05": {
 "model": "f\\furn_de_tapestry_05.nif",
@@ -2857,7 +2891,8 @@
 136.0,
 184.0
 ],
-"placed": 274
+"placed": 274,
+"turned": 0.0679
 },
 "misc_com_bottle_09": {
 "model": "m\\misc_com_bottle_09.nif",
@@ -2877,7 +2912,8 @@
 166.0,
 448.0
 ],
-"placed": 273
+"placed": 273,
+"turned": 0.0875
 },
 "misc_pot_redware_01": {
 "model": "m\\misc_pot_redware_01.nif",
@@ -2897,7 +2933,8 @@
 204.0,
 335.0
 ],
-"placed": 272
+"placed": 272,
+"turned": 0.1071
 },
 "misc_com_silverware_knife": {
 "model": "m\\misc_com_silverware_knife.nif",
@@ -2937,7 +2974,8 @@
 204.0,
 324.0
 ],
-"placed": 266
+"placed": 266,
+"turned": 0.1071
 },
 "light_de_lamp_05": {
 "model": "l\\light_de_lamp_05.nif",
@@ -2977,7 +3015,8 @@
 224.0,
 470.0
 ],
-"placed": 263
+"placed": 263,
+"turned": 0.118
 },
 "contain_chest_small_01": {
 "model": "o\\contain_chest_small_01.nif",
@@ -3017,7 +3056,8 @@
 120.0,
 171.0
 ],
-"placed": 258
+"placed": 258,
+"turned": 0.0626
 },
 "text_scroll_01": {
 "model": "m\\text_scroll_01.nif",
@@ -3057,7 +3097,8 @@
 204.0,
 364.0
 ],
-"placed": 255
+"placed": 255,
+"turned": 0.1071
 },
 "light_de_lantern_06": {
 "model": "l\\light_de_lantern_06.nif",
@@ -3077,7 +3118,8 @@
 244.0,
 445.0
 ],
-"placed": 250
+"placed": 250,
+"turned": 0.1222
 },
 "misc_bowl_orange_green_01": {
 "model": "m\\misc_bowl_orange_green_01.nif",
@@ -3097,7 +3139,8 @@
 357.0,
 199.0
 ],
-"placed": 249
+"placed": 249,
+"turned": 0.1879
 },
 "misc_pot_glass_peach_01": {
 "model": "m\\misc_pot_glass_peach_01.nif",
@@ -3117,7 +3160,8 @@
 158.0,
 129.0
 ],
-"placed": 248
+"placed": 248,
+"turned": 0.083
 },
 "misc_com_metal_goblet_02": {
 "model": "m\\misc_com_metal_goblet_02.nif",
@@ -3137,7 +3181,8 @@
 124.0,
 185.0
 ],
-"placed": 248
+"placed": 248,
+"turned": 0.065
 },
 "light_com_torch_01": {
 "model": "l\\light_com_torch_01.nif",
@@ -3197,7 +3242,8 @@
 124.0,
 188.0
 ],
-"placed": 247
+"placed": 247,
+"turned": 0.065
 },
 "contain_urn_01": {
 "model": "o\\contain_urn_01.nif",
@@ -3257,7 +3303,8 @@
 502.0,
 142.0
 ],
-"placed": 237
+"placed": 237,
+"turned": 0.2577
 },
 "misc_glass_yellow_01": {
 "model": "m\\misc_glass_yellow_01.nif",
@@ -3277,7 +3324,8 @@
 145.0,
 267.0
 ],
-"placed": 236
+"placed": 236,
+"turned": 0.0762
 },
 "furn_de_bookshelf_02": {
 "model": "f\\furn_de_bookshelf_02.nif",
@@ -3477,7 +3525,8 @@
 142.0,
 372.0
 ],
-"placed": 220
+"placed": 220,
+"turned": 0.0747
 },
 "light_com_lamp_01": {
 "model": "l\\light_com_lamp_01.nif",
@@ -3517,7 +3566,8 @@
 132.0,
 176.0
 ],
-"placed": 219
+"placed": 219,
+"turned": 0.0659
 },
 "furn_com_bench_02": {
 "model": "f\\furn_com_bench_02.nif",
@@ -3617,7 +3667,8 @@
 136.0,
 183.0
 ],
-"placed": 213
+"placed": 213,
+"turned": 0.0679
 },
 "misc_potion_quality_01": {
 "model": "m\\misc_potion_quality_01.nif",
@@ -3637,7 +3688,8 @@
 131.0,
 368.0
 ],
-"placed": 212
+"placed": 212,
+"turned": 0.0671
 },
 "misc_pot_blue_02": {
 "model": "m\\misc_pot_blue_02.nif",
@@ -3657,7 +3709,8 @@
 358.0,
 302.0
 ],
-"placed": 210
+"placed": 210,
+"turned": 0.1883
 },
 "furn_rug_big_07": {
 "model": "f\\furn_rug_big_07.nif",
@@ -3697,7 +3750,8 @@
 806.0,
 1666.0
 ],
-"placed": 204
+"placed": 204,
+"turned": 0.4236
 },
 "furn_dae_rubble_01a": {
 "model": "f\\furn_dae_rubble_01a.nif",
@@ -3777,7 +3831,8 @@
 544.0,
 642.0
 ],
-"placed": 197
+"placed": 197,
+"turned": 0.2858
 },
 "furn_bannerpost_02": {
 "model": "f\\furn_bannerpost_02.nif",
@@ -3837,7 +3892,8 @@
 166.0,
 448.0
 ],
-"placed": 196
+"placed": 196,
+"turned": 0.0875
 },
 "light_de_candle_09": {
 "model": "l\\light_de_candle_09.nif",
@@ -3877,7 +3933,8 @@
 215.0,
 465.0
 ],
-"placed": 195
+"placed": 195,
+"turned": 0.1131
 },
 "misc_de_goblet_01": {
 "model": "m\\misc_de_goblet_01.nif",
@@ -3897,7 +3954,8 @@
 131.0,
 188.0
 ],
-"placed": 194
+"placed": 194,
+"turned": 0.0655
 },
 "contain_tramaroot_03": {
 "model": "o\\contain_tramaroot_03.nif",
@@ -3937,7 +3995,8 @@
 162.0,
 410.0
 ],
-"placed": 187
+"placed": 187,
+"turned": 0.085
 },
 "misc_com_bottle_13": {
 "model": "m\\misc_com_bottle_13.nif",
@@ -3957,7 +4016,8 @@
 166.0,
 448.0
 ],
-"placed": 185
+"placed": 185,
+"turned": 0.0875
 },
 "furn_de_bench_01": {
 "model": "f\\furn_de_bench_01.nif",
@@ -3997,7 +4057,8 @@
 726.0,
 1069.0
 ],
-"placed": 185
+"placed": 185,
+"turned": 0.3849
 },
 "furn_wallscreen_02": {
 "model": "f\\furn_wallscreen_02.nif",
@@ -4037,7 +4098,8 @@
 246.0,
 374.0
 ],
-"placed": 183
+"placed": 183,
+"turned": 0.1238
 },
 "misc_potion_standard_01": {
 "model": "m\\misc_potion_standard_01.nif",
@@ -4057,7 +4119,8 @@
 162.0,
 410.0
 ],
-"placed": 183
+"placed": 183,
+"turned": 0.085
 },
 "contain_tramaroot_01": {
 "model": "o\\contain_tramaroot_01.nif",
@@ -4117,7 +4180,8 @@
 1035.0,
 888.0
 ],
-"placed": 182
+"placed": 182,
+"turned": 0.5181
 },
 "light_spear_skull00": {
 "model": "l\\light_spear_skull00.nif",
@@ -4257,7 +4321,8 @@
 131.0,
 188.0
 ],
-"placed": 178
+"placed": 178,
+"turned": 0.0655
 },
 "furn_de_table_01": {
 "model": "f\\furn_de_table_01.nif",
@@ -4337,7 +4402,8 @@
 275.0,
 76.0
 ],
-"placed": 174
+"placed": 174,
+"turned": 0.1446
 },
 "furn_pathspear_03": {
 "model": "f\\furn_pathspear_03.nif",
@@ -4377,7 +4443,8 @@
 224.0,
 207.0
 ],
-"placed": 169
+"placed": 169,
+"turned": 0.1121
 },
 "furn_de_bench_03": {
 "model": "f\\furn_de_bench_03.nif",
@@ -4417,7 +4484,8 @@
 2470.0,
 181.0
 ],
-"placed": 169
+"placed": 169,
+"turned": 1.2541
 },
 "misc_de_goblet_05": {
 "model": "m\\misc_de_goblet_05.nif",
@@ -4437,7 +4505,8 @@
 131.0,
 188.0
 ],
-"placed": 168
+"placed": 168,
+"turned": 0.0655
 },
 "misc_com_wood_bowl_02": {
 "model": "m\\misc_com_wood_bowl_02.nif",
@@ -4457,7 +4526,8 @@
 275.0,
 76.0
 ],
-"placed": 168
+"placed": 168,
+"turned": 0.1446
 },
 "light_com_lantern_02": {
 "model": "l\\light_com_lantern_02.nif",
@@ -4537,7 +4607,8 @@
 204.0,
 363.0
 ],
-"placed": 164
+"placed": 164,
+"turned": 0.1071
 },
 "misc_bowl_bugdesign_01": {
 "model": "m\\misc_bowl_bugdesign_01.nif",
@@ -4577,7 +4648,8 @@
 132.0,
 176.0
 ],
-"placed": 160
+"placed": 160,
+"turned": 0.0659
 },
 "misc_skull00": {
 "model": "m\\misc_skull00.nif",
@@ -4637,7 +4709,8 @@
 914.0,
 1210.0
 ],
-"placed": 157
+"placed": 157,
+"turned": 0.4572
 },
 "potion_local_liquor_01": {
 "model": "n\\potion_local_liquor_01.nif",
@@ -4657,7 +4730,8 @@
 235.0,
 337.0
 ],
-"placed": 156
+"placed": 156,
+"turned": 0.1238
 },
 "furn_com_lantern_hook": {
 "model": "f\\furn_com_lantern_hook.nif",
@@ -4757,7 +4831,8 @@
 203.0,
 2454.0
 ],
-"placed": 150
+"placed": 150,
+"turned": 0.1071
 },
 "furn_de_ex_table_02": {
 "model": "f\\furn_de_ex_table_02.nif",
@@ -4797,7 +4872,8 @@
 204.0,
 159.0
 ],
-"placed": 146
+"placed": 146,
+"turned": 0.1071
 },
 "misc_dwrv_gear00": {
 "model": "m\\misc_dwrv_gear00.nif",
@@ -4897,7 +4973,8 @@
 224.0,
 470.0
 ],
-"placed": 141
+"placed": 141,
+"turned": 0.118
 },
 "light_de_candle_02": {
 "model": "l\\light_de_candle_02.nif",
@@ -4977,7 +5054,8 @@
 122.0,
 232.0
 ],
-"placed": 139
+"placed": 139,
+"turned": 0.0643
 },
 "light_de_lamp_06": {
 "model": "l\\light_de_lamp_06.nif",
@@ -5077,7 +5155,8 @@
 94.0,
 407.0
 ],
-"placed": 135
+"placed": 135,
+"turned": 0.0471
 },
 "furn_imp_stoneblock_01": {
 "model": "f\\furn_imp_stoneblock_01.nif",
@@ -5137,7 +5216,8 @@
 328.0,
 480.0
 ],
-"placed": 134
+"placed": 134,
+"turned": 0.1727
 },
 "light_de_lantern_02": {
 "model": "l\\light_de_lantern_02.nif",
@@ -5157,7 +5237,8 @@
 244.0,
 445.0
 ],
-"placed": 134
+"placed": 134,
+"turned": 0.1222
 },
 "misc_redware_vase": {
 "model": "m\\misc_redware_vase.nif",
@@ -5177,7 +5258,8 @@
 283.0,
 532.0
 ],
-"placed": 133
+"placed": 133,
+"turned": 0.1486
 },
 "furn_de_tapestry_11": {
 "model": "f\\furn_de_tapestry_11.nif",
@@ -5277,7 +5359,8 @@
 151.0,
 462.0
 ],
-"placed": 129
+"placed": 129,
+"turned": 0.0792
 },
 "misc_de_goblet_09": {
 "model": "m\\misc_de_goblet_09.nif",
@@ -5297,7 +5380,8 @@
 136.0,
 184.0
 ],
-"placed": 129
+"placed": 129,
+"turned": 0.0679
 },
 "potion_comberry_wine_01": {
 "model": "n\\potion_comberry_wine_01.nif",
@@ -5317,7 +5401,8 @@
 235.0,
 374.0
 ],
-"placed": 128
+"placed": 128,
+"turned": 0.1238
 },
 "misc_uni_pillow_02": {
 "model": "m\\misc_uni_pillow_02.nif",
@@ -5497,7 +5582,8 @@
 106.0,
 193.0
 ],
-"placed": 117
+"placed": 117,
+"turned": 0.0558
 },
 "light_com_candle_01": {
 "model": "l\\light_com_candle_01.nif",
@@ -5537,7 +5623,8 @@
 1789.0,
 1090.0
 ],
-"placed": 116
+"placed": 116,
+"turned": 0.8944
 },
 "furn_dwrv_fitting20": {
 "model": "f\\furn_dwrv_fitting20.nif",
@@ -5557,7 +5644,8 @@
 527.0,
 1041.0
 ],
-"placed": 116
+"placed": 116,
+"turned": 0.2636
 },
 "contain_de_drawers_01": {
 "model": "o\\contain_de_drawers_01.nif",
@@ -5597,7 +5685,8 @@
 275.0,
 75.0
 ],
-"placed": 114
+"placed": 114,
+"turned": 0.1446
 },
 "furn_de_table_08": {
 "model": "f\\furn_de_table_08.nif",
@@ -5717,7 +5806,8 @@
 61.0,
 132.0
 ],
-"placed": 111
+"placed": 111,
+"turned": 0.032
 },
 "furn_rug_big_02": {
 "model": "f\\furn_rug_big_02.nif",
@@ -5937,7 +6027,8 @@
 122.0,
 305.0
 ],
-"placed": 102
+"placed": 102,
+"turned": 0.0643
 },
 "furn_de_bench_04": {
 "model": "f\\furn_de_bench_04.nif",
@@ -5997,7 +6088,8 @@
 606.0,
 345.0
 ],
-"placed": 101
+"placed": 101,
+"turned": 0.3109
 },
 "light_com_lantern_01": {
 "model": "l\\light_com_lantern_01.nif",
@@ -6077,7 +6169,8 @@
 328.0,
 48.0
 ],
-"placed": 99
+"placed": 99,
+"turned": 0.1723
 },
 "misc_de_basket_01": {
 "model": "m\\misc_de_basket_01.nif",
@@ -6337,7 +6430,8 @@
 458.0,
 163.0
 ],
-"placed": 90
+"placed": 90,
+"turned": 0.2407
 },
 "active_de_bed_30": {
 "model": "f\\active_de_bed_30.nif",
@@ -6417,7 +6511,8 @@
 544.0,
 642.0
 ],
-"placed": 87
+"placed": 87,
+"turned": 0.2858
 },
 "furn_ashpit_01": {
 "model": "f\\furn_ashpit_01.nif",
@@ -6437,7 +6532,8 @@
 4940.0,
 362.0
 ],
-"placed": 87
+"placed": 87,
+"turned": 2.5083
 },
 "contain_trama_shrub_01": {
 "model": "o\\contain_trama_shrub_01.nif",
@@ -6477,7 +6573,8 @@
 468.0,
 166.0
 ],
-"placed": 86
+"placed": 86,
+"turned": 0.246
 },
 "furn_de_table_03": {
 "model": "f\\furn_de_table_03.nif",
@@ -6537,7 +6634,8 @@
 92.0,
 369.0
 ],
-"placed": 85
+"placed": 85,
+"turned": 0.0458
 },
 "furn_dwrv_stool10": {
 "model": "f\\furn_dwrv_stool10.nif",
@@ -6717,7 +6815,8 @@
 342.0,
 256.0
 ],
-"placed": 81
+"placed": 81,
+"turned": 0.1799
 },
 "text_folio_02": {
 "model": "m\\text_folio_02.nif",
@@ -6877,7 +6976,8 @@
 92.0,
 369.0
 ],
-"placed": 79
+"placed": 79,
+"turned": 0.0458
 },
 "furn_com_table_03": {
 "model": "f\\furn_com_table_03.nif",
@@ -6897,7 +6997,8 @@
 1948.0,
 791.0
 ],
-"placed": 78
+"placed": 78,
+"turned": 0.974
 },
 "contain_dwrv_barrel10": {
 "model": "o\\contain_dwrv_barrel10.nif",
@@ -6917,7 +7018,8 @@
 914.0,
 606.0
 ],
-"placed": 77
+"placed": 77,
+"turned": 0.4572
 },
 "light_de_candle_04": {
 "model": "l\\light_de_candle_04.nif",
@@ -7077,7 +7179,8 @@
 92.0,
 285.0
 ],
-"placed": 75
+"placed": 75,
+"turned": 0.0485
 },
 "ingred_6th_corpusmeat_06": {
 "model": "n\\ingred_6th_corpusmeat_06.nif",
@@ -7137,7 +7240,8 @@
 117.0,
 152.0
 ],
-"placed": 74
+"placed": 74,
+"turned": 0.0614
 },
 "furn_rug_big_03": {
 "model": "f\\furn_rug_big_03.nif",
@@ -7217,7 +7321,8 @@
 204.0,
 479.0
 ],
-"placed": 70
+"placed": 70,
+"turned": 0.1071
 },
 "misc_com_plate_08": {
 "model": "m\\misc_com_plate_08.nif",
@@ -7237,7 +7342,8 @@
 347.0,
 38.0
 ],
-"placed": 70
+"placed": 70,
+"turned": 0.1736
 },
 "misc_bowl_white_01": {
 "model": "m\\misc_bowl_white_01.nif",
@@ -7257,7 +7363,8 @@
 846.0,
 333.0
 ],
-"placed": 69
+"placed": 69,
+"turned": 0.4232
 },
 "ingred_crabmeat_01": {
 "model": "n\\ingred_crabmeat_01.nif",
@@ -7337,7 +7444,8 @@
 361.0,
 46.0
 ],
-"placed": 66
+"placed": 66,
+"turned": 0.1806
 },
 "ingred_marshmerrow_01": {
 "model": "n\\ingred_marshmerrow_01.nif",
@@ -7477,7 +7585,8 @@
 910.0,
 499.0
 ],
-"placed": 64
+"placed": 64,
+"turned": 0.455
 },
 "furn_banner_temple_02_in": {
 "model": "f\\furn_banner_temple_02_in.nif",
@@ -7557,7 +7666,8 @@
 68.0,
 50.0
 ],
-"placed": 63
+"placed": 63,
+"turned": 0.0339
 },
 "misc_silverware_bowl": {
 "model": "m\\misc_silverware_bowl.nif",
@@ -7577,7 +7687,8 @@
 211.0,
 84.0
 ],
-"placed": 63
+"placed": 63,
+"turned": 0.1111
 },
 "misc_dwrv_coin00": {
 "model": "m\\misc_dwrv_coin00.nif",
@@ -7697,7 +7808,8 @@
 1244.0,
 388.0
 ],
-"placed": 62
+"placed": 62,
+"turned": 0.622
 },
 "furn_basket_01": {
 "model": "f\\furn_basket_01.nif",
@@ -7817,7 +7929,8 @@
 3574.0,
 1243.0
 ],
-"placed": 60
+"placed": 60,
+"turned": 1.8146
 },
 "ingred_comberry_01": {
 "model": "n\\ingred_comberry_01.nif",
@@ -7857,7 +7970,8 @@
 275.0,
 76.0
 ],
-"placed": 59
+"placed": 59,
+"turned": 0.1446
 },
 "furn_de_lecturn": {
 "model": "f\\furn_de_lecturn.nif",
@@ -8177,7 +8291,8 @@
 203.0,
 444.0
 ],
-"placed": 54
+"placed": 54,
+"turned": 0.129
 },
 "light_com_candle_05": {
 "model": "l\\light_com_candle_05.nif",
@@ -8277,7 +8392,8 @@
 349.0,
 29.0
 ],
-"placed": 53
+"placed": 53,
+"turned": 0.1744
 },
 "misc_quill": {
 "model": "m\\misc_quill.nif",
@@ -8317,7 +8433,8 @@
 191.0,
 157.0
 ],
-"placed": 53
+"placed": 53,
+"turned": 0.0955
 },
 "furn_de_table_09": {
 "model": "f\\furn_de_table_09.nif",
@@ -8417,7 +8534,8 @@
 134.0,
 64.0
 ],
-"placed": 51
+"placed": 51,
+"turned": 0.0704
 },
 "ingred_6th_corpusmeat_01": {
 "model": "n\\ingred_6th_corpusmeat_01.nif",
@@ -8497,7 +8615,8 @@
 122.0,
 273.0
 ],
-"placed": 50
+"placed": 50,
+"turned": 0.0643
 },
 "misc_com_plate_05": {
 "model": "m\\misc_com_plate_05.nif",
@@ -8517,7 +8636,8 @@
 325.0,
 29.0
 ],
-"placed": 50
+"placed": 50,
+"turned": 0.1625
 },
 "misc_com_plate_03": {
 "model": "m\\misc_com_plate_03.nif",
@@ -8537,7 +8657,8 @@
 361.0,
 46.0
 ],
-"placed": 50
+"placed": 50,
+"turned": 0.1806
 },
 "misc_com_metal_plate_07": {
 "model": "m\\misc_com_metal_plate_07.nif",
@@ -8557,7 +8678,8 @@
 360.0,
 43.0
 ],
-"placed": 50
+"placed": 50,
+"turned": 0.1802
 },
 "furn_de_tapestry_08": {
 "model": "f\\furn_de_tapestry_08.nif",
@@ -8837,7 +8959,8 @@
 349.0,
 35.0
 ],
-"placed": 47
+"placed": 47,
+"turned": 0.1744
 },
 "misc_dwrv_goblet10": {
 "model": "m\\misc_dwrv_goblet10.nif",
@@ -8857,7 +8980,8 @@
 132.0,
 176.0
 ],
-"placed": 47
+"placed": 47,
+"turned": 0.0659
 },
 "misc_com_wood_bowl_05": {
 "model": "m\\misc_com_wood_bowl_05.nif",
@@ -8877,7 +9001,8 @@
 468.0,
 166.0
 ],
-"placed": 47
+"placed": 47,
+"turned": 0.246
 },
 "furn_ashl_bugbowl_03": {
 "model": "f\\furn_ashl_bugbowl_03.nif",
@@ -8957,7 +9082,8 @@
 356.0,
 43.0
 ],
-"placed": 46
+"placed": 46,
+"turned": 0.178
 },
 "misc_com_basket_02": {
 "model": "m\\misc_com_basket_02.nif",
@@ -9157,7 +9283,8 @@
 364.0,
 28.0
 ],
-"placed": 44
+"placed": 44,
+"turned": 0.1822
 },
 "light_de_candle_red_01": {
 "model": "l\\light_de_candle_red_01.nif",
@@ -9177,7 +9304,8 @@
 94.0,
 459.0
 ],
-"placed": 44
+"placed": 44,
+"turned": 0.047
 },
 "furn_bearskin_rug": {
 "model": "f\\furn_bearskin_rug.nif",
@@ -9257,7 +9385,8 @@
 92.0,
 369.0
 ],
-"placed": 42
+"placed": 42,
+"turned": 0.0458
 },
 "light_com_candle_11": {
 "model": "l\\light_com_candle_11.nif",
@@ -9337,7 +9466,8 @@
 819.0,
 800.0
 ],
-"placed": 42
+"placed": 42,
+"turned": 0.4095
 },
 "furn_com_cauldron_01": {
 "model": "f\\furn_com_cauldron_01.nif",
@@ -9437,7 +9567,8 @@
 206.0,
 236.0
 ],
-"placed": 41
+"placed": 41,
+"turned": 0.1028
 },
 "misc_dwrv_mug00": {
 "model": "m\\misc_dwrv_mug00.nif",
@@ -9457,7 +9588,8 @@
 148.0,
 212.0
 ],
-"placed": 41
+"placed": 41,
+"turned": 0.0927
 },
 "misc_dwrv_goblet00": {
 "model": "m\\misc_dwrv_goblet00.nif",
@@ -9477,7 +9609,8 @@
 166.0,
 215.0
 ],
-"placed": 41
+"placed": 41,
+"turned": 0.0832
 },
 "misc_com_plate_01": {
 "model": "m\\misc_com_plate_01.nif",
@@ -9497,7 +9630,8 @@
 310.0,
 27.0
 ],
-"placed": 41
+"placed": 41,
+"turned": 0.1552
 },
 "furn_uni_weaponrack_01": {
 "model": "f\\furn_uni_weaponrack_01.nif",
@@ -9637,7 +9771,8 @@
 10839.0,
 1149.0
 ],
-"placed": 40
+"placed": 40,
+"turned": 5.9526
 },
 "contain_com_closet_01": {
 "model": "o\\contain_com_closet_01.nif",
@@ -9717,7 +9852,8 @@
 500.0,
 1237.0
 ],
-"placed": 39
+"placed": 39,
+"turned": 0.2499
 },
 "furn_planter_04": {
 "model": "f\\furn_planter_04.nif",
@@ -9777,7 +9913,8 @@
 159.0,
 59.0
 ],
-"placed": 38
+"placed": 38,
+"turned": 0.0836
 },
 "text_quarto_open_01": {
 "model": "m\\text_quarto_open_01.nif",
@@ -9877,7 +10014,8 @@
 1244.0,
 388.0
 ],
-"placed": 38
+"placed": 38,
+"turned": 0.622
 },
 "furn_6th_troth_01": {
 "model": "f\\furn_6th_troth_01.nif",
@@ -10057,7 +10195,8 @@
 50.0,
 53.0
 ],
-"placed": 36
+"placed": 36,
+"turned": 0.025
 },
 "text_quarto_open_02": {
 "model": "m\\text_quarto_open_02.nif",
@@ -10317,7 +10456,8 @@
 159.0,
 59.0
 ],
-"placed": 34
+"placed": 34,
+"turned": 0.0836
 },
 "misc_de_drum_02": {
 "model": "m\\misc_de_drum_02.nif",
@@ -10337,7 +10477,8 @@
 285.0,
 336.0
 ],
-"placed": 34
+"placed": 34,
+"turned": 0.1425
 },
 "furn_redwolf_rug": {
 "model": "f\\furn_redwolf_rug.nif",
@@ -10477,7 +10618,8 @@
 92.0,
 369.0
 ],
-"placed": 33
+"placed": 33,
+"turned": 0.0458
 },
 "furn_shrine_veloth_01": {
 "model": "f\\furn_shrine_veloth_01.nif",
@@ -10517,7 +10659,8 @@
 544.0,
 504.0
 ],
-"placed": 33
+"placed": 33,
+"turned": 0.2858
 },
 "ingred_moon_sugar_01": {
 "model": "n\\ingred_moon_sugar_01.nif",
@@ -10617,7 +10760,8 @@
 212.0,
 348.0
 ],
-"placed": 31
+"placed": 31,
+"turned": 0.1491
 },
 "misc_dwrv_bowl00": {
 "model": "m\\misc_dwrv_bowl00.nif",
@@ -10637,7 +10781,8 @@
 429.0,
 172.0
 ],
-"placed": 31
+"placed": 31,
+"turned": 0.2257
 },
 "misc_com_plate_02": {
 "model": "m\\misc_com_plate_02.nif",
@@ -10657,7 +10802,8 @@
 310.0,
 27.0
 ],
-"placed": 31
+"placed": 31,
+"turned": 0.1548
 },
 "light_de_candle_14": {
 "model": "l\\light_de_candle_14.nif",
@@ -10737,7 +10883,8 @@
 152.0,
 2454.0
 ],
-"placed": 31
+"placed": 31,
+"turned": 0.0803
 },
 "furn_cushion_square_02": {
 "model": "f\\furn_cushion_square_02.nif",
@@ -10837,7 +10984,8 @@
 158.0,
 347.0
 ],
-"placed": 30
+"placed": 30,
+"turned": 0.079
 },
 "misc_flask_01": {
 "model": "m\\misc_flask_01.nif",
@@ -10857,7 +11005,8 @@
 137.0,
 254.0
 ],
-"placed": 30
+"placed": 30,
+"turned": 0.0687
 },
 "apparatus_j_alembic_01": {
 "model": "m\\apparatus_j_alembic_01.nif",
@@ -10877,7 +11026,8 @@
 353.0,
 610.0
 ],
-"placed": 30
+"placed": 30,
+"turned": 0.3261
 },
 "light_com_chandelier_05": {
 "model": "l\\light_com_chandelier_05.nif",
@@ -10977,7 +11127,8 @@
 94.0,
 337.0
 ],
-"placed": 29
+"placed": 29,
+"turned": 0.0471
 },
 "light_de_candle_blue_01": {
 "model": "l\\light_de_candle_blue_01.nif",
@@ -10997,7 +11148,8 @@
 94.0,
 337.0
 ],
-"placed": 29
+"placed": 29,
+"turned": 0.0471
 },
 "light_com_candle_08": {
 "model": "l\\light_com_candle_08.nif",
@@ -11017,7 +11169,8 @@
 206.0,
 527.0
 ],
-"placed": 29
+"placed": 29,
+"turned": 0.1028
 },
 "furn_banner_temple_01_in": {
 "model": "f\\furn_banner_temple_01_in.nif",
@@ -11077,7 +11230,8 @@
 134.0,
 76.0
 ],
-"placed": 28
+"placed": 28,
+"turned": 0.0704
 },
 "misc_skull10": {
 "model": "m\\misc_skull10.nif",
@@ -11537,7 +11691,8 @@
 183.0,
 426.0
 ],
-"placed": 26
+"placed": 26,
+"turned": 0.0917
 },
 "light_com_candle_10": {
 "model": "l\\light_com_candle_10.nif",
@@ -11577,7 +11732,8 @@
 356.0,
 757.0
 ],
-"placed": 26
+"placed": 26,
+"turned": 0.179
 },
 "furn_planter_mh_01": {
 "model": "f\\furn_planter_mh_01.nif",
@@ -11597,7 +11753,8 @@
 3484.0,
 286.0
 ],
-"placed": 26
+"placed": 26,
+"turned": 1.7419
 },
 "furn_dwrv_bench00": {
 "model": "f\\furn_dwrv_bench00.nif",
@@ -11717,7 +11874,8 @@
 310.0,
 27.0
 ],
-"placed": 25
+"placed": 25,
+"turned": 0.1552
 },
 "misc_com_bucket_metal": {
 "model": "m\\misc_com_bucket_metal.nif",
@@ -11737,7 +11895,8 @@
 400.0,
 523.0
 ],
-"placed": 25
+"placed": 25,
+"turned": 0.2061
 },
 "light_de_lamp_08": {
 "model": "l\\light_de_lamp_08.nif",
@@ -12137,7 +12296,8 @@
 236.0,
 340.0
 ],
-"placed": 24
+"placed": 24,
+"turned": 0.1213
 },
 "key_temple_01": {
 "model": "m\\key_temple_01.nif",
@@ -12437,7 +12597,8 @@
 1124.0,
 1154.0
 ],
-"placed": 23
+"placed": 23,
+"turned": 0.59
 },
 "w_dagger_dragon": {
 "model": "w\\w_dagger_dragon.nif",
@@ -12537,7 +12698,8 @@
 159.0,
 59.0
 ],
-"placed": 22
+"placed": 22,
+"turned": 0.0836
 },
 "ingred_daedra_heart_01": {
 "model": "n\\ingred_daedra_heart_01.nif",
@@ -13277,7 +13439,8 @@
 356.0,
 757.0
 ],
-"placed": 19
+"placed": 19,
+"turned": 0.179
 },
 "furn_rail_elbow_00": {
 "model": "f\\furn_rail_elbow_00.nif",
@@ -13317,7 +13480,8 @@
 3484.0,
 1094.0
 ],
-"placed": 19
+"placed": 19,
+"turned": 1.7419
 },
 "furn_com_tapestry_05": {
 "model": "f\\furn_com_tapestry_05.nif",
@@ -13497,7 +13661,8 @@
 206.0,
 527.0
 ],
-"placed": 18
+"placed": 18,
+"turned": 0.1028
 },
 "furn_tray_01": {
 "model": "f\\furn_tray_01.nif",
@@ -13677,7 +13842,8 @@
 348.0,
 35.0
 ],
-"placed": 17
+"placed": 17,
+"turned": 0.1741
 },
 "furn_de_bar_05": {
 "model": "f\\furn_de_bar_05.nif",
@@ -13877,7 +14043,8 @@
 168.0,
 247.0
 ],
-"placed": 16
+"placed": 16,
+"turned": 0.0882
 },
 "apparatus_a_retort_01": {
 "model": "m\\apparatus_a_retort_01.nif",
@@ -14077,7 +14244,8 @@
 134.0,
 64.0
 ],
-"placed": 15
+"placed": 15,
+"turned": 0.0704
 },
 "misc_lw_flask": {
 "model": "m\\misc_lw_flask.nif",
@@ -14097,7 +14265,8 @@
 257.0,
 337.0
 ],
-"placed": 15
+"placed": 15,
+"turned": 0.1328
 },
 "misc_cloth11": {
 "model": "m\\misc_cloth11.nif",
@@ -14417,7 +14586,8 @@
 134.0,
 76.0
 ],
-"placed": 14
+"placed": 14,
+"turned": 0.0704
 },
 "ingred_bc_hypha_facia": {
 "model": "n\\ingred_bc_hypha_facia.nif",
@@ -14457,7 +14627,8 @@
 386.0,
 554.0
 ],
-"placed": 14
+"placed": 14,
+"turned": 0.3491
 },
 "light_de_candle_24": {
 "model": "l\\light_de_candle_24.nif",
@@ -14477,7 +14648,8 @@
 92.0,
 369.0
 ],
-"placed": 14
+"placed": 14,
+"turned": 0.0458
 },
 "furn_dwrv_beltdrive00": {
 "model": "f\\furn_dwrv_beltdrive00.nif",
@@ -14717,7 +14889,8 @@
 185.0,
 199.0
 ],
-"placed": 13
+"placed": 13,
+"turned": 0.0927
 },
 "furn_s_coals_hot": {
 "model": "f\\furn_s_coals_hot.nif",
@@ -15397,7 +15570,8 @@
 318.0,
 675.0
 ],
-"placed": 11
+"placed": 11,
+"turned": 0.2935
 },
 "furn_redoran_hearth_01": {
 "model": "f\\furn_redoran_hearth_01.nif",
@@ -15597,7 +15771,8 @@
 200.0,
 1666.0
 ],
-"placed": 10
+"placed": 10,
+"turned": 0.1
 },
 "w_saber_iron": {
 "model": "w\\w_saber_iron.nif",
@@ -15757,7 +15932,8 @@
 134.0,
 76.0
 ],
-"placed": 10
+"placed": 10,
+"turned": 0.0704
 },
 "ingred_shalk_resin_01": {
 "model": "n\\ingred_shalk_resin_01.nif",
@@ -15937,7 +16113,8 @@
 92.0,
 369.0
 ],
-"placed": 10
+"placed": 10,
+"turned": 0.0458
 },
 "light_buglamp_01": {
 "model": "l\\light_buglamp_01.nif",
@@ -16297,7 +16474,8 @@
 94.0,
 477.0
 ],
-"placed": 9
+"placed": 9,
+"turned": 0.0471
 },
 "light_ashl_lantern_07": {
 "model": "l\\light_ashl_lantern_07.nif",
@@ -16317,7 +16495,8 @@
 356.0,
 757.0
 ],
-"placed": 9
+"placed": 9,
+"turned": 0.179
 },
 "light_ashl_lantern_04": {
 "model": "l\\light_ashl_lantern_04.nif",
@@ -16337,7 +16516,8 @@
 356.0,
 757.0
 ],
-"placed": 9
+"placed": 9,
+"turned": 0.179
 },
 "furn_overhang_07": {
 "model": "f\\furn_overhang_07.nif",
@@ -16637,7 +16817,8 @@
 356.0,
 757.0
 ],
-"placed": 8
+"placed": 8,
+"turned": 0.179
 },
 "furn_museum_display_01": {
 "model": "f\\furn_museum_display_01.nif",
@@ -16937,7 +17118,8 @@
 356.0,
 757.0
 ],
-"placed": 7
+"placed": 7,
+"turned": 0.179
 },
 "furn_s_tapestry02": {
 "model": "f\\furn_s_tapestry02.nif",
@@ -17417,7 +17599,8 @@
 1244.0,
 388.0
 ],
-"placed": 6
+"placed": 6,
+"turned": 0.622
 },
 "active_de_bed_22": {
 "model": "f\\active_de_bed_22.nif",
@@ -17837,7 +18020,8 @@
 7142.0,
 286.0
 ],
-"placed": 5
+"placed": 5,
+"turned": 3.5883
 },
 "furn_overhang_09": {
 "model": "f\\furn_overhang_09.nif",
@@ -17877,7 +18061,8 @@
 1244.0,
 388.0
 ],
-"placed": 5
+"placed": 5,
+"turned": 0.622
 },
 "furn_com_bar_05": {
 "model": "f\\furn_com_bar_05.nif",
@@ -18277,7 +18462,8 @@
 559.0,
 769.0
 ],
-"placed": 4
+"placed": 4,
+"turned": 0.2794
 },
 "light_lamp_burnedout": {
 "model": "l\\light_lamp_burnedout.nif",
@@ -18317,7 +18503,8 @@
 206.0,
 527.0
 ],
-"placed": 4
+"placed": 4,
+"turned": 0.1028
 },
 "furn_table10": {
 "model": "f\\furn_table10.nif",
@@ -18457,7 +18644,8 @@
 1789.0,
 285.0
 ],
-"placed": 4
+"placed": 4,
+"turned": 0.8944
 },
 "furn_museum_display_02": {
 "model": "f\\furn_museum_display_02.nif",
@@ -18477,7 +18665,8 @@
 716.0,
 1028.0
 ],
-"placed": 4
+"placed": 4,
+"turned": 0.3582
 },
 "furn_cushion_round_05": {
 "model": "f\\furn_cushion_round_05.nif",
@@ -18497,7 +18686,8 @@
 1244.0,
 388.0
 ],
-"placed": 4
+"placed": 4,
+"turned": 0.622
 },
 "furn_cushion_round_04": {
 "model": "f\\furn_cushion_round_04.nif",
@@ -18517,7 +18707,8 @@
 1244.0,
 388.0
 ],
-"placed": 4
+"placed": 4,
+"turned": 0.622
 },
 "furn_com_bed_07": {
 "model": "f\\furn_com_bed_07.nif",
@@ -19037,7 +19228,8 @@
 1429.0,
 1005.0
 ],
-"placed": 3
+"placed": 3,
+"turned": 0.7143
 },
 "text_folio_open_02": {
 "model": "m\\text_folio_open_02.nif",
@@ -19197,7 +19389,8 @@
 94.0,
 459.0
 ],
-"placed": 3
+"placed": 3,
+"turned": 0.047
 },
 "light_ashl_lantern_05": {
 "model": "l\\light_ashl_lantern_05.nif",
@@ -19217,7 +19410,8 @@
 356.0,
 757.0
 ],
-"placed": 3
+"placed": 3,
+"turned": 0.179
 },
 "light_6th_candle_04": {
 "model": "l\\light_6th_candle_04.nif",
@@ -20097,7 +20291,8 @@
 118.0,
 1015.0
 ],
-"placed": 2
+"placed": 2,
+"turned": 0.059
 },
 "furn_redoran_flag_01": {
 "model": "f\\furn_redoran_flag_01.nif",
@@ -20157,7 +20352,8 @@
 937.0,
 1552.0
 ],
-"placed": 2
+"placed": 2,
+"turned": 0.4893
 },
 "furn_overhang_06": {
 "model": "f\\furn_overhang_06.nif",
@@ -20317,7 +20513,8 @@
 1244.0,
 388.0
 ],
-"placed": 2
+"placed": 2,
+"turned": 0.622
 },
 "furn_com_coatofarms_02": {
 "model": "f\\furn_com_coatofarms_02.nif",
@@ -20417,7 +20614,8 @@
 1153.0,
 1214.0
 ],
-"placed": 2
+"placed": 2,
+"turned": 0.5911
 },
 "furn_chieftains_chair": {
 "model": "f\\furn_chieftains_chair.nif",
@@ -23437,7 +23635,8 @@
 65.0,
 263.0
 ],
-"placed": 0
+"placed": 0,
+"turned": 0.034
 },
 "misc_dwrv_ark_key00": {
 "model": "m\\misc_dwrv_ark_key00.nif",
@@ -23477,7 +23676,8 @@
 322.0,
 25.0
 ],
-"placed": 0
+"placed": 0,
+"turned": 0.178
 },
 "horkertusk": {
 "model": "m\\horkertusk.nif",
@@ -23617,7 +23817,8 @@
 559.0,
 769.0
 ],
-"placed": 0
+"placed": 0,
+"turned": 0.2794
 },
 "light_redware_lamp": {
 "model": "l\\light_redware_lamp.nif",
@@ -23817,7 +24018,8 @@
 206.0,
 527.0
 ],
-"placed": 0
+"placed": 0,
+"turned": 0.1028
 },
 "furn_well00": {
 "model": "f\\furn_well00.nif",
@@ -23857,7 +24059,8 @@
 3511.0,
 2282.0
 ],
-"placed": 0
+"placed": 0,
+"turned": 1.7557
 },
 "furn_shrine_relms_01": {
 "model": "f\\furn_shrine_relms_01.nif",
