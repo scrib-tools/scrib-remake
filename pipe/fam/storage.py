@@ -3,8 +3,8 @@ _q=lambda tone,flat=.5,**k:dict(dict(fn='calm',tone=tone,flat=flat),**k)
 _b=lambda tone,**k:dict(dict(fn='burr',tone=tone),**k)
 _c=lambda tone,*F,**k:dict(dict(fn='carve',tone=tone,F=list(F)),**k)
 _i=lambda tone='black',**k:dict(dict(fn='iron',tone=tone,rust=.35),**k)
-_PR=('b0_','b1_','b2_','b3_','b4_','b5_','b6_','b7_')
-def _CO(m,size=2048):return dict(fn='colony',size=size,share=['peg']+[f's{i}{b}' for i in range(9) for b in _PR],p=dict(m=m),fin=dict(c9=_q('col9',.62,edge=.6,streak=.1,var=.10,k=1.2),c13=_q('col13',.62,edge=.6,streak=.1,var=.10,k=1.4),c14=_q('col14',.65,edge=.6,streak=.07,var=.08,k=1.2),up=_q('col9',.62,edge=.6,streak=.1,var=.10,k=1.2),door=_q('col9',.62,edge=.6,streak=.1,var=.10,k=1.2),gap=_q('jet',.8),iron=_i('black',rust=.6)))
+_PR=[f'{g}s{i}b{u}_{j}_' for g in('','j') for i in range(9) for u in range(4) for j in range(4)] # one board on all its open levels: same shape, same shade
+def _CO(m,size=2048):return dict(fn='colony',size=size,share=['peg']+_PR,p=dict(m=m),fin=dict(c9=_q('col9',.62,edge=.6,streak=.1,var=.10,k=1.2),c13=_q('col13',.62,edge=.6,streak=.1,var=.10,k=1.4),c14=_q('col14',.65,edge=.6,streak=.07,var=.08,k=1.2),up=_q('col9',.62,edge=.6,streak=.1,var=.10,k=1.2),door=_q('col9',.62,edge=.6,streak=.1,var=.10,k=1.2),gap=_q('jet',.8),iron=_i('black',rust=.6)))
 def _S(fn,size=1024,share=(),p=None,**fin):return dict(fn=fn,size=size,share=list(share),p=p or {},fin=fin)
 _z=lambda ax,*b,**k:dict(dict(kind='zig',ax=ax,box=b),**k)
 def _KG(t,ir):return dict(fn='keg',size=2048,share=['stva','stvb','stvc','stvd','hoop','lip','post','rail','brace','foot'],p={},fin=dict(stave=_g(t,streak=.26),wood=_g(t,streak=.26),head=_g(t,streak=.26),dark=_g(t,streak=.2),iron=ir))
@@ -22,9 +22,9 @@ PROPS={
  'furn_de_bookshelf_02':_S('dbook',2048,(),wood=_b('swirl'),shelf=_c('swirl',_z('y',-1500,1500,-802,-753),_z('y',-1500,1500,-115,-67),_z('y',-1500,1500,603,652),h=3.,ground=.26,lift=1.75),peg=_b('strip')),
  'furn_com_bookshelf_01':_S('cbook',2048,('side','shelf'),dict(peak=1),wood=_g('cherr',streak=.15),back=_g('cherr',streak=.12,var=.06),trim=_g('cherr',streak=.15),carve=_c('cherr',dict(kind='scroll',ax='-y',box=(-1040,1040,1100,1240),rim=12,rows=1),dict(kind='boss',ax='-y',box=(-250,250,1090,1312),rim=10,edge=0),base='grainy',h=4.)),
  'furn_com_bookshelf_02':_S('cbook',2048,('side','shelf'),dict(peak=0),wood=_g('shel2'),back=_g('shel2',streak=.12,var=.06),trim=_g('shelf'),carve=_g('shel2')),
- 'furn_com_winerack':_S('winer',2048,('up','dn','sidex'),wood=_g('shel2'),lath=_g('shel2',var=.08),back=_g('shel2')),
- 'furn_de_winerack':_S('winer',2048,('up','dn','sidex'),wood=_g('oldw2',streak=.3),lath=_g('oldw2',var=.08,streak=.3),back=_g('oldw2',streak=.3)),
- 'furn_de_winerack_01':_S('winer',2048,('up','dn','sidex'),wood=_c('swirl',_z('-y',-692,-648,-1110,1110),_z('-y',648,692,-1110,1110),_z('-y',-692,692,1068,1112),_z('-y',-692,692,-1112,-1068),h=3.,ground=.26,lift=1.75),lath=_b('swirl'),back=_b('swirl')),
+ 'furn_com_winerack':dict(_S('winer',2048,('upf','upm','upc','dnf','dnm','dnc'),wood=_g('strip',streak=.18,var=.08),lath=_g('strip',streak=.2,var=.08),back=_g('shel2',end=1,streak=.14,var=.06)),lum=1),
+ 'furn_de_winerack':dict(_S('winer',2048,('upf','upm','upc','dnf','dnm','dnc'),wood=_g('oldw2',streak=.2,var=.08),lath=_g('oldw2',streak=.22,var=.08),back=_g('oldw2',end=1,streak=.16,var=.06)),lum=1),
+ 'furn_de_winerack_01':dict(_S('winer',2048,('upf','upm','upc','dnf','dnm','dnc'),wood=_c('shel2',_z('-y',-692,-648,-1110,1110),_z('-y',648,692,-1110,1110),_z('-y',-692,692,1068,1112),_z('-y',-692,692,-1112,-1068),h=3.,ground=.26,lift=1.75,end=1),lath=_b('swirl'),back=_b('spind',end=1)),own=1),
  'furn_redoran_shelf2_01':_S('rshelf',1024,(),dict(L=[(-431,-843),(-464,-832),(-504,-790),(-538,-665),(-567,707),(-545,776),(-507,820),(-475,833),(-67,844),(-34,833),(5,790),(40,665),(69,-707),(46,-776),(9,-820),(-23,-833)],z=(34,126),logs=(((-577,410,-46),(518,480,-46)),((-512,-312,-46),(577,-397,-46)))),top=dict(fn='adobe'),log=_g('swirl')),
  'furn_redoran_shelf1_01':_S('rshelf',2048,(),dict(L=1,z=(37,118),logs=(((-630,640,-38),(605,711,-38)),((-564,-562,-38),(664,-647,-38)))),top=dict(fn='adobe'),log=_g('swirl')),
  'furn_redoran_shelf_03':_S('rshelf',2048,(),dict(L=1,z=(37,118),logs=(((-630,640,-38),(605,711,-38)),((-564,-562,-38),(664,-647,-38)))),top=dict(fn='adobe'),log=_g('swirl')),
@@ -92,7 +92,7 @@ def planks(name,kind,L,z0,z1,n_=2,ang=0.,gap=2.,b=5.,cuts=None,suf='',seed=0,fil
   if len(Q)>2:board(f'{name}{i}{suf}',kind,Q,z0,z1,b,ang,seed+i)
   if fill and i:
    Q=clip_(clip_(shy(L,4),v,cuts[i]+fill),-v,-(cuts[i]-fill))
-   if len(Q)>2:board(f'j{name}{i}','gap',Q,z0+4,z1-3,1.,ang)
+   if len(Q)>2:board(f'j{name}{i}{suf}','gap',Q,z0+4,z1-3,1.,ang)
 def slat(n_,kind,L,t0,t1,b=4.,ax='y',up=1):
  "Board standing upright, from its outline (across, z) between t0 and t1 along ax; up: the grain runs up."
  L=np.asarray(L,float)
@@ -125,19 +125,23 @@ def colony():
   if k:
    for j in(0,1):block(f'kick{i}{j}','c14',(-l,-t,z0+(z1-z0)*.5*j+(2 if j else 0)),(l,t-3*j,z0+(z1-z0)*(.5+.5*j)-(0 if j else 2)),6,f)
   else:block(f'jamb{i}','c13',(-l,-t,z0),(l,t,z1),2,f)
+ lv0={};mid=[np.mean(e[0],0) for e in D_['S']]
+ hid=lambda i,z,h:any(0<z2-z-h<150 and all(min(c_)<=m_<=max(c_) for m_,c_ in zip(mid[i],zip(*q2))) for q2,_,_,Z2 in D_['S'] for z2 in Z2) # a level right under another board: its top is black
  for i,(q,t,h,Z) in enumerate(D_['S']):
+  g=[j for j,(q0,t0,h0,_) in enumerate(D_['S']) if q0==D_['S'][i][0] and t0==t and abs(h0-h)<=1][0]
   q=L_(q);kd={9:'c9',13:'c13',14:'c14'}[t];e=np.roll(q,-1,0)-q;k=int(np.linalg.norm(e,axis=1).argmax());a=float(np.degrees(np.arctan2(e[k][1],e[k][0])))
   if h>105:
    c=q.mean(0);n_=e[k]/np.linalg.norm(e[k]);f=Fr((*c,0),(n_[0],n_[1],0),(-n_[1],n_[0],0));l=np.abs((q-c)@n_).max();[block(f'cross{i}{z}','door',(-l,-15,z),(l,15,z+h),6,f) for z in Z];continue
-  for lv,z in enumerate(Z):
+  for z in Z:
+   v=2*hid(i,z,h);lv=lv0[g,v]=lv0.get((g,v),-1)+1
    if len(q)==6: # two wings that meet in a mitre
     if P.m=='r_shelf04':wings=((q[[0,1,2,3]],1),(q[[0,3,4,5]],2))
     else:wings=((q[[0,1,2,5]],0),(q[[2,3,4,5]],1))
     for u,(w,_) in enumerate(wings):
-     e2=np.roll(w,-1,0)-w;k2=int(np.linalg.norm(e2,axis=1).argmax());a2=float(np.degrees(np.arctan2(e2[k2][1],e2[k2][0])));planks(f's{i}b{u}_','c14',w,z,z+h,4,a2,b=5,gap=1.5,suf=f'_{lv}') if 0 else planks(f's{i}b{u}_{lv}_',kd,w,z,z+h,4,a2,b=4,gap=3 if kd=='c14' else 6,fill=0 if kd=='c14' else 8)
+     e2=np.roll(w,-1,0)-w;k2=int(np.linalg.norm(e2,axis=1).argmax());a2=float(np.degrees(np.arctan2(e2[k2][1],e2[k2][0])));planks(f's{g}b{u+v}_',kd,w,z,z+h,4,a2,b=4,gap=3 if kd=='c14' else 6,fill=0 if kd=='c14' else 8,suf=f'_{lv}')
    else:
     w=np.ptp(q@np.array([-sin(radians(a)),cos(radians(a))]));n_=3 if t==13 else 2
-    planks(f's{i}b0_{lv}_',kd,q,z,z+h,n_,a,gap=8,b=5,fill=10)
+    planks(f's{g}b{v}_',kd,q,z,z+h,n_,a,gap=8,b=5,fill=10,suf=f'_{lv}')
  for i,(x,y,a,Z) in enumerate(D_['B']):
   c,s=turn(a)
   for j,z in enumerate(Z):rod(f'peg{i}{j}','c13',[(x-45*c,y-45*s,z),(x+45*c,y+45*s,z)],24,6)
@@ -197,8 +201,11 @@ def winer():
  k=.699;x0=X-t+2;z0=Z-t+2
  for nm,sg,y0,C_ in(('up',1,-168,(1076,724,366,8,-357,-723,-1088)),('dn',-1,-150,(1093,736,376,12,-358,-725,-1092))):
   for i,c in enumerate(C_):
+   j=min(i,6-i);half=i>3 and j<2;c=C_[j] if half else c # a short lath near a corner is the one of the opposite corner turned half round
    q=np.array([(-x0,c-sg*k*x0-18),(x0,c+sg*k*x0-18),(x0,c+sg*k*x0+18),(-x0,c-sg*k*x0+18)]);q=clip_(clip_(q,(0,1),z0),(0,-1),z0)
-   if len(q)>2 and np.ptp(q[:,0])>60:slat(f'{nm}{i}','lath',q,y0,200,5,up=0)
+   if len(q)>2 and np.ptp(q[:,0])>60:
+    v0=len(V);slat(f'{nm}{"cmf"[min(j,2)]}{i}','lath',q,y0,200,5,up=0)
+    if half:moved(v0,lambda x,y,z:(-x,y,-z))
  grow()
 def rshelf():
  L=P.L if P.L!=1 else [(-579,-1292),(-609,-1274),(-642,-1207),(-664,-1102),(-664,1103),(-643,1206),(-609,1274),(-579,1292),(179,1292),(209,1274),(242,1207),(264,1103),(264,-1102),(243,-1206),(209,-1274),(179,-1292)]
