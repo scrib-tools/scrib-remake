@@ -79,7 +79,7 @@ def main():
     sys.path.insert(0,str(R/'pipe'));import subprocess as sp,shutil,cv2 as cv,photo as P
     opt=dict(x[2:].split('=') for x in sys.argv[1:] if x[:2]=='--' and '=' in x);A=[x for x in sys.argv[1:] if x[0]!='-'];J.mkdir(parents=True,exist_ok=True);sides=['','_1','_2','_3','_old','_old1','_old2','_old3']
     A=A or [k for f in sorted((R/'data/made').glob('*.json')) for k in json.loads(f.read_text())['triangles'] if not (R/f'pics/{k}_old.webp').exists()]
-    game=lambda:'bevyrrowind.exe' in sp.run(['tasklist','/FO','CSV','/NH'],capture_output=True,text=True,errors='replace').stdout.lower()
+    game=lambda:'scrib.exe' in sp.run(['tasklist','/FO','CSV','/NH'],capture_output=True,text=True,errors='replace').stdout.lower()
     if '--maps' in sys.argv: # only the sheet pictures that are missing; needs the processor, not the card
         for k in A:
             while game():time.sleep(10)

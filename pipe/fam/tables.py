@@ -303,7 +303,7 @@ def spin0():
   ca,sa=cos(tilt),sin(tilt);fr=lambda X,Y,Z:np.stack(np.broadcast_arrays(c[0]+Z*ca+X*sa*0,c[1]+X,c[2]+Y+Z*sa),-1)
   lathe(n_,kind,[(.5,-h),(200,-h),(214,-h+5),(221.5,-h+14),(221.5,-22),(204,-12),(204,12),(221.5,22),(221.5,h-14),(214,h-5),(200,h),(.5,h)],36,fr=fr)
  dsc('d1','d1',(-36,568.5,0),0);
- t=radians(46);u=np.array((cos(t),0,sin(t)));v=np.array((-sin(t),0,cos(t)));fr=lambda X,Y,Z:np.stack(np.broadcast_arrays(-139.5+Z*v[0]+X*u[0],-1085+Y,-629.5+Z*v[2]+X*u[2]),-1)
+ t=radians(30);u=np.array((cos(t),0,sin(t)));v=np.array((-sin(t),0,cos(t)));fr=lambda X,Y,Z:np.stack(np.broadcast_arrays(-139.5+Z*v[0]+X*u[0],-1085+Y,-629.5+Z*v[2]+X*u[2]),-1)
  lathe('d2','d2',[(.5,-62),(200,-62),(214,-57),(221.5,-48),(221.5,-20),(204,-10),(204,10),(221.5,20),(221.5,48),(214,57),(200,62),(.5,62)],36,fr=fr)
  t=np.linspace(0,2*pi,41)
  with part('rim'):full('r','wood',[np.stack([np.full(41,x),568.5+r*np.cos(t),r*np.sin(t)],1) for r,x in((457,-160),(457,-124),(452,-114),(424,-114),(418,-120),(418,-165),(424,-171),(452,-171),(457,-160))],grain='u',even=True)

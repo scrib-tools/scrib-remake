@@ -143,12 +143,13 @@ def vane(name,kind,L,ang,t=.7,c=(0,0)):
  "Thin flat piece standing on a shaft that runs along y: outline in (distance from the axis, y)."
  a=radians(ang);f=Fr((c[0]+t/2*sin(a),0,c[1]-t/2*cos(a)),(cos(a),0,sin(a)),(0,1,0));L=np.asarray(L,float);plate(name,kind,np.vstack([L,L[:1]]) if not np.allclose(L[0],L[-1]) else L,t,f,.15)
 
-def limb(name,kind,L,n=2,sides=10,up=(0,1,0),wob=.05,seed=0,pw=2.,bev=.12):
- "Hewn branch, post or bent board: rows (x,y,z,half a,half b); a lies across up, b along it (as near as the direction allows). pw 2 oval, 5 a board. Ends slightly chamfered."
+def limb(name,kind,L,n=2,sides=10,up=(0,1,0),wob=.05,seed=0,pw=2.,bev=.12,foot=None):
+ "Hewn branch, post or bent board: rows (x,y,z,half a,half b); a lies across up, b along it (as near as the direction allows). pw 2 oval, 5 a board. Ends slightly chamfered. foot cuts it level at that height."
  Q=curve(L,n) if n>1 and len(L)>2 else np.array(L,float);D_=np.array([unit(Q[min(i+1,len(Q)-1),:3]-Q[max(i-1,0),:3]) for i in range(len(Q))]);m=lambda i,s:np.array([*(Q[i,:3]+D_[i]*s*min(Q[i,3:].min()*bev*2,6.)),*Q[i,3:]]);e=lambda i:np.array([*Q[i,:3],*(Q[i,3:]*(1-bev))]);Q=np.array([e(0),m(0,1),*Q[1:-1],m(-1,-1),e(-1)]);D_=np.array([D_[0],*D_,D_[-1]]);g=np.random.default_rng(seed)
  th=np.linspace(0,2*pi,sides+1)+pi/sides*(pw>3);f=lambda c:np.sign(c)*np.abs(c)**(2/pw);C,S_=f(np.cos(th)),f(np.sin(th));u=np.array(up,float);k0=1+wob*g.uniform(-1,1,sides);o=[]
  for q,d in zip(Q,D_):
   x=unit(np.cross(d,u));y=np.cross(x,d);k=k0*(1+.5*wob*g.uniform(-1,1,sides));k=np.append(k,k[0]);o.append(q[:3]+(q[3]*k*C)[:,None]*x+(q[4]*k*S_)[:,None]*y)
+ if foot is not None:o=[np.c_[p[:,:2],np.maximum(p[:,2],foot)] for p in o] # a slanted leg is cut level where it stands
  rings(name,kind,o,grain='v')
 def slab(name,kind,L,z0,z1,b=6.):cut_(name,kind,L,z1-z0,b,(z0+z1)/2,1-2*b/(z1-z0))
 # -- weapons measured from the original (pipe/sil.py): outlines and girths, then shaped anew ------------

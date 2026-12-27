@@ -39,7 +39,7 @@ The finished models are a [free download](https://github.com/scrib-tools/scrib-r
 | OpenMW as it is | [openmw](https://github.com/scrib-tools/scrib-remake/releases/tag/openmw) | the same models; shade in the colour, normals, height, colour and sharpness of the shine |
 | Morrowind with MGE XE | [mge-xe](https://github.com/scrib-tools/scrib-remake/releases/tag/mge-xe) | `.nif` with far levels inside; colour with the shade in it |
 
-**None of them has been tried in the game yet.** A program opened every file again and measured it, nobody has looked at one in a game. [Tell us](https://github.com/scrib-tools/scrib-remake/issues) what you see, good or bad. Models whose original carries a flame, a light, movement or a reflection are left out of the three game packages, because ours would lose it: 101 so far, nearly all candles, lamps and torches. 38 more are held back until their size or texture places are corrected; the README in each zip names them all.
+**None of them has been tried in the game yet.** A program opened every file again and measured it, nobody has looked at one in a game. [Tell us](https://github.com/scrib-tools/scrib-remake/issues) what you see, good or bad. Models whose original carries a flame, a light, movement or a reflection are left out of the three game packages, because ours would lose it: 101 so far, nearly all candles, lamps and torches. 12 shelves and wine racks are held back until the places of their textures are right; the README in their zip names them all.
 
 ## Licences
 

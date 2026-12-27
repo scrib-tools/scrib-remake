@@ -80,5 +80,5 @@ def look(m,S=420,d=(-.5,-1,.45),color=None,box=None,cull=False):
 def many(n):
     "How many to run at once: few while a game runs, so its measurements stay true."
     import subprocess as sp
-    busy=os.name=='nt' and 'bevyrrowind' in sp.run(['tasklist'],capture_output=True,text=True).stdout.lower()
+    busy=os.name=='nt' and 'scrib.exe' in sp.run(['tasklist'],capture_output=True,text=True).stdout.lower()
     return min(2 if busy or (R/'work/SLOW').exists() else 6,os.cpu_count() or 2,max(1,n))

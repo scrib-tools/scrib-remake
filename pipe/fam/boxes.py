@@ -59,7 +59,7 @@ def chest10():
  block('body','wood',(-416,-251,-226),(416,251,60),4);block('lid','wood',(-416,-251,112),(416,251,243),8);block('base','iron',(-426,-262,-229),(426,262,-157),4);block('band','iron',(-426,-262,37),(426,262,109),4)
  for s in(-1,1):f=Fr((0,s*262,74),(-s,0,0),(0,0,1));plate(f'pl{s}','iron',ring(116,60,8,2),5,f,1.5);studs('iron',[(-44,0),(44,0)],f.at(0,0,5),7,5)
  studs('iron',[(x,z) for x in(-385,-260,-130,130,260,385) for z in(-193,73)],Fr((0,-262,0),(1,0,0),(0,0,1)),9,6);f=Fr((0,-262,130),(1,0,0),(0,0,1));plate('hasp','iron',ring(58,130,10,3),7,f.at(0,-30,-9),1.5)
- for s in(-1,1):Q=curve([(-60,s*254,190),(-58,s*268,178),(-40,s*272,150),(40,s*272,150),(58,s*268,178),(60,s*254,190)],2);(s>0) and rod(f'h{s}','iron',Q,7,6)
+ for s in(-1,1):Q=curve([(x,s*y-9,z) for x,y,z in((-60,254,190),(-58,268,178),(-40,272,150),(40,272,150),(58,268,178),(60,254,190))],2);(s>0) and rod(f'h{s}','iron',Q,7,6)
 def casket():
  loft('base','edge',[(244,130,-90,0,5),(250,136,-84,0,5),(258,140,-66,0,5),(258,140,-60,0,5)],5);loft('body','wood',[(248,132,-62,0,5),(303,168,3,0,5)],3);loft('lip','edge',[(303,168,2,0,5),(309,174,5,0,5),(309,174,15,0,5),(304,169,18,0,5)],4);loft('lid','wood',[(301,166,17,0,5),(218,113,46,0,5)],3);loft('rim','edge',[(222,117,43,0,5),(224,119,50,0,5),(219,114,55,0,5)],3);loft('top','band',[(213,108,53,0,5),(150,78,87,0,5),(144,73,90,0,5)],3)
  plate('tab','iron',ring(74,50,12,3),5,Fr((0,-160,16),(1,0,0),(0,.35,1)),1.5)
@@ -91,13 +91,15 @@ def cchest():
  block('rimb','iron',(-545,-hy-6,Z-34),(545,hy+6,Z-2),2.5);arch('riml','iron',-545,545,np.array([(-hy-6,Z+2),(hy+6,Z+2),(hy+6,Z+30),(-hy-6,Z+30),(-hy-6,Z+2)],float),2.5)
  for i,(a,b) in enumerate(((-1,-1),(1,-1),(1,1),(-1,1))):
   for j,z in enumerate((-262,Z-52)):loft(f'corner{i}{j}','iron',[(44,40,z-48,a*518,b*(hy-22)),(50,46,z-42,a*518,b*(hy-22)),(50,46,z+42,a*518,b*(hy-22)),(44,40,z+48,a*518,b*(hy-22))],10)
- lock(-hy-6,40,44,104,9);block('hasp','iron',(-24,-hy-22,30),(24,-hy-6,190),4)
+ lock(-hy-6,40,44,104,23);block('hasp','iron',(-24,-hy-36,30),(24,-hy-6,190),4)
+ for i,x in enumerate((-365,365)):
+  block(f'leaf{i}','iron',(x-44,hy+4,Z-30),(x+44,hy+22,Z+14),3);rod(f'knuck{i}','iron',[(x-52,hy+27,Z+14),(x+52,hy+27,Z+14)],11,8)
  for s in(-1,1):Q=[(s*(548+18*sin(a)),92*cos(a),-20-70*sin(a)) for a in np.linspace(0,pi,11)];rod(f'ringa{s}','iron',Q,9,7);[block(f'ringb{s}{b}','iron',(min(s*534,s*560),b*92-20,-36),(max(s*534,s*560),b*92+20,6),4) for b in(-1,1)]
  studs('iron',[(x,z) for x in(-500,-230,230,500) for z in(-270,-120,30)],Fr((0,-hy-9,0),(1,0,0),(0,0,1)),8,6)
 def sack():
  if P.k==1:pillow('s','cloth',501,276,100,at=lambda p:p+np.stack([0*p[...,0],0*p[...,0],2-6*np.cos(p[...,0]/130)*0],-1),seed=4)
  else:
-  Q=curve([(-62,0,-404),(-44,0,-300),(-52,0,-150),(-36,0,20),(6,0,180),(62,0,290),(112,0,404)],8);z=Q[:,2]
+  Q=curve([(-70,0,-404),(-52,0,-300),(-59,0,-150),(-36,0,20),(17,0,180),(83,0,290),(141,0,404)],8);z=Q[:,2]
   def at(p):
    h=p[...,0]*404/404;x=np.interp(h,z,Q[:,0]);s=np.gradient(Q[:,0],z);k=np.interp(h,z,s);n_=np.sqrt(1+k*k);return np.stack([x+p[...,2]/n_,p[...,1],h-p[...,2]*k/n_*(1-np.abs(p[...,0]/404)**6)],-1)
   pillow('s','cloth',404,276,104,at=at,seed=8,lump=.09)
@@ -105,9 +107,9 @@ def bag():
  g=np.random.default_rng(5);f=[(k,g.uniform(0,6.3),g.uniform(.4,1)/k) for k in(2,3,4)]
  def fold(t,r,z):k=np.exp(-((z-200)/95)**2);return 1+.035*sum(a*cos(q*t+v) for q,v,a in f)+k*(.10*sin(7*t+1)+.07*sin(11*t))
  R=runs([(0,-366),(150,-370),(232,-352)],[(232,-352),(290,-290),(318,-200),(314,-90),(276,30),(200,130),(110,192),(56,222),(46,246)],[(46,246),(58,268),(84,300),(96,352)],[(96,352),(86,348),(62,310),(34,262),(0,252)],n=4,tol=1.5);t=np.linspace(0,2*pi,41);G=[]
- for r,z in R:k=np.array([fold(a,r,z) for a in t]);w=np.clip((z-290)/80,0,1);G.append(np.stack([r*k*np.cos(t),r*k*np.sin(t)*1.02-26*w,z+w*20*np.sin(3*t)],1))
+ for r,z in R:k=np.array([fold(a,r,z) for a in t]);w=np.clip((z-290)/80,0,1);G.append(np.stack([.922*r*k*np.cos(t),r*k*np.sin(t)*1.02-26*w,z+w*20*np.sin(3*t)],1))
  rings('b','cloth',G,close=False,grain='u')
- for i,z in enumerate((234,249)):Q=[((52+3*i)*cos(a),(52+3*i)*sin(a),z+3*sin(2*a)) for a in np.linspace(0,2*pi,21)];rod(f'r{i}','rope',Q,9,6,close=False)
+ for i,z in enumerate((234,249)):Q=[(.922*(52+3*i)*cos(a),(52+3*i)*sin(a),z+3*sin(2*a)) for a in np.linspace(0,2*pi,21)];rod(f'r{i}','rope',Q,9,6,close=False)
  rod('tail','rope',curve([(10,-52,240),(24,-84,236),(38,-108,205),(46,-140,160)],3),[8]*9+[10],6)
 def kneel():
  for s in(-1,1):
